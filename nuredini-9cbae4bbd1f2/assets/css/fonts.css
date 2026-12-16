@@ -1,0 +1,42 @@
+/* Lokale Schriften – nur benötigte Schnitte (Fraunces 400/600, Manrope 400/500/600).
+   Aktivieren: woff2-Dateien nach seite/assets/fonts/ legen
+   (Fraunces 400/600 liegen bereits lokal in demos/flenker-sanitaer-hamburg/assets/fonts/,
+    Manrope via npm i @fontsource/manrope → node_modules/@fontsource/manrope/files/),
+   dann in index.html <link rel="stylesheet" href="assets/css/fonts.css"> einkommentieren.
+   Fraunces 500 wird bewusst nicht geladen (Browser nimmt 400). */
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/fraunces-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/fraunces-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/manrope-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/manrope-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/manrope-latin-600-normal.woff2") format("woff2");
+}
