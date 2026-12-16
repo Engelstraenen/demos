@@ -1,0 +1,24 @@
+/* Vorbereitet, noch NICHT eingebunden (siehe design.md): woff2-Dateien aus
+   @fontsource/barlow-condensed und @fontsource/source-sans-3 nach ../fonts/ kopieren,
+   dann <link rel="stylesheet" href="assets/css/fonts.css"> vor style.css einfügen. */
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
+}
