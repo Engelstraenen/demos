@@ -1,301 +1,629 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Tefaur – Charpente, couverture, plomberie, chauffage et maçonnerie à Croissy-sur-Seine</title>
-  <meta name="description" content="Tefaur, entreprise du bâtiment à Croissy-sur-Seine depuis 1987 : charpente, couverture, plomberie, chauffage et maçonnerie, une seule équipe pour toute la maison.">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="preload" href="assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/echt-projekt-32.jpg" as="image" media="(min-width: 901px)" fetchpriority="high">
-  <link rel="preload" href="assets/img/echt-projekt-31.jpg" as="image" media="(max-width: 900px)" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css">
+<title>Tefaur · Couverture, plomberie, chauffage, maçonnerie à Croissy-sur-Seine depuis 1987</title>
+<meta name="description" content="Entreprise du bâtiment à Croissy/Seine depuis 1987 : couverture, plomberie, chauffage et maçonnerie. Tarifs affichés, simulateur de visite, 01 34 80 04 20.">
+<meta name="theme-color" content="#524f4f">
+<link rel="icon" href="assets/img/logo-original.png">
+<link rel="preload" href="assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-desktop-poster.webp" media="(min-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-mobil-poster.webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script>document.documentElement.classList.add('js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('rm');}</script>
 </head>
 <body>
+<a class="skip" href="#le-toit">Aller au contenu</a>
 
-<header class="kopf" id="kopf">
-  <a class="kopf__logo" href="#top" aria-label="Tefaur – accueil">
-    <img data-px-logo="original" src="assets/img/logo-original.png" alt="Tefaur" width="1920" height="428">
+<!-- ============ KOPF ============ -->
+<header class="top" id="top">
+  <a class="top__brand" href="#accueil" aria-label="Tefaur, retour en haut de page">
+    <img data-px-logo="original" src="assets/img/logo-original.png" width="1920" height="428" alt="Sté TEFAUR – Charpente, Couverture, Plomberie, Chauffage, Maçonnerie">
   </a>
-  <nav class="kopf__nav" id="nav" aria-label="Navigation principale">
-    <a href="#metiers">Métiers</a>
-    <a href="#realisations">Réalisations</a>
-    <a href="#region">Zone &amp; tarifs</a>
+  <nav class="top__nav" aria-label="Navigation principale">
+    <a href="#le-toit">Couverture</a>
+    <a href="#l-eau">Plomberie</a>
+    <a href="#la-chaleur">Chauffage</a>
+    <a href="#les-murs">Maçonnerie</a>
+    <a href="#tarifs">Tarifs</a>
     <a href="#contact">Contact</a>
-    <a class="kopf__tel" href="tel:+33134800420">01 34 80 04 20</a>
   </nav>
-  <button class="kopf__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
-    <span></span><span></span>
-  </button>
+  <a class="top__tel" href="tel:+33134800420"><span class="top__tel-l">Fixe</span> 01 34 80 04 20</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
 </header>
 
-<main id="top">
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu mobile">
+    <ol>
+      <li><a href="#le-toit"><small>01</small>Couverture</a></li>
+      <li><a href="#l-eau"><small>02</small>Plomberie</a></li>
+      <li><a href="#la-chaleur"><small>03</small>Chauffage</a></li>
+      <li><a href="#les-murs"><small>04</small>Maçonnerie</a></li>
+      <li><a href="#tarifs"><small>05</small>Tarifs</a></li>
+      <li><a href="#contact"><small>06</small>Contact</a></li>
+    </ol>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--leaf" href="tel:+33134800420">Appeler le 01 34 80 04 20</a>
+    <a class="menu__mobile" href="tel:+33660326290">Mobile 06 60 32 62 90</a>
+    <p>23 Bd Fernand Hostachy · 78290 Croissy-sur-Seine</p>
+  </div>
+</div>
 
-  <!-- HERO: randlose Bühne, echtes Projektfoto -->
-  <section class="hero" aria-labelledby="hero-titel">
-    <div class="hero__bild" aria-hidden="true">
-      <picture>
-        <source media="(max-width: 900px)" srcset="assets/img/echt-projekt-31.jpg" width="1224" height="1632">
-        <img src="assets/img/echt-projekt-32.jpg" alt="" fetchpriority="high" width="1920" height="1440">
-      </picture>
+<main>
+<!-- ============ K1 LE TRAIT (HERO) ============ -->
+<section class="hero" id="accueil" aria-labelledby="hero-title">
+  <div class="hero__media">
+    <picture class="hero__poster">
+      <source media="(max-width: 767px)" srcset="assets/img/hero-mobil-poster.webp" type="image/webp">
+      <source media="(max-width: 767px)" srcset="assets/img/hero-mobil-poster.jpg">
+      <source srcset="assets/img/hero-desktop-poster.webp" type="image/webp">
+      <img src="assets/img/hero-desktop-poster.jpg" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <video class="hero__video" muted playsinline loop autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <div class="hero__shade"></div>
+    <svg class="hero__trait" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <polyline id="heroTrait" points="420,250 560,190 700,250" />
+    </svg>
+  </div>
+
+  <div class="hero__inner">
+    <div class="hero__mark" aria-hidden="true">
+      <svg viewBox="0 0 1920 160" class="hero__gable"><polyline points="545,138 1012,4 1479,138"/></svg>
+      <span class="hero__mark-word">Sté TEFAUR</span>
     </div>
+    <p class="hero__trades mono">Couverture · Plomberie · Chauffage · Maçonnerie</p>
+    <h1 id="hero-title" class="hero__title">
+      <span class="line"><span>Couvreurs, plombiers,</span></span>
+      <span class="line"><span>maçons. À Croissy</span></span>
+      <span class="line"><span>depuis 1987.</span></span>
+    </h1>
+    <p class="hero__sub">Une entreprise du bâtiment implantée à Croissy/Seine, dans les Yvelines, depuis 1987.</p>
+    <div class="hero__cta">
+      <a class="btn btn--leaf" href="tel:+33134800420">Appeler le 01 34 80 04 20</a>
+      <a class="btn btn--ghost" href="#contact">Décrire mon projet</a>
+    </div>
+  </div>
+  <p class="hero__addr mono">23 Bd Fernand Hostachy · Croissy-sur-Seine</p>
+  <button class="hero__play" type="button" aria-label="Mettre le film en pause" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+    <span class="hero__play-l">Film</span>
+  </button>
+  <div class="hero__wipe" aria-hidden="true"><i></i></div>
+</section>
 
-    <div class="hero__inhalt">
-      <h1 class="hero__titel" id="hero-titel">
-        <span class="zeile"><span style="--i:0">Cinq métiers,</span></span>
-        <span class="zeile"><span style="--i:1">un seul toit</span></span>
-      </h1>
-      <p class="hero__satz">Du faîtage à la chaudière, une équipe de Croissy-sur-Seine depuis 1987.</p>
-      <!-- Kontaktzeile wie eine Traufkante: die Nummer selbst ist die Hauptaktion, der Devis ein Textlink -->
-      <div class="hero__kontakt">
-        <a class="hero__tel" href="tel:+33134800420"><span class="sr">Appeler le </span>01 34 80 04 20</a>
-        <a class="hero__devis" href="#contact">Demander un devis
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12h15M13 6l6 6-6 6"/></svg>
-        </a>
+<!-- ============ K2 LE TOIT ============ -->
+<section class="k2" id="le-toit" aria-labelledby="k2-title">
+  <div class="k2__lead-m">
+    <p class="kicker mono"><span>01</span> Couverture · charpente</p>
+    <blockquote class="quote">« La toiture est sans aucun doute l'élément le plus important de votre maison. Outre sa fonction protectrice, elle participe également à l'isolation et la régulation thermique. »</blockquote>
+  </div>
+  <div class="k2__track track">
+    <div class="k2__stage stage">
+      <figure class="k2__photos" aria-label="Revêtements de toiture réalisés par Tefaur">
+        <img class="k2__img is-on" data-i="0" src="assets/img/echt-projekt-23.jpg" width="1920" height="2560" alt="Couverture en ardoise avec noue en zinc, chantier Tefaur" loading="lazy" decoding="async">
+        <img class="k2__img" data-i="1" src="assets/img/echt-projekt-25.jpg" width="2560" height="1920" alt="Couverture en zinc à joints debout autour d'une souche de cheminée" loading="lazy" decoding="async">
+        <img class="k2__img" data-i="2" src="assets/img/echt-projekt-27.jpg" width="2560" height="1920" alt="Toiture en tuile plate avec fenêtre de toit et gouttière" loading="lazy" decoding="async">
+        <figcaption class="k2__cap mono"><span class="k2__cap-n">01</span>/03 · photo de chantier</figcaption>
+      </figure>
+      <div class="k2__text">
+        <p class="kicker mono hide-m"><span>01</span> Couverture · charpente</p>
+        <h2 id="k2-title" class="h2">Ardoise, zinc ou tuile.</h2>
+        <blockquote class="quote hide-m">« La toiture est sans aucun doute l'élément le plus important de votre maison. Outre sa fonction protectrice, elle participe également à l'isolation et la régulation thermique. »</blockquote>
+        <div class="rail" role="tablist" aria-label="Revêtement">
+          <svg class="rail__line" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="10" x2="600" y2="10"/></svg>
+          <span class="rail__dot" aria-hidden="true"></span>
+          <button type="button" role="tab" class="rail__stop is-on" data-stop="0" aria-selected="true">Ardoise</button>
+          <button type="button" role="tab" class="rail__stop" data-stop="1" aria-selected="false">Zinc</button>
+          <button type="button" role="tab" class="rail__stop" data-stop="2" aria-selected="false">Tuile</button>
+        </div>
+        <div class="k2__names" aria-live="polite">
+          <p class="k2__name is-on" data-i="0">Ardoise</p>
+          <p class="k2__name" data-i="1">Zinc <em>naturel, pré patiné, quartz</em></p>
+          <p class="k2__name" data-i="2">Tuile <em>plate et mécanique</em></p>
+        </div>
+        <p class="label mono">Toiture en pente · plate · arrondie</p>
+        <p class="k2__serv">Rénovation, extension, neuf, dômes de couverture, travaux de faîtage, étanchéité, zinc, bac acier – particuliers et professionnels.</p>
+        <div class="k2__acts">
+          <a class="btn btn--ink" href="#contact" data-sujet="toit">Un projet de toiture ?</a>
+          <a class="link" href="#fiche-couverture" data-fiche="couverture">Tout sur la couverture</a>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- MÉTIERS: die fünf Gewerke aus dem Logo, vom Dach bis zum Fundament, jedes mit echtem Foto -->
-  <section class="metiers" id="metiers" aria-labelledby="metiers-titel">
-    <div class="wrap">
-      <h2 id="metiers-titel" class="metiers__titel reveal">Du faîtage<br>aux fondations.</h2>
-      <p class="metiers__intro reveal">Les cinq métiers de notre logo, sous le même toit. Un seul interlocuteur&nbsp;: vous appelez une fois, nos équipes s'occupent du reste.</p>
-
-      <ol class="gewerke">
-        <li class="gewerk reveal">
-          <h3>Charpente</h3>
-          <p>Neuve ou en rénovation, combles, fenêtres de toit Velux.</p>
-          <figure class="gewerk__bild"><img src="assets/img/echt-projekt-35.jpg" alt="Charpente bois avec deux fenêtres de toit vue de l'intérieur" width="1467" height="1392" loading="lazy"></figure>
-        </li>
-        <li class="gewerk reveal">
-          <h3>Couverture</h3>
-          <p>Ardoise, zinc, tuile. Faîtage, gouttières, démoussage.</p>
-          <figure class="gewerk__bild"><img src="assets/img/echt-projekt-25.jpg" alt="Toiture en zinc à tasseaux autour d'une souche de cheminée" width="1295" height="971" loading="lazy"></figure>
-        </li>
-        <li class="gewerk reveal">
-          <h3>Plomberie</h3>
-          <p>Salles de bain, robinetterie, recherche et réparation de fuites.</p>
-          <figure class="gewerk__bild"><img src="assets/img/echt-projekt-10.jpg" alt="Salle de bain sous combles avec baignoire et double vasque" width="1920" height="1440" loading="lazy"></figure>
-        </li>
-        <li class="gewerk reveal">
-          <h3>Chauffage</h3>
-          <p>Chaudières, radiateurs, plancher chauffant, entretien. Agréés RGE.</p>
-          <figure class="gewerk__bild"><img src="assets/img/echt-projekt-11.jpg" alt="Radiateur sèche-serviettes et douche à l'italienne" width="1920" height="2560" loading="lazy"></figure>
-        </li>
-        <li class="gewerk reveal">
-          <h3>Maçonnerie</h3>
-          <p>Ouvertures, terrasses, murs, clôtures, enduits.</p>
-          <figure class="gewerk__bild"><img src="assets/img/echt-projekt-14.jpg" alt="Mur en parpaings courbe et ferraillage d'une terrasse avant coulage" width="1920" height="1440" loading="lazy"></figure>
-        </li>
-      </ol>
+<!-- ============ K3 GOUTTIERES ============ -->
+<section class="k3" id="gouttieres" aria-labelledby="k3-title">
+  <svg class="k3__trait" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path id="k3Trait" d="M0,40 H1010 V900" />
+  </svg>
+  <div class="k3__grid wrap">
+    <div class="k3__text">
+      <p class="kicker mono"><span>02</span> Gouttières · noues · démoussage</p>
+      <h2 id="k3-title" class="h2">Une fois par an, la gouttière.</h2>
+      <p>Les gouttières ou chéneaux assurent un rôle essentiel pour l'évacuation des eaux de pluie. Obstruées, l'eau stagne ou coule le long des murs&nbsp;: infiltrations, crépi abîmé, à long terme les fondations. <strong>Il est essentiel de faire un nettoyage minimum une fois par an.</strong></p>
+      <p>Mousse, lichen, champignons poussent sur la toiture. Si vous avez des arbres culminants, un démoussage une fois tous les deux ans.</p>
+      <dl class="prices mono">
+        <div><dt>Nettoyage des gouttières</dt><dd>au temps passé</dd></div>
+        <div><dt>Démoussage avec produit</dt><dd>à deviser</dd></div>
+      </dl>
+      <a class="btn btn--ink" href="#contact" data-sujet="Nettoyage des gouttières">Prendre rendez-vous pour les gouttières</a>
     </div>
-  </section>
+    <figure class="k3__a par" data-speed="0.9"><img src="assets/img/echt-projekt-29.jpg" width="1920" height="2560" alt="Gouttière en zinc posée le long d'un toit en ardoise" loading="lazy" decoding="async"><figcaption class="mono">Chéneau zinc</figcaption></figure>
+    <figure class="k3__b par" data-speed="1.1"><img src="assets/img/echt-projekt-33.jpg" width="1920" height="1440" alt="Raccord en zinc avec descente d'eau pluviale sous une toiture en tuiles" loading="lazy" decoding="async"><figcaption class="mono">Raccord &amp; descente</figcaption></figure>
+    <figure class="k3__c par" data-speed="1.25"><img src="assets/img/echt-projekt-30.jpg" width="1920" height="2560" alt="Noue en zinc entre deux pans de tuiles" loading="lazy" decoding="async"><figcaption class="mono">Noue zinc</figcaption></figure>
+  </div>
+</section>
 
-  <!-- RÉALISATIONS: echte Projektfotos in freien Formaten -->
-  <section class="realisations" id="realisations" aria-labelledby="real-titel">
-    <div class="wrap">
-      <div class="realisations__kopf">
-        <h2 id="real-titel" class="realisations__titel reveal">Réalisations</h2>
-        <p class="realisations__intro reveal">Nos chantiers, photographiés par nos équipes. Zinc, tuile, ardoise&nbsp;: les toits de l'Ouest parisien.</p>
+<!-- ============ P3 WOW + K4 SOUS LE TOIT ============ -->
+<section class="k4" id="sous-le-toit" aria-labelledby="k4-title">
+  <div class="k4__track track">
+    <div class="k4__stage stage">
+      <div class="k4__out">
+        <img src="assets/img/echt-projekt-22.jpg" width="1512" height="2016" alt="Toiture en tuiles mécaniques avec fenêtre de toit, vue depuis le faîtage" loading="lazy" decoding="async">
+        <p class="k4__hint mono">La fenêtre de toit, vue du faîtage</p>
       </div>
-
-      <div class="strecke">
-        <figure class="foto foto--a">
-          <div class="foto__rahmen"><img src="assets/img/echt-projekt-13.jpg" alt="Dépendance en pierre couverte d'un toit en zinc" width="1920" height="1440" loading="lazy"></div>
-          <figcaption>Toiture zinc</figcaption>
-        </figure>
-        <figure class="foto foto--b">
-          <div class="foto__rahmen"><img src="assets/img/echt-projekt-23.jpg" alt="Couverture en ardoise avec noue et habillages en zinc" width="1224" height="1632" loading="lazy"></div>
-          <figcaption>Ardoise et zinc</figcaption>
-        </figure>
-        <figure class="foto foto--c">
-          <div class="foto__rahmen"><img src="assets/img/echt-projekt-28.jpg" alt="Toit de tuiles avec deux lucarnes et souche de cheminée en brique" width="1295" height="971" loading="lazy"></div>
-          <figcaption>Lucarnes et tuiles</figcaption>
-        </figure>
-        <figure class="foto foto--d">
-          <div class="foto__rahmen"><img src="assets/img/echt-projekt-22.jpg" alt="Toiture en tuiles terre cuite avec arêtier et fenêtre de toit" width="1512" height="2016" loading="lazy"></div>
-          <figcaption>Tuiles et arêtier</figcaption>
-        </figure>
-        <figure class="foto foto--e">
-          <div class="foto__rahmen"><img src="assets/img/echt-projekt-20.jpg" alt="Brisis en ardoise avec deux lucarnes sur une façade claire" width="1920" height="1440" loading="lazy"></div>
-          <figcaption>Brisis en ardoise, lucarnes</figcaption>
-        </figure>
-        <figure class="foto foto--f">
-          <div class="foto__rahmen"><img src="assets/img/echt-projekt-26.jpg" alt="Toit en tuiles et éléments en zinc à tasseaux près d'une cheminée" width="971" height="1295" loading="lazy"></div>
-          <figcaption>Zinc et tuiles</figcaption>
-        </figure>
-        <figure class="foto foto--g">
-          <div class="foto__rahmen"><img src="assets/img/echt-projekt-33.jpg" alt="Raccord en zinc entre un toit de tuiles plates et un mur" width="1920" height="1440" loading="lazy"></div>
-          <figcaption>Raccord zinc, tuiles plates</figcaption>
-        </figure>
-        <figure class="foto foto--h">
-          <div class="foto__rahmen"><img src="assets/img/echt-projekt-30.jpg" alt="Noue en zinc et souche de cheminée en brique sur un toit de tuiles" width="1224" height="1632" loading="lazy"></div>
-          <figcaption>Noue zinc</figcaption>
-        </figure>
-        <figure class="foto foto--i">
-          <div class="foto__rahmen"><img src="assets/img/echt-projekt-27.jpg" alt="Grand pan de tuiles avec deux fenêtres de toit" width="1295" height="971" loading="lazy"></div>
-          <figcaption>Tuiles, fenêtres de toit</figcaption>
-        </figure>
+      <div class="k4__in">
+        <div class="k4__persp">
+          <img class="k4__img" src="assets/img/echt-projekt-35.jpg" width="2560" height="2430" alt="Deux fenêtres de toit Velux posées entre les chevrons, vue de l'intérieur" loading="lazy" decoding="async">
+        </div>
+        <svg class="k4__lines" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="180" y1="0" x2="180" y2="1000"/><line x1="820" y1="0" x2="820" y2="1000"/>
+          <line x1="0" y1="190" x2="1000" y2="190"/><line x1="0" y1="610" x2="1000" y2="610"/>
+        </svg>
       </div>
-    </div>
-  </section>
-
-  <!-- ÉQUIPE -->
-  <section class="equipe" id="equipe" aria-labelledby="equipe-titel">
-    <div class="wrap equipe__in">
-      <h2 id="equipe-titel" class="equipe__titel reveal"><span class="equipe__zahl">7</span><span class="equipe__wort">artisans<br>sur le terrain.</span></h2>
-      <div class="equipe__rest">
-        <ul class="rollen reveal">
-          <li><strong>2</strong> charpentiers-couvreurs</li>
-          <li><strong>2</strong> couvreurs</li>
-          <li><strong>1</strong> chef d'équipe plombier-chauffagiste</li>
-          <li><strong>2</strong> plombiers-chauffagistes</li>
+      <svg class="k4__gable" aria-hidden="true"><polygon id="p3Gable" points="0,0 0,0 0,0"/></svg>
+      <div class="k4__text">
+        <p class="kicker mono"><span>03</span> Sous le toit · Velux &amp; charpente</p>
+        <h2 id="k4-title" class="h2">Nous posons exclusivement la marque Velux.</h2>
+        <p>Les fenêtres de toit vous permettent une ouverture dans la toiture et ramènent de la clarté et de la lumière dans une pièce sombre.</p>
+        <ul class="ticks">
+          <li>volets roulants extérieurs électriques ou solaires</li>
+          <li>stores intérieurs manuels, solaires ou électriques</li>
         </ul>
-        <p class="equipe__satz reveal">Agréés RGE pour le chauffage et Professionnel du Gaz Installation. Au bureau, une responsable administrative vous répond.</p>
+        <p class="label mono">2 charpentiers-couvreurs expérimentés dans l'équipe</p>
+        <a class="btn btn--leaf" href="#contact" data-sujet="Fenêtre de toit Velux">Une fenêtre de toit ?</a>
       </div>
+      <div class="k4__bloom" aria-hidden="true"></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- RÉGION: Karte mit echten Fahrtpauschalen -->
-  <section class="region" id="region" aria-labelledby="region-titel">
-    <div class="wrap">
-      <h2 id="region-titel" class="region__titel reveal">Croissy, et vingt<br>kilomètres autour.</h2>
-      <div class="region__grid">
-        <figure class="karte reveal">
-          <svg viewBox="-330 -330 660 660" role="img" aria-labelledby="karte-titel">
-            <title id="karte-titel">Communes desservies autour de Croissy-sur-Seine, avec les zones de déplacement</title>
-            <g class="karte__ringe">
-              <circle r="300"/>
-              <circle r="225"/>
-              <circle r="150"/>
-            </g>
-            <g class="karte__preise">
-              <text x="-212" y="218">70 €</text>
-              <text x="-159" y="165">55 €</text>
-              <text x="-106" y="112">45 €</text>
-            </g>
-            <g class="karte__punkte">
-              <circle cx="19.5" cy="-16.5" r="5"><title>Chatou</title></circle>
-              <circle cx="-9" cy="-24" r="5"><title>Le Vésinet</title></circle>
-              <circle cx="10.5" cy="-49.5" r="5"><title>Montesson</title></circle>
-              <circle cx="-36" cy="-24" r="5"><title>Le Pecq</title></circle>
-              <circle cx="55.5" cy="-78" r="5"><title>Houilles</title></circle>
-              <circle cx="42" cy="-54" r="5"><title>Carrières-sur-Seine</title></circle>
-              <circle cx="22.5" cy="-96" r="5"><title>Sartrouville</title></circle>
-              <circle cx="1.5" cy="24" r="5"><title>Bougival</title></circle>
-              <circle cx="-27" cy="30" r="5"><title>Louveciennes</title></circle>
-              <circle cx="-51" cy="-31.5" r="5"><title>Saint-Germain-en-Laye</title></circle>
-              <circle cx="-70.5" cy="-3" r="5"><title>Mareil-Marly</title></circle>
-              <circle cx="46.5" cy="3" r="5"><title>Rueil-Malmaison</title></circle>
-              <circle cx="-108" cy="-45" r="5"><title>Chambourcy</title></circle>
-              <circle cx="-177" cy="-70.5" r="5"><title>Orgeval</title></circle>
-              <circle cx="-82.5" cy="-12" r="5"><title>Fourqueux</title></circle>
-              <circle cx="87" cy="58.5" r="5"><title>Saint-Cloud</title></circle>
-              <circle cx="52.5" cy="57" r="5"><title>Garches</title></circle>
-              <circle cx="135" cy="31.5" r="5"><title>Paris XVI</title></circle>
-            </g>
-            <g class="karte__orte" aria-hidden="true">
-              <text x="-177" y="-86" text-anchor="middle">Orgeval</text>
-              <text x="-108" y="-60" text-anchor="middle">Chambourcy</text>
-              <text x="-64" y="-34" text-anchor="end">Saint-Germain</text>
-              <text x="32" y="-98">Sartrouville</text>
-              <text x="66" y="-74">Houilles</text>
-              <text x="57" y="8">Rueil-Malmaison</text>
-              <text x="97" y="64">Saint-Cloud</text>
-              <text x="145" y="37">Paris XVI</text>
-            </g>
-            <circle class="karte__mitte" r="9"/>
-            <text class="karte__croissy" x="0" y="36" text-anchor="middle">Croissy</text>
-          </svg>
-        </figure>
+<!-- ============ K5 L'EAU ============ -->
+<section class="k5" id="l-eau" aria-labelledby="k5-title">
+  <div class="k5__grid wrap">
+    <figure class="k5__big">
+      <div class="k5__zoom"><img src="assets/img/echt-projekt-10.jpg" width="1920" height="1440" alt="Salle de bain rénovée sous pente : baignoire, double vasque et colonne de douche" loading="lazy" decoding="async"></div>
+      <svg class="k5__trait" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line id="k5Trait" x1="76.5" y1="-10" x2="76.5" y2="100"/></svg>
+    </figure>
+    <figure class="k5__small"><img src="assets/img/echt-projekt-09.jpg" width="600" height="800" alt="Douche à l'italienne avec paroi vitrée et meuble vasque" loading="lazy" decoding="async"></figure>
+    <div class="k5__text">
+      <p class="kicker mono"><span>04</span> Plomberie · salle de bain</p>
+      <h2 id="k5-title" class="h2">Une fuite&#8239;? On cherche. On répare.</h2>
+      <div class="acc">
+        <details open>
+          <summary><span class="mono">a</span>Dépannage / Fuites</summary>
+          <p>Recherche et réparation de toutes fuites, débouchage de toilettes et mécanisme de chasse d'eau, dégorgement de canalisation, dépannages d'urgence. Siphon, joints, robinetterie, étanchéité.</p>
+        </details>
+        <details>
+          <summary><span class="mono">b</span>Salle de bain / Robinetterie</summary>
+          <p>Création, rénovation totale ou partielle de salles de bain et WC (suspendus ou non). Pose de faïence, carrelage, receveur de douche, baignoire, robinetterie et meubles.</p>
+        </details>
+        <details>
+          <summary><span class="mono">c</span>Traitement de l'eau</summary>
+          <p>Adoucisseurs d'eau (normal ou électronique), chauffe-eau électrique ou à gaz, cylindrique ou extra-plat, groupe de sécurité, réducteur de pression, vannes d'arrêt.</p>
+        </details>
+      </div>
+      <p class="priceline mono">Forfait dégorgement&nbsp;: <b>140,00&nbsp;€&nbsp;HT</b> <span>(1&nbsp;h de main-d'œuvre + déplacement)</span></p>
+      <div class="k5__acts">
+        <a class="btn btn--leaf" href="tel:+33134800420">Appeler pour un dépannage</a>
+        <a class="link" href="tel:+33660326290">Mobile 06 60 32 62 90</a>
+      </div>
+      <a class="link link--s" href="#fiche-plomberie" data-fiche="plomberie">Tout sur la plomberie et le chauffage</a>
+    </div>
+  </div>
+  <div class="bridge56" aria-hidden="true">
+    <div class="bridge56__night"></div>
+    <svg viewBox="0 0 1000 400" preserveAspectRatio="none"><g class="bars"></g></svg>
+  </div>
+</section>
 
-        <div class="region__text">
-          <p class="reveal">Nos équipes partent du boulevard Fernand Hostachy. Le déplacement est forfaitaire, selon la distance.</p>
-          <dl class="zonen reveal">
-            <div><dt>Croissy-sur-Seine</dt><dd>35 €</dd></div>
-            <div><dt>Moins de 10 km</dt><dd>45 €</dd></div>
-            <div><dt>De 10 à 15 km</dt><dd>55 €</dd></div>
-            <div><dt>De 15 à 20 km</dt><dd>70 €</dd></div>
-          </dl>
-          <p class="zonen__hinweis reveal">Tarifs HT au 2 janvier 2024. Main-d'œuvre&nbsp;: 70&nbsp;€ HT l'heure, 90&nbsp;€ HT à Paris.</p>
-          <p class="karte__liste reveal">Croissy-sur-Seine, Le Vésinet, Chatou, Montesson, Le Pecq, Houilles, Carrières-sur-Seine, Sartrouville, Bougival, Louveciennes, Saint-Germain-en-Laye, Mareil-Marly, Rueil-Malmaison, Chambourcy, Orgeval, Fourqueux, Saint-Cloud, Garches, Paris XVI.</p>
+<!-- ============ K6 LA CHALEUR ============ -->
+<section class="k6" id="la-chaleur" aria-labelledby="k6-title">
+  <div class="k6__track track">
+    <div class="k6__stage stage">
+      <figure class="k6__photo">
+        <img src="assets/img/echt-projekt-11.jpg" width="1920" height="2560" alt="Sèche-serviettes blanc et douche vitrée posés par Tefaur" loading="lazy" decoding="async">
+        <svg class="k6__bars" viewBox="0 0 1920 2560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      </figure>
+      <div class="k6__text">
+        <p class="kicker mono"><span>05</span> Chauffage · RGE</p>
+        <h2 id="k6-title" class="h2 h2--m">Chaudière gaz ou fioul. Entretien, installation, dépannage.</h2>
+        <p class="k6__intro">Installation de chaudière (condensation, basse température), radiateurs (fonte, acier, sèche-serviette), plancher chauffant.</p>
+        <p class="label mono k6__rge">Agréés RGE sur la partie chauffage et PG installation</p>
+        <div class="seg" role="group" aria-label="Type de chaudière">
+          <button type="button" class="seg__b is-on" data-fuel="gaz" aria-pressed="true">Gaz</button>
+          <button type="button" class="seg__b" data-fuel="fioul" aria-pressed="false">Fioul</button>
         </div>
+        <ol class="tarif mono" aria-live="polite">
+          <li data-fuel="gaz"><span>Entretien chaudière gaz, sans contrat</span><b data-count="165">165</b></li>
+          <li data-fuel="gaz"><span>Avec contrat*</span><b data-count="185">185</b></li>
+          <li data-fuel="gaz"><span>Avec contrat* + chauffe-eau gaz</span><b data-count="205">205</b></li>
+          <li data-fuel="fioul"><span>Entretien chaudière fioul, sans contrat</span><b data-count="185">185</b></li>
+          <li data-fuel="fioul"><span>Avec contrat*</span><b data-count="250">250</b></li>
+          <li data-fuel="fioul"><span>Avec contrat* + chauffe-eau gaz</span><b data-count="280">280</b></li>
+          <li><span>Entretien chauffe-eau gaz</span><b data-count="175">175</b></li>
+          <li><span>Désembouage, une matinée (1 / 2 types)</span><b><i data-count="670">670</i>&#8239;/&#8239;<i data-count="770">770</i></b></li>
+        </ol>
+        <p class="note mono">€ HT · *contrats incluant 1 dépannage et ramonage conduit</p>
+        <a class="btn btn--sun" href="#contact" data-sujet="chaudiere">Demander un contrat d'entretien</a>
+      </div>
+      <div class="k6__wipe" aria-hidden="true"><svg viewBox="0 0 1000 300" preserveAspectRatio="none"><g class="courses"></g></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ K7 LES MURS ============ -->
+<section class="k7" id="les-murs" aria-labelledby="k7-title">
+  <div class="wrap k7__head">
+    <p class="kicker mono"><span>06</span> Maçonnerie · gros œuvre, second œuvre</p>
+    <h2 id="k7-title" class="h2 h2--xl">Ouvrir un mur. Couler une dalle. Monter un muret.</h2>
+    <p class="k7__intro">Nous réalisons des travaux de maçonnerie de gros œuvre, second œuvre et petite maçonnerie.</p>
+  </div>
+  <div class="k7__body wrap">
+    <figure class="k7__big par" data-speed="0.85"><img src="assets/img/echt-projekt-14.jpg" width="1920" height="1440" alt="Mur courbe en blocs béton monté autour d'une terrasse, au bord d'une piscine" loading="lazy" decoding="async"></figure>
+    <figure class="k7__small par" data-speed="1.2"><img src="assets/img/echt-projekt-17.jpg" width="555" height="416" alt="Ouverture créée avec verrière d'atelier et porte vitrée" loading="lazy" decoding="async"></figure>
+    <ul class="words" aria-label="Nos réalisations en maçonnerie">
+      <li>abris de jardin</li><li>ouverture de murs ou de fenêtres</li><li>chapes et dalles</li><li>plâtrerie</li><li>terrasse</li><li>dallages</li><li>clôtures</li><li>muret</li><li>descente de garage</li><li>reprise de cheminée</li><li>isolation</li><li>enduits extérieurs</li>
+    </ul>
+  </div>
+  <figure class="k7__wide wrap">
+    <img src="assets/img/echt-projekt-13.jpg" width="1920" height="1440" alt="Dépendance en pierre de taille avec toiture en zinc, côté jardin" loading="lazy" decoding="async">
+    <figcaption class="mono">Maçonnerie + couverture zinc</figcaption>
+  </figure>
+  <div class="wrap k7__foot">
+    <blockquote class="quote quote--l">« L'objectif premier est la satisfaction de nos clients. »</blockquote>
+    <div class="k7__acts">
+      <a class="btn btn--ink" href="#contact" data-sujet="Maçonnerie">Parler de mon chantier</a>
+      <a class="link" href="#fiche-maconnerie" data-fiche="maconnerie">Tout sur la maçonnerie</a>
+    </div>
+  </div>
+  <svg class="k7__arc" viewBox="0 0 400 400" aria-hidden="true"><path id="k7Arc" d="M-600,330 C-300,330 -120,250 60,200 A140,140 0 1 1 60,200.1"/></svg>
+</section>
+
+<!-- ============ K8 TARIFS ============ -->
+<section class="k8" id="tarifs" aria-labelledby="k8-title">
+  <div class="k8__track track">
+    <div class="k8__stage stage">
+      <div class="zones">
+        <svg class="zones__svg" viewBox="0 0 600 600" role="group" aria-label="Zones de déplacement autour de Croissy-sur-Seine">
+          <g class="zones__rings">
+            <circle class="ring" data-z="4" cx="300" cy="300" r="280"/>
+            <circle class="ring" data-z="3" cx="300" cy="300" r="212"/>
+            <circle class="ring" data-z="2" cx="300" cy="300" r="144"/>
+            <circle class="ring" data-z="1" cx="300" cy="300" r="76"/>
+          </g>
+          <g class="zones__hit">
+            <circle data-z="4" cx="300" cy="300" r="280" tabindex="-1"/>
+            <circle data-z="3" cx="300" cy="300" r="212" tabindex="-1"/>
+            <circle data-z="2" cx="300" cy="300" r="144" tabindex="-1"/>
+            <circle data-z="1" cx="300" cy="300" r="76" tabindex="-1"/>
+          </g>
+          <g class="zones__lab mono">
+            <text x="300" y="296">Croissy-</text><text x="300" y="318">sur-Seine</text>
+            <text x="300" y="174">2</text><text x="300" y="106">3</text><text x="300" y="38">4</text>
+          </g>
+        </svg>
+      </div>
+      <div class="k8__text">
+        <p class="kicker mono"><span>07</span> Tarifs affichés</p>
+        <h2 id="k8-title" class="h2">Le déplacement, en quatre zones.</h2>
+        <ol class="zlist mono">
+          <li data-z="1"><span><i>Z1</i> Croissy-sur-Seine</span><b><em data-count="35">35</em> €</b></li>
+          <li data-z="2"><span><i>Z2</i> rayon &lt; 10 km, communes limitrophes</span><b><em data-count="45">45</em> €</b></li>
+          <li data-z="3"><span><i>Z3</i> 10 – 15 km</span><b><em data-count="55">55</em> €</b></li>
+          <li data-z="4"><span><i>Z4</i> 15 – 20 km</span><b><em data-count="70">70</em> €</b></li>
+        </ol>
+        <p class="note mono">Forfaits HT · tarifs en vigueur au 01.01.2024</p>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- CONTACT -->
-  <section class="kontakt" id="contact" aria-labelledby="kontakt-titel">
-    <div class="wrap">
-      <h2 id="kontakt-titel" class="kontakt__titel reveal">Parlons de votre maison.</h2>
-      <div class="kontakt__grid">
-        <div class="kontakt__info">
-          <a class="kontakt__tel reveal" href="tel:+33134800420">01 34 80 04 20</a>
-          <dl class="kontakt__daten reveal">
-            <div><dt>Mobile</dt><dd><a href="tel:+33660326290">06 60 32 62 90</a></dd></div>
-            <div><dt>E-mail</dt><dd><a href="mailto:contact@tefaur.fr">contact@tefaur.fr</a></dd></div>
-            <div><dt>Boutique</dt><dd>23 bd Fernand Hostachy<br>78290 Croissy-sur-Seine</dd></div>
-            <div><dt>Horaires</dt><dd>Lun, mer&nbsp;: 9h30–12h, 14h–17h30<br>Mar, jeu, ven&nbsp;: 9h30–13h</dd></div>
-          </dl>
+  <div class="k8__after wrap">
+    <dl class="rates mono">
+      <div><dt>Main-d'œuvre dépannage</dt><dd>70 € HT / h</dd></div>
+      <div><dt>Main-d'œuvre à Paris</dt><dd>90 € HT / h</dd></div>
+      <div><dt>Autres heures sur chantier</dt><dd>60 / 65 € HT / h</dd></div>
+    </dl>
+
+    <form class="sim" id="simulateur" aria-labelledby="sim-title" novalidate>
+      <div class="sim__head">
+        <h3 id="sim-title" class="h3">Simulateur de visite</h3>
+        <p>Combien coûte un passage chez vous&#8239;? Choisissez, on calcule avec nos tarifs publics.</p>
+      </div>
+      <fieldset class="sim__f sim__zones">
+        <legend class="label mono">1 · Zone</legend>
+        <div class="chips">
+          <label><input type="radio" name="zone" value="1" checked><span>Croissy</span></label>
+          <label><input type="radio" name="zone" value="2"><span>&lt; 10 km</span></label>
+          <label><input type="radio" name="zone" value="3"><span>10–15 km</span></label>
+          <label><input type="radio" name="zone" value="4"><span>15–20 km</span></label>
         </div>
-
-        <form class="formular reveal" id="formular" action="mailto:contact@tefaur.fr" method="post" enctype="text/plain">
-          <label><span>Nom</span><input type="text" name="Nom" autocomplete="name" required></label>
-          <label><span>Téléphone</span><input type="tel" name="Telephone" autocomplete="tel" required></label>
-          <label><span>E-mail</span><input type="email" name="Email" autocomplete="email"></label>
-          <label><span>Votre projet</span><textarea name="Projet" rows="4" required></textarea></label>
-          <button class="senden" type="submit">Envoyer la demande
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12h15M13 6l6 6-6 6"/></svg>
-          </button>
-          <p class="formular__alt">Ou directement&nbsp;: <a href="tel:+33134800420">01 34 80 04 20</a> · <a href="mailto:contact@tefaur.fr">contact@tefaur.fr</a></p>
-        </form>
+        <p class="sim__paris mono" hidden>À Paris, le tarif horaire s'applique sans zone de déplacement affichée.</p>
+      </fieldset>
+      <fieldset class="sim__f">
+        <legend class="label mono">2 · Intervention</legend>
+        <div class="chips chips--2">
+          <label><input type="radio" name="art" value="depannage" checked><span>Dépannage <small>70 € HT/h</small></span></label>
+          <label><input type="radio" name="art" value="paris"><span>Paris <small>90 € HT/h</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="sim__f">
+        <legend class="label mono">3 · Durée estimée</legend>
+        <div class="range">
+          <input type="range" name="h" min="1" max="4" step="1" value="2" aria-label="Nombre d'heures" aria-valuetext="2 heures">
+          <output class="mono" for="h"><b>2</b> h</output>
+        </div>
+        <div class="range__ticks mono" aria-hidden="true"><span>1 h</span><span>2 h</span><span>3 h</span><span>4 h</span></div>
+      </fieldset>
+      <fieldset class="sim__f">
+        <legend class="label mono">ou un forfait</legend>
+        <div class="chips chips--fx">
+          <label><input type="checkbox" name="forfait" value="degorgement"><span>Forfait dégorgement <small>140 € HT</small></span></label>
+          <label><input type="checkbox" name="forfait" value="ramonage"><span>Ramonage cheminée bois <small>90 € HT</small></span></label>
+          <label><input type="checkbox" name="forfait" value="chaudiere"><span>Entretien chaudière gaz <small>165 € HT</small></span></label>
+        </div>
+      </fieldset>
+      <div class="sim__out" aria-live="polite">
+        <p class="sim__calc mono">Déplacement 35 € HT + main-d'œuvre 2 h × 70 € HT</p>
+        <p class="sim__total"><span class="mono">=</span> <b class="mono">175</b> <span>€ HT</span></p>
+        <p class="note mono">estimation indicative, hors pièces, tarifs au 01.01.2024</p>
+        <button type="submit" class="btn btn--leaf">Envoyer cette estimation</button>
       </div>
-    </div>
-  </section>
+    </form>
+    <p class="k8__links">
+      <a class="link" href="#fiche-tarifs" data-fiche="tarifs">Tous les tarifs</a>
+      <a class="link link--s" href="#fiche-aides" data-fiche="aides">Aides financières</a>
+    </p>
+  </div>
+</section>
 
+<!-- ============ K9 EQUIPE & SECTEUR ============ -->
+<section class="k9" id="equipe" aria-labelledby="k9-title">
+  <div class="k9__bg"><img src="assets/img/echt-projekt-20.jpg" width="1920" height="1440" alt="" loading="lazy" decoding="async"></div>
+  <svg class="k9__ring" viewBox="0 0 1000 1000" aria-hidden="true">
+    <defs><path id="ringPath" d="M500,500 m-420,0 a420,420 0 1,1 840,0 a420,420 0 1,1 -840,0"/></defs>
+    <circle cx="500" cy="500" r="420"/>
+    <text><textPath href="#ringPath">Croissy/Seine · Le Vésinet · Montesson · Chatou · Le Pecq · Houilles · Carrières/Seine · Sartrouville · Bougival · Louveciennes · Saint-Germain-en-Laye · Mareil-Marly · Rueil Malmaison · Chambourcy · Orgeval · Fourqueux · Saint-Cloud · Garches · Paris XVI · </textPath></text>
+  </svg>
+  <svg class="k9__poles" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="0" x2="6" y2="100"/><line x1="94" y1="0" x2="94" y2="100"/></svg>
+  <div class="wrap k9__in">
+    <p class="kicker mono"><span>08</span> L'équipe &amp; le secteur</p>
+    <h2 id="k9-title" class="h2 h2--xl">Sept sur le terrain.</h2>
+    <p class="k9__intro">Nos charpentiers, couvreurs, plombiers-chauffagistes et maçons sont des professionnels formés et expérimentés.</p>
+    <ul class="team">
+      <li><b class="mono" data-count="2">2</b><span>charpentiers-couvreurs</span></li>
+      <li><b class="mono" data-count="2">2</b><span>couvreurs</span></li>
+      <li><b class="mono" data-count="1">1</b><span>chef d'équipe plombier-chauffagiste</span></li>
+      <li><b class="mono" data-count="2">2</b><span>plombiers-chauffagistes</span></li>
+    </ul>
+    <p class="label mono k9__office">Au bureau&nbsp;: 1 responsable administrative et le gérant</p>
+    <figure class="k9__small"><img src="assets/img/echt-projekt-26.jpg" width="1920" height="2560" alt="Couverture en tuiles et verrière en zinc entre deux souches de cheminée" loading="lazy" decoding="async"></figure>
+  </div>
+  <div class="marquee" aria-label="Communes d'intervention">
+    <ul class="marquee__row">
+      <li>Croissy/Seine</li><li>Le Vésinet</li><li>Montesson</li><li>Chatou</li><li>Le Pecq</li><li>Houilles</li><li>Carrières/Seine</li><li>Sartrouville</li><li>Bougival</li><li>Louveciennes</li><li>Saint-Germain-en-Laye</li><li>Mareil-Marly</li><li>Rueil Malmaison</li><li>Chambourcy</li><li>Orgeval</li><li>Fourqueux</li><li>Saint-Cloud</li><li>Garches</li><li>Paris XVI</li>
+    </ul>
+  </div>
+  <div class="wrap k9__cta">
+    <a class="btn btn--sun" href="tel:+33134800420">Votre commune est dans la liste&#8239;? Appelez-nous.</a>
+  </div>
+  <div class="k9__wipe" aria-hidden="true"></div>
+</section>
+
+<!-- ============ K10 CONTACT ============ -->
+<section class="k10" id="contact" aria-labelledby="k10-title">
+  <figure class="k10__strip"><img src="assets/img/echt-projekt-28.jpg" width="2560" height="1920" alt="Maison avec lucarnes et toiture en tuiles rénovée, sous un ciel bleu" loading="lazy" decoding="async"></figure>
+  <div class="wrap k10__grid">
+    <div class="k10__info">
+      <svg class="k10__gable" viewBox="0 0 400 60" aria-hidden="true"><polyline points="0,58 200,4 400,58"/></svg>
+      <p class="kicker mono"><span>09</span> Contact</p>
+      <h2 id="k10-title" class="h2">Venez nous en parler.</h2>
+      <address>
+        <p><span class="label mono">Boutique</span>23 Bd Fernand Hostachy, 78290 Croissy-sur-Seine</p>
+        <p><span class="label mono">Dépôt</span>30 av Émile Augier, 78290 Croissy-sur-Seine</p>
+      </address>
+      <table class="hours mono">
+        <caption class="label">Horaires de la boutique</caption>
+        <tr><th scope="row">Lun, Mer</th><td>9:30–12:00 · 14:00–17:30</td></tr>
+        <tr><th scope="row">Mar, Jeu, Ven</th><td>9:30–13:00</td></tr>
+        <tr><th scope="row">Sam–Dim</th><td>fermé</td></tr>
+      </table>
+      <p class="k10__tel"><a href="tel:+33134800420">01 34 80 04 20</a><svg class="k10__under" viewBox="0 0 400 8" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="4" x2="400" y2="4"/></svg></p>
+      <p class="k10__more"><a href="tel:+33660326290">Mobile 06 60 32 62 90</a> · <a href="mailto:contact@tefaur.fr">contact@tefaur.fr</a></p>
+      <a class="btn btn--ghost-ink" href="https://www.google.com/search?q=Tefaur+Croissy-sur-Seine+avis" target="_blank" rel="noopener noreferrer">Voir les avis sur Google</a>
+    </div>
+    <form class="form" id="form" action="mailto:contact@tefaur.fr" method="post" enctype="text/plain">
+      <h3 class="h3">Votre demande</h3>
+      <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="f-msg">Votre demande</label><textarea id="f-msg" name="demande" rows="5" required placeholder="Toiture, fuite, chaudière, mur… et votre commune"></textarea></div>
+      <button class="btn btn--leaf btn--full" type="submit">Envoyer ma demande</button>
+      <p class="form__alt">Votre messagerie s'ouvre avec la demande prête. Ou appelez le <a href="tel:+33134800420">01 34 80 04 20</a>.</p>
+      <p class="form__msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
 </main>
 
-<!-- PX-BAUSTEINE-START -->
-<style>
-/* PROJEKT EX Pflichtbausteine */
-.px-block{padding:56px 20px;font:inherit}.px-wrap{max-width:1080px;margin:0 auto}.px-block h2{font-size:clamp(26px,4vw,38px);margin:0 0 18px}
-.px-karte{border:1px solid rgba(127,127,127,.28);border-radius:16px;padding:20px;margin:0 0 14px}
-.px-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;margin:6px 8px 0 0;color:inherit}
-.px-btn--voll{background:#7fbf76;color:#fff;border-color:#7fbf76}
-.px-form{display:grid;gap:12px;max-width:640px}.px-form label{font-weight:600;font-size:15px}.px-form input,.px-form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid rgba(127,127,127,.45);border-radius:10px;font:inherit;background:transparent;color:inherit}
-.px-hinweis{font-size:14px;opacity:.85;margin:10px 0 0}.px-klein{font-size:13px;opacity:.75}.px-sterne{font-weight:700;font-size:20px}
-</style>
-<section class="px-block" id="px-bewertungen" data-px="bewertungen"><div class="px-wrap"><h2>Avis</h2><a class="px-btn px-btn--voll" data-px="google-bewertungen" href="https://www.google.com/search?q=Tefaur+Croissy-sur-Seine+Bewertungen" target="_blank" rel="noopener">Voir les avis sur Google</a></div></section>
-<script>
-(function(){var f=document.getElementById('px-kontakt-form');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
-var g=function(n){var x=f.querySelector('[name='+n+']');return x?x.value.trim():''};
-var body=f.getAttribute('data-l-name')+': '+g('name')+'\n'+f.getAttribute('data-l-tel')+': '+g('telefon')+'\n'+f.getAttribute('data-l-mail')+': '+g('email')+'\n\n'+g('anliegen');
-location.href='mailto:'+f.getAttribute('data-mail')+'?subject='+encodeURIComponent(f.getAttribute('data-betreff'))+'&body='+encodeURIComponent(body);});})();
-</script>
-<!-- PX-BAUSTEINE-ENDE -->
-<footer class="fuss">
-  <div class="wrap fuss__in">
-    <a class="fuss__logo" href="#top"><img src="assets/img/logo-original.png" alt="Tefaur" width="1920" height="428" loading="lazy"></a>
-    <p>SARL Tefaur · 23 bd Fernand Hostachy, 78290 Croissy-sur-Seine</p>
-    <nav class="fuss__nav" aria-label="Informations légales">
-      <a href="#">Mentions légales</a>
-      <a href="#">Confidentialité</a>
-    </nav>
-    <p class="fuss__copy">© <span id="jahr">2026</span> Tefaur</p>
+<!-- ============ FUSS ============ -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <span class="foot__plate"><img data-px-logo="original" src="assets/img/logo-original.png" width="1920" height="428" alt="Sté TEFAUR" loading="lazy"></span>
+      <p>Entreprise du bâtiment à Croissy/Seine depuis 1987. Couverture, plomberie, chauffage, maçonnerie – particuliers et professionnels.</p>
+    </div>
+    <div>
+      <p class="label mono">Adresses</p>
+      <p>Boutique&nbsp;: 23 Bd Fernand Hostachy<br>Dépôt&nbsp;: 30 av Émile Augier<br>78290 Croissy-sur-Seine</p>
+    </div>
+    <div>
+      <p class="label mono">Joindre</p>
+      <p><a href="tel:+33134800420">Fixe 01 34 80 04 20</a><br><a href="tel:+33660326290">Mobile 06 60 32 62 90</a><br><a href="mailto:contact@tefaur.fr">contact@tefaur.fr</a></p>
+    </div>
+    <div>
+      <p class="label mono">Avis</p>
+      <p><a href="https://www.google.com/search?q=Tefaur+Croissy-sur-Seine+avis" target="_blank" rel="noopener noreferrer">Voir les avis sur Google</a></p>
+      <p class="foot__small">Aucun réseau social trouvé sur le site actuel.</p>
+    </div>
+  </div>
+  <div class="wrap foot__legal">
+    <p>© 2026 SARL TEFAUR · <a href="#fiche-mentions" data-fiche="mentions">Mentions légales Tefaur</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz / Politique de confidentialité</a></p>
+    <p class="foot__demo">Demo-Entwurf von PROJEKT EX (projektex.de)</p>
   </div>
 </footer>
 
-<div class="leiste" aria-label="Contact rapide">
-  <a class="leiste__tel" href="tel:+33134800420">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
-    Appeler
-  </a>
-  <a class="leiste__devis" href="#contact">Devis</a>
-</div>
+<nav class="dock" aria-label="Contact rapide">
+  <a class="dock__call" href="tel:+33134800420"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Appeler</a>
+  <a class="dock__ask" href="#contact">Demande</a>
+</nav>
 
-<script src="assets/js/main.js" defer></script>
+<!-- ============ FICHES (Unterseiten) ============ -->
+<dialog class="fiche" id="fiche-couverture" aria-labelledby="fc-t">
+  <div class="fiche__in">
+    <button class="fiche__x" type="button" data-close>Retour à la page</button>
+    <p class="kicker mono">Fiche · Couverture</p>
+    <h2 id="fc-t" class="h2">La couverture.</h2>
+    <p class="fiche__lead">Rénovation, réparation, extension, création, neuf, entretien. La toiture est sans aucun doute l'élément le plus important de votre maison. Outre sa fonction protectrice, elle participe également à l'isolation et la régulation thermique. En prendre soin régulièrement est nécessaire.</p>
+    <h3 class="h3">Les différents types de toiture</h3>
+    <dl class="fiche__dl">
+      <div><dt>Toiture en pente</dt><dd>À 2 pans, à 4 pans, monopente à versant unique, en croupe, en « T » ou en « L » : la toiture en pente regroupe de nombreuses formes et particularités.</dd></div>
+      <div><dt>Toiture plate</dt><dd>Comme son nom l'indique, plate. Elle peut permettre d'y aménager une terrasse ou un espace végétalisé.</dd></div>
+      <div><dt>Toiture arrondie</dt><dd>Moins répandue que les deux précédentes, elle est de plus en plus demandée.</dd></div>
+    </dl>
+    <h3 class="h3">Les principaux revêtements</h3>
+    <ul class="ticks"><li>Ardoise</li><li>Zinc (naturel, pré patiné, quartz)</li><li>Tuile plate et mécanique</li></ul>
+    <h3 class="h3">Services complémentaires</h3>
+    <dl class="fiche__dl">
+      <div><dt>Pose de gouttières et entretien</dt><dd>Les gouttières ou chéneaux assurent un rôle essentiel pour l'évacuation des eaux de pluie. Obstruées, l'eau risque de stagner ou de s'écouler le long des murs : infiltrations d'eau, crépi abîmé, voire à long terme les fondations. Il est essentiel de faire un nettoyage minimum une fois par an.</dd></div>
+      <div><dt>Démoussage et nettoyage du toit</dt><dd>Mousse, lichen, champignons peuvent pousser sur votre toiture et causer des dégâts en se propageant. Avec des arbres culminants : un nettoyage une fois tous les deux ans.</dd></div>
+      <div><dt>Fenêtres de toit et ouvertures</dt><dd>Nous posons exclusivement la marque Velux, avec volets roulants extérieurs électriques ou solaires, stores intérieurs manuels, solaires ou électriques.</dd></div>
+    </dl>
+    <a class="btn btn--ink" href="#contact" data-sujet="toit" data-close>Un projet de toiture ?</a>
+  </div>
+</dialog>
+
+<dialog class="fiche" id="fiche-plomberie" aria-labelledby="fp-t">
+  <div class="fiche__in">
+    <button class="fiche__x" type="button" data-close>Retour à la page</button>
+    <p class="kicker mono">Fiche · Plomberie &amp; chauffage</p>
+    <h2 id="fp-t" class="h2">La plomberie et le chauffage.</h2>
+    <p class="fiche__lead">Monter, réparer, entretenir les canalisations de gaz et d'eau avant et après l'installation des appareils. Pose et réparation des appareils sanitaires : baignoire, chauffe-eau, compteur, robinetterie.</p>
+    <h3 class="h3">Plomberie</h3>
+    <dl class="fiche__dl">
+      <div><dt>Dépannage / Fuites</dt><dd>Recherche et réparation de toutes fuites, débouchage de toilettes et mécanisme (chasse d'eau), dégorgement de canalisation, dépannages d'urgence. Changement de siphon, mécanismes de WC, robinetterie, remplacement de joints, étanchéité.</dd></div>
+      <div><dt>Salle de bain / Robinetterie</dt><dd>Création, rénovation totale ou partielle de salles de bain et WC (suspendus ou non). Pose de faïence, carrelage, receveur de douche, baignoire, robinetterie et meubles.</dd></div>
+      <div><dt>Traitement de l'eau</dt><dd>Adoucisseurs d'eau (normal ou électronique), chauffe-eau (électrique ou à gaz, cylindrique ou extra-plat), groupe de sécurité en cas de fuite, réducteur de pression, valves, vannes d'arrêt, création des compteurs.</dd></div>
+    </dl>
+    <h3 class="h3">Chauffage</h3>
+    <dl class="fiche__dl">
+      <div><dt>Entretien</dt><dd>Entretien simple ou contrat d'entretien pour les chaudières à gaz ou au fioul, vérification des canalisations et des vannes.</dd></div>
+      <div><dt>Installation</dt><dd>Chaudière (condensation, basse température), radiateurs (fonte, acier, sèche-serviette), plancher chauffant.</dd></div>
+      <div><dt>Dépannage</dt><dd>Réfection des canalisations (départ retour), têtes thermostatiques, changement de radiateur, changement et réglage des thermostats, rééquilibrage des installations existantes.</dd></div>
+    </dl>
+    <p class="label mono">Agréés RGE sur la partie chauffage et PG installation</p>
+    <a class="btn btn--ink" href="#contact" data-sujet="Plomberie / chauffage" data-close>Décrire mon besoin</a>
+  </div>
+</dialog>
+
+<dialog class="fiche" id="fiche-maconnerie" aria-labelledby="fm-t">
+  <div class="fiche__in">
+    <button class="fiche__x" type="button" data-close>Retour à la page</button>
+    <p class="kicker mono">Fiche · Maçonnerie</p>
+    <h2 id="fm-t" class="h2">La maçonnerie.</h2>
+    <p class="fiche__lead">Création, ouvertures, isolation, carrelage. Nous réalisons des travaux de maçonnerie de gros œuvre, second œuvre et petite maçonnerie.</p>
+    <h3 class="h3">Nos réalisations</h3>
+    <p>Abris de jardin, ouverture de murs ou de fenêtres, création de chapes ou dalles, travaux de plâtrerie, création de terrasse, dallages, clôtures, muret, descente de garage, reprise de cheminée, habillage des murs intérieurs, isolation, rénovation intérieure, enduits extérieurs.</p>
+    <h3 class="h3">Nos valeurs</h3>
+    <p>Notre équipe qualifiée réalise des travaux de maçonnerie générale selon les règles, en appliquant les normes en vigueur et en utilisant des produits de qualité. L'objectif premier est la satisfaction de nos clients.</p>
+    <a class="btn btn--ink" href="#contact" data-sujet="Maçonnerie" data-close>Parler de mon chantier</a>
+  </div>
+</dialog>
+
+<dialog class="fiche" id="fiche-tarifs" aria-labelledby="ft-t">
+  <div class="fiche__in">
+    <button class="fiche__x" type="button" data-close>Retour à la page</button>
+    <p class="kicker mono">Fiche · Tarifs</p>
+    <h2 id="ft-t" class="h2">Tous les tarifs.</h2>
+    <p class="fiche__lead">Tarif en vigueur au 01.01.2024, prix HT.</p>
+    <table class="ttab">
+      <tbody>
+        <tr><th scope="row">Forfait déplacement zone 1 (Croissy-sur-Seine)</th><td class="mono">35,00 €</td></tr>
+        <tr><th scope="row">Forfait déplacement zone 2 (rayon &lt; 10 km, communes limitrophes)</th><td class="mono">45,00 €</td></tr>
+        <tr><th scope="row">Forfait déplacement zone 3 (rayon entre 10 et 15 km)</th><td class="mono">55,00 €</td></tr>
+        <tr><th scope="row">Forfait déplacement zone 4 (rayon entre 15 et 20 km)</th><td class="mono">70,00 €</td></tr>
+        <tr class="sep"><th scope="row">Main-d'œuvre : 1 heure</th><td class="mono">70,00 €</td></tr>
+        <tr><th scope="row">Main-d'œuvre Paris : 1 heure</th><td class="mono">90,00 €</td></tr>
+        <tr class="sep"><th scope="row">Forfait dégorgement : pompe / furet (1 h de main-d'œuvre et un déplacement)</th><td class="mono">140,00 €</td></tr>
+        <tr class="sep"><th scope="row">Entretien chaudière gaz sans contrat</th><td class="mono">165,00 €</td></tr>
+        <tr><th scope="row">Entretien chaudière gaz à condensation ou tubage avec contrat (incluant 1 dépannage et ramonage conduit)</th><td class="mono">185,00 €</td></tr>
+        <tr><th scope="row">… avec contrat et un chauffe-eau gaz (incluant 1 dépannage et ramonage conduit)</th><td class="mono">205,00 €</td></tr>
+        <tr class="sep"><th scope="row">Entretien chaudière fioul sans contrat</th><td class="mono">185,00 €</td></tr>
+        <tr><th scope="row">Entretien chaudière fioul avec contrat (incluant 1 dépannage et ramonage conduit)</th><td class="mono">250,00 €</td></tr>
+        <tr><th scope="row">… avec contrat et un chauffe-eau gaz (incluant 1 dépannage et ramonage conduit)</th><td class="mono">280,00 €</td></tr>
+        <tr class="sep"><th scope="row">Entretien chauffe-eau gaz</th><td class="mono">175,00 €</td></tr>
+        <tr class="sep"><th scope="row">Ramonage cheminée bois (pendant l'entretien)</th><td class="mono">45,00 €</td></tr>
+        <tr><th scope="row">Ramonage cheminée bois ou conduit de fumée de chaudière (incluant déplacement)</th><td class="mono">90,00 €</td></tr>
+        <tr class="sep"><th scope="row">Désembouage une matinée (1 type de chauffage)</th><td class="mono">670,00 €</td></tr>
+        <tr><th scope="row">Désembouage une matinée (2 types de chauffage)</th><td class="mono">770,00 €</td></tr>
+        <tr class="sep"><th scope="row">Nettoyage des gouttières ou chéneaux</th><td class="mono">au temps passé</td></tr>
+        <tr><th scope="row">Démoussage avec produit (selon l'état général de la toiture)</th><td class="mono">à deviser</td></tr>
+        <tr class="sep"><th scope="row">Autres heures lors des chantiers</th><td class="mono">60 / 65 €</td></tr>
+      </tbody>
+    </table>
+    <a class="btn btn--ink" href="#simulateur" data-close>Ouvrir le simulateur</a>
+  </div>
+</dialog>
+
+<dialog class="fiche" id="fiche-aides" aria-labelledby="fa-t">
+  <div class="fiche__in">
+    <button class="fiche__x" type="button" data-close>Retour à la page</button>
+    <p class="kicker mono">Fiche · Aides financières</p>
+    <h2 id="fa-t" class="h2">Aides financières.</h2>
+    <p class="fiche__warn mono">Informations données à titre indicatif, reprises du site actuel. Les dispositifs évoluent : vérifiez les textes en vigueur.</p>
+    <dl class="fiche__dl">
+      <div><dt>Certificats d'Économies d'Énergie (CEE)</dt><dd>Aide permettant aux foyers de réduire le montant de leurs travaux de rénovation énergétique, financée par l'obligation d'économies d'énergie imposée aux vendeurs d'énergie.</dd></div>
+      <div><dt>Éco-prêt à taux zéro (éco-PTZ)</dt><dd>Financer la rénovation énergétique de son logement sans avance de trésorerie ni intérêts. Pour les propriétaires occupants ou bailleurs (y compris en copropriété), résidence principale achevée avant le 1er janvier 1990. Le site actuel mentionne une prorogation jusqu'en 2021.</dd></div>
+      <div><dt>Crédit d'impôt (CITE)</dt><dd>Selon le site actuel, transformé en prime pour les ménages modestes en 2020 et supprimé en janvier 2021.</dd></div>
+      <div><dt>TVA à taux réduit de 5,5 %</dt><dd>Pour certains travaux d'amélioration de la qualité énergétique, logement achevé depuis plus de 2 ans, résidence principale ou secondaire.</dd></div>
+    </dl>
+  </div>
+</dialog>
+
+<dialog class="fiche" id="fiche-mentions" aria-labelledby="fl-t">
+  <div class="fiche__in">
+    <button class="fiche__x" type="button" data-close>Retour à la page</button>
+    <p class="kicker mono">Mentions légales · reprises du site actuel</p>
+    <h2 id="fl-t" class="h2">SARL TEFAUR.</h2>
+    <dl class="fiche__dl">
+      <div><dt>Siège social</dt><dd>23 boulevard Fernand Hostachy, 78290 Croissy/Seine</dd></div>
+      <div><dt>Contact</dt><dd>01 34 80 04 20 · contact@tefaur.fr</dd></div>
+      <div><dt>Représentant légal</dt><dd>M. Williams DOIZELET, gérant</dd></div>
+      <div><dt>Immatriculation</dt><dd>341 079 129 R.C.S. Versailles · Siret 341079127 00021</dd></div>
+      <div><dt>TVA intracommunautaire</dt><dd>FR10 341079127</dd></div>
+      <div><dt>Hébergeur (site actuel)</dt><dd>1 &amp; 1 IONOS SARL</dd></div>
+    </dl>
+    <p class="fiche__warn mono">Ce site est une maquette de démonstration réalisée par PROJEKT EX : voir <a href="impressum.html">Impressum</a>.</p>
+  </div>
+</dialog>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/main.js?v=1"></script>
 </body>
 </html>

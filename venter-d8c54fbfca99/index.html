@@ -1,203 +1,467 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta name="robots" content="noindex,nofollow">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Venter Sistemas – Ventanas de aluminio y PVC en Bilbao</title>
-  <meta name="description" content="Ventanas de aluminio y PVC, abatibles y correderas, instaladas en Bilbao y Bizkaia. Presupuesto sin compromiso: 944 23 46 69.">
-  <meta name="theme-color" content="#082848">
-  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/echt-wohnraum-holzdecke.jpg" as="image">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script>document.documentElement.classList.add('js');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ventanas de PVC y Aluminio en Bilbao · Venter Sistemas</title>
+<meta name="description" content="Venter Sistemas, Bilbao y Bizkaia: ventanas de aluminio y PVC, abatibles y correderas, otros cerramientos y financiación. Presupuestos sin compromiso.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#082848">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237898c8'/%3E%3Cpath d='M18 14l14 38 14-38' fill='none' stroke='%23082848' stroke-width='8' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-mobil-poster.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-desktop-poster.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script>
+  (function (d) {
+    d.classList.add('js');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+  })(document.documentElement);
+</script>
 </head>
 <body>
-  <a class="skip" href="#contenido">Ir al contenido</a>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <div class="hilo" aria-hidden="true"><span></span></div>
+<!-- Muster für Holztöne im Konfigurator (eine Definition für alle Zeichnungen) -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="veta" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <rect width="10" height="10" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#082848" stroke-width="2.2" stroke-opacity=".38"/>
+    </pattern>
+    <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9e3f1"/>
+      <stop offset=".55" stop-color="#eef2f8"/>
+      <stop offset="1" stop-color="#c3d1e6"/>
+    </linearGradient>
+  </defs>
+</svg>
 
-  <header class="kopf">
-    <a class="kopf__logo" href="#inicio" aria-label="Venter Sistemas – inicio">
-      <img data-px-logo="original" src="assets/img/logo-original.webp" alt="Venter Sistemas" width="600" height="124">
+<header class="hdr" data-hdr>
+  <div class="hdr__in">
+    <a class="hdr__logo" href="#vista" aria-label="Venter Sistemas, inicio">
+      <img data-px-logo="original" src="assets/img/logo-original.webp" width="600" height="124" alt="Venter Sistemas · Ventanas">
     </a>
-    <nav class="kopf__nav" id="menu" aria-label="Principal">
-      <a href="#especialistas">Ventanas</a>
+    <nav class="hdr__nav" aria-label="Principal">
+      <a href="#material">Ventanas</a>
+      <a href="#configurador">Tu ventana</a>
       <a href="#proyectos">Proyectos</a>
+      <a href="#cerramientos">Cerramientos</a>
       <a href="#financiacion">Financiación</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#opiniones">Opiniones</a>
     </nav>
-    <a class="kopf__tel" href="tel:+34944234669">944 23 46 69</a>
-    <button class="kopf__menu" type="button" aria-expanded="false" aria-controls="menu">
-      <span class="sr">Menú</span><i></i><i></i>
+    <a class="btn btn--solid hdr__cta" href="#contacto">Solicita presupuesto</a>
+    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>
+      <span class="hdr__burger-lines" aria-hidden="true"></span>
+      <span class="hdr__burger-txt">Menú</span>
     </button>
-  </header>
+  </div>
+  <span class="hdr__progress" aria-hidden="true"></span>
+</header>
 
-  <main id="contenido">
-    <section class="hero" id="inicio">
-      <figure class="hero__bild">
-        <img src="assets/img/echt-wohnraum-holzdecke.jpg" alt="Salón con techo de madera y correderas de aluminio negro abiertas a los montes de Bizkaia" width="1920" height="1440" fetchpriority="high">
-        <figcaption class="hero__obra">Obra Venter · correderas de aluminio negro, Bizkaia</figcaption>
-      </figure>
-      <div class="hero__text">
-        <h1 class="hero__titel">
-          <span class="zeile"><span>Claridad</span></span>
-          <span class="zeile"><span>en cada vista.</span></span>
-        </h1>
-        <p class="hero__satz">Ventanas de aluminio y PVC, instaladas en Bilbao y&nbsp;Bizkaia.</p>
-        <div class="hero__aktion">
-          <a class="knopf knopf--hell" href="tel:+34944234669">Llamar · 944 23 46 69</a>
-          <a class="knopf knopf--linie" href="#contacto">Pedir presupuesto</a>
+<div class="menu" id="menu" hidden data-menu>
+  <nav class="menu__nav" aria-label="Menú">
+    <a href="#material"><span class="mono">01</span>Ventanas de aluminio y PVC</a>
+    <a href="#configurador"><span class="mono">02</span>Tu ventana</a>
+    <a href="#proyectos"><span class="mono">03</span>Proyectos</a>
+    <a href="#cerramientos"><span class="mono">04</span>Otros cerramientos</a>
+    <a href="#financiacion"><span class="mono">05</span>Financiación</a>
+    <a href="#opiniones"><span class="mono">06</span>Opiniones</a>
+    <a href="#contacto"><span class="mono">07</span>Contacto</a>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--light" href="#contacto">Solicita presupuesto</a>
+    <a class="menu__mail" href="mailto:info@venter.es">info@venter.es</a>
+  </div>
+</div>
+
+<main id="contenido">
+
+<!-- K1 · Vista -->
+<section class="k1" id="vista" aria-labelledby="k1-h">
+  <div class="k1-track">
+    <div class="k1-stage">
+      <div class="k1-window">
+        <picture class="k1-poster">
+          <source media="(max-width: 767px)" srcset="assets/img/hero-mobil-poster.webp" type="image/webp">
+          <source media="(max-width: 767px)" srcset="assets/img/hero-mobil-poster.jpg">
+          <source srcset="assets/img/hero-desktop-poster.webp" type="image/webp">
+          <img src="assets/img/hero-desktop-poster.jpg" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+        </picture>
+        <video class="k1-video" muted playsinline loop autoplay preload="auto" aria-hidden="true" tabindex="-1" data-hero-video></video>
+        <div class="k1-shade" aria-hidden="true"></div>
+        <div class="sash sash--r" aria-hidden="true"><div class="fog" data-fog></div></div>
+        <div class="sash sash--l" aria-hidden="true"><div class="fog" data-fog></div></div>
+        <span class="k1-mullion" aria-hidden="true"></span>
+      </div>
+      <div class="k1-frame" aria-hidden="true"></div>
+
+      <div class="k1-copy wrap">
+        <p class="label label--light">Ventanas Venter · Bilbao y Bizkaia</p>
+        <h1 class="k1-h" id="k1-h">Claridad en cada vista, <em>perfección</em> en cada instalación</h1>
+        <p class="k1-lead">Ventanas de PVC y Aluminio. La mejor solución para cada necesidad.</p>
+        <div class="k1-ctas">
+          <a class="btn btn--light" href="#contacto">Solicita presupuesto</a>
+          <a class="btn btn--ghost-light" href="#configurador">Elige tu ventana</a>
         </div>
       </div>
-    </section>
 
-    <section class="teile" id="especialistas">
-      <div class="teile__kopf zeig">
-        <h2>Especialistas en aluminio y&nbsp;PVC.</h2>
-        <p>Diseño, planificación e instalación adaptados a cada proyecto, con sistemas de cerramiento de primeras marcas internacionales.</p>
-      </div>
-      <div class="teile__raster">
-        <figure class="teile__bild schiebe">
-          <img src="assets/img/echt-terrasse-schiebefenster.jpg" alt="Ventanal corredero blanco con fijo superior abierto a una terraza" width="1024" height="768" loading="lazy">
-        </figure>
-        <ol class="teile__liste">
-          <li class="zeig">
-            <h3>Aluminio</h3>
-            <p>Abatibles y correderas con la garantía de primeras marcas.</p>
-          </li>
-          <li class="zeig">
-            <h3>PVC</h3>
-            <p>Duraderas, cuidadas y pensadas para la eficiencia energética de tu casa.</p>
-          </li>
-          <li class="zeig">
-            <h3>Apertura</h3>
-            <p>Practicable, oscilobatiente, oscilo-paralela, corredera o elevable.</p>
-          </li>
-          <li class="zeig">
-            <h3>Cerramientos</h3>
-            <p>Verandas y pérgolas, escaparates de locales, cierres de cocina, toldos y barandillas.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="strecke" id="proyectos">
-      <div class="strecke__kopf zeig">
-        <h2>Proyectos en Bizkaia.</h2>
-        <p>Casas, pisos y edificios: cada vista, enmarcada por nosotros.</p>
-      </div>
-      <div class="strecke__raster">
-        <figure class="f f--breit schiebe">
-          <img src="assets/img/echt-glasfassade-halle.jpg" alt="Gran ventanal de perfil negro con vista a la ría de Bilbao" width="1920" height="1440" loading="lazy">
-          <figcaption>Frente acristalado con vista a la ría, Bilbao</figcaption>
-        </figure>
-        <figure class="f f--hoch schiebe">
-          <img src="assets/img/echt-pool-glasfront.jpg" alt="Vivienda con correderas de aluminio y barandillas de vidrio junto a una piscina" width="1920" height="1440" loading="lazy">
-          <figcaption>Correderas y barandillas de vidrio</figcaption>
-        </figure>
-        <figure class="f f--mitte schiebe">
-          <img src="assets/img/echt-galerie-fenster.jpg" alt="Galería con una larga fila de ventanas con cuarterones" width="1920" height="1440" loading="lazy">
-          <figcaption>Galería con ventanas de cuarterones</figcaption>
-        </figure>
-        <figure class="f f--klein schiebe">
-          <img src="assets/img/echt-holzhaus-fensterfront.jpg" alt="Casa de madera con gran frente corredero de aluminio gris" width="1920" height="1440" loading="lazy">
-          <figcaption>Frente corredero en casa de madera</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="statement" id="financiacion">
-      <div class="statement__bild">
-        <img src="assets/img/echt-haus-terrasse.jpg" alt="Terraza con correderas de aluminio negro bajo un alero de madera, abierta al valle" width="1920" height="1440" loading="lazy">
-      </div>
-      <div class="statement__text zeig">
-        <h2>Financiamos tus ventanas.</h2>
-        <p>Renueva las ventanas de PVC o aluminio de tu casa y paga cómodamente, en plazos que se adapten a ti.</p>
-        <a class="knopf knopf--akzent" href="#contacto">Solicitar información</a>
-      </div>
-    </section>
-
-    <section class="ablauf" id="como">
-      <div class="ablauf__kopf zeig">
-        <h2>De la primera llamada a la última junta.</h2>
-      </div>
-      <ol class="ablauf__schritte linie">
-        <li class="zeig">
-          <h3>Asesoramiento</h3>
-          <p>Te ayudamos a elegir el tipo de ventana más adecuado para ti.</p>
-        </li>
-        <li class="zeig">
-          <h3>Presupuesto</h3>
-          <p>Sin compromiso, según medidas, carpintería, apertura y color.</p>
-        </li>
-        <li class="zeig">
-          <h3>Instalación</h3>
-          <p>Montaje cuidado por nuestro equipo, en Bilbao y en toda Bizkaia.</p>
-        </li>
-      </ol>
-      <div class="ablauf__ort zeig">
-        <p class="ablauf__adresse">Calle Henao 14<br>esquina Obispo Orueta<br>48009 Bilbao</p>
-        <dl class="ablauf__zeiten">
-          <div><dt>Lunes a jueves</dt><dd>09:00–14:30 · 16:30–19:30</dd></div>
-          <div><dt>Viernes</dt><dd>09:00–14:30</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="kontakt" id="contacto">
-      <div class="kontakt__text zeig">
-        <h2>¿Hablamos?</h2>
-        <p>Cuéntanos qué ventanas quieres cambiar y te preparamos un presupuesto sin compromiso.</p>
-        <p class="kontakt__direkt">
-          <a href="tel:+34944234669">944 23 46 69</a>
-          <a href="mailto:info@venter.es">info@venter.es</a>
-        </p>
-      </div>
-      <form class="formular zeig" action="mailto:info@venter.es" method="post" enctype="text/plain" data-mail="info@venter.es">
-        <label><span>Nombre</span><input type="text" name="Nombre" autocomplete="name" required></label>
-        <label><span>Teléfono</span><input type="tel" name="Teléfono" autocomplete="tel" required></label>
-        <label><span>Correo electrónico</span><input type="email" name="Correo" autocomplete="email"></label>
-        <label><span>Tu consulta</span><textarea name="Consulta" rows="4" placeholder="Ventanas, medidas, aluminio o PVC…"></textarea></label>
-        <button class="knopf knopf--akzent" type="submit">Enviar consulta</button>
-        <p class="formular__hinweis">Se abrirá tu programa de correo. ¿Prefieres hablar? <a href="tel:+34944234669">Llámanos</a>.</p>
-      </form>
-    </section>
-  </main>
-
-  <!-- PX-BAUSTEINE-START -->
-<style>
-/* PROJEKT EX Pflichtbausteine */
-.px-block{padding:56px 20px;font:inherit}.px-wrap{max-width:1080px;margin:0 auto}.px-block h2{font-size:clamp(26px,4vw,38px);margin:0 0 18px}
-.px-karte{border:1px solid rgba(127,127,127,.28);border-radius:16px;padding:20px;margin:0 0 14px}
-.px-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;margin:6px 8px 0 0;color:inherit}
-.px-btn--voll{background:#082848;color:#fff;border-color:#082848}
-.px-form{display:grid;gap:12px;max-width:640px}.px-form label{font-weight:600;font-size:15px}.px-form input,.px-form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid rgba(127,127,127,.45);border-radius:10px;font:inherit;background:transparent;color:inherit}
-.px-hinweis{font-size:14px;opacity:.85;margin:10px 0 0}.px-klein{font-size:13px;opacity:.75}.px-sterne{font-weight:700;font-size:20px}
-</style>
-<section class="px-block" id="px-bewertungen" data-px="bewertungen"><div class="px-wrap"><h2>Opiniones</h2><blockquote class="px-karte" data-px-quelle="alte-seite"><p>„Empresa seria con buenos profesionales. Es mi referencia cuando me surge algún problema. Mi reconocimiento a todos, y a Emilce q es una buena coordinadora de los trabajos.“</p><footer class="px-klein">Fuente: web actual</footer></blockquote><blockquote class="px-karte" data-px-quelle="alte-seite"><p>„Joseba es crack!! Gure lehoiak puntu puntuan utzi ditu.“</p><footer class="px-klein">Fuente: web actual</footer></blockquote><blockquote class="px-karte" data-px-quelle="alte-seite"><p>„Nos han cambiado las ventanas de casa, buen servicio, buena atención y, muy importante, respondiendo después de la instalación para resolver una pequeña incidencia técnica. Buenos y recomendables profesionales.“</p><footer class="px-klein">Fuente: web actual</footer></blockquote><a class="px-btn px-btn--voll" data-px="google-bewertungen" href="https://www.google.com/search?q=Venter+Systems+Bilbao+Bewertungen" target="_blank" rel="noopener">Ver opiniones en Google</a></div></section>
-<script>
-(function(){var f=document.getElementById('px-kontakt-form');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
-var g=function(n){var x=f.querySelector('[name='+n+']');return x?x.value.trim():''};
-var body=f.getAttribute('data-l-name')+': '+g('name')+'\n'+f.getAttribute('data-l-tel')+': '+g('telefon')+'\n'+f.getAttribute('data-l-mail')+': '+g('email')+'\n\n'+g('anliegen');
-location.href='mailto:'+f.getAttribute('data-mail')+'?subject='+encodeURIComponent(f.getAttribute('data-betreff'))+'&body='+encodeURIComponent(body);});})();
-</script>
-<!-- PX-BAUSTEINE-ENDE -->
-<footer class="fuss">
-    <img src="assets/img/logo-original.webp" alt="Venter Sistemas" width="600" height="124" loading="lazy">
-    <p>Especialistas en ventanas de aluminio y PVC y otros cerramientos en Bilbao.<br>Calle Henao 14 (esquina Obispo Orueta), 48009 Bilbao, Bizkaia</p>
-    <nav aria-label="Legal">
-      <a href="#">Aviso legal</a>
-      <a href="#">Política de privacidad</a>
-    </nav>
-  </footer>
-
-  <div class="leiste" aria-label="Contacto rápido">
-    <a class="knopf knopf--dunkel" href="tel:+34944234669">Llamar<span class="leiste__nr">&nbsp;· 944 23 46 69</span></a>
-    <a class="knopf knopf--akzent" href="#contacto">Presupuesto</a>
+      <button class="vid-toggle" type="button" data-vid-toggle aria-pressed="false">
+        <span class="vid-toggle__icon" aria-hidden="true"></span>
+        <span class="vid-toggle__txt">Pausar vídeo</span>
+      </button>
+      <p class="k1-hint mono" aria-hidden="true"><span></span>Desliza para abrir</p>
+    </div>
   </div>
+</section>
 
-  <script src="assets/js/main.js" defer></script>
+<!-- K2 · Bilbao -->
+<section class="k2" id="bilbao" aria-labelledby="k2-h">
+  <div class="k2-grid wrap">
+    <div class="k2-text">
+      <p class="label">01 · En Bilbao y Bizkaia</p>
+      <h2 class="h2 lines" id="k2-h">
+        <span class="ln"><span>Somos especialistas</span></span>
+        <span class="ln"><span>en ventanas de <em>aluminio</em></span></span>
+        <span class="ln"><span>y PVC</span></span>
+      </h2>
+      <p class="k2-p reveal-lines">Ventanas en aluminio, PVC, madera y mixtas, y sistemas de cerramiento de primeras marcas a nivel internacional.</p>
+      <div class="k2-stat">
+        <p class="k2-num" aria-label="Más de 20"><span aria-hidden="true">+</span><span data-count="20" aria-hidden="true">20</span></p>
+        <p class="k2-num-sub">años de experiencia en el sector</p>
+      </div>
+      <p class="k2-words mono">diseño <i>·</i> planificación <i>·</i> instalación</p>
+      <a class="link-arrow" href="#material">Ver ventanas de aluminio y PVC</a>
+    </div>
+    <figure class="k2-photo" data-k2-photo>
+      <img src="assets/img/echt-glasfassade-halle.jpg" width="1920" height="1440" loading="lazy" decoding="async" alt="Fachada de cristal con perfiles oscuros en una nave, obra de Venter">
+    </figure>
+  </div>
+  <div class="k2-drop" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- K3 · Aluminio | PVC -->
+<section class="k3" id="material" aria-labelledby="k3-h">
+  <h2 class="sr-only" id="k3-h">Dos materiales: ventanas de aluminio y ventanas de PVC</h2>
+  <div class="k3-track">
+    <div class="k3-stage" data-k3-stage style="--split:50">
+      <p class="k3-label label label--light">02 · Dos materiales</p>
+
+      <article class="pane pane--a" aria-labelledby="k3-a">
+        <img src="assets/img/echt-haus-aussen.jpg" width="1920" height="1458" loading="lazy" decoding="async" alt="Vivienda con grandes ventanales instalados por Venter">
+        <div class="pane__body">
+          <h3 class="pane__h" id="k3-a">Ventanas de <em>Aluminio</em></h3>
+          <p>Abatibles y correderas, con la garantía de primeras marcas a nivel internacional.</p>
+          <button class="btn btn--ghost-light" type="button" data-open-dialog="dlg-aluminio">Más información</button>
+        </div>
+      </article>
+
+      <article class="pane pane--b" aria-labelledby="k3-b">
+        <img src="assets/img/echt-holzhaus-fensterfront.jpg" width="1920" height="1440" loading="lazy" decoding="async" alt="Casa de madera con frente acristalado">
+        <div class="pane__body">
+          <h3 class="pane__h" id="k3-b">Ventanas de <em>PVC</em></h3>
+          <p>Mejoran la eficiencia energética de los espacios. Garantizamos la máxima calidad en las instalaciones.</p>
+          <button class="btn btn--ghost-light" type="button" data-open-dialog="dlg-pvc">Más información</button>
+        </div>
+      </article>
+
+      <div class="k3-post" data-k3-post role="slider" tabindex="0" aria-label="Comparar aluminio y PVC" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" aria-valuetext="Mitad aluminio, mitad PVC">
+        <span class="k3-post__grip" aria-hidden="true"><i>◂</i><i>▸</i></span>
+      </div>
+
+      <p class="k3-types mono">Abatibles · Practicables · Oscilobatientes · Oscilo-paralela · Correderas · Correderas elevables</p>
+
+      <div class="k3-white" aria-hidden="true">
+        <svg class="k3-sketch" viewBox="0 0 360 420" fill="none">
+          <path class="draw" d="M20 20H340V400H20Z M180 20V400 M20 120H340 M20 300H340"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- K4 · Konfigurator -->
+<section class="k4" id="configurador" aria-labelledby="k4-h">
+  <div class="k4-grid wrap">
+    <div class="k4-head">
+      <p class="label">03 · Tu ventana</p>
+      <h2 class="h2" id="k4-h">Elige cómo se <em>abre</em>.</h2>
+      <p class="k4-intro">Material, apertura y color: tres decisiones y tu ventana queda descrita para el presupuesto. Toca el dibujo para repetir el movimiento.</p>
+    </div>
+
+    <div class="k4-figure">
+      <button class="win" type="button" data-win data-type="oscilobatiente" data-material="pvc" data-wood="false" data-persiana="no" aria-label="Repetir la apertura de la ventana" style="--prof:#ffffff">
+        <span class="win__box" aria-hidden="true">
+          <svg viewBox="0 0 360 44" preserveAspectRatio="none"><rect x="1" y="1" width="358" height="42" rx="3" class="win__boxrect"/><line x1="12" y1="30" x2="348" y2="30" class="win__boxline"/></svg>
+        </span>
+        <span class="win__frame" aria-hidden="true">
+          <svg class="win__outer" viewBox="0 0 360 420" preserveAspectRatio="none">
+            <path class="win__prof" fill-rule="evenodd" d="M0 0H360V420H0Z M20 20V400H340V20Z"/>
+            <path class="win__prof-veta" fill-rule="evenodd" fill="url(#veta)" d="M0 0H360V420H0Z M20 20V400H340V20Z"/>
+            <path class="win__line" d="M0.75 0.75H359.25V419.25H0.75Z M20 20V400H340V20Z" fill="none"/>
+          </svg>
+          <span class="win__hole">
+            <span class="win__view" aria-hidden="true"></span>
+            <span class="sash3d s1" data-s1></span>
+            <span class="sash3d s2" data-s2></span>
+            <span class="win__curtain" data-curtain></span>
+          </span>
+          <span class="win__sill"></span>
+        </span>
+      </button>
+      <p class="k4-sum" aria-live="polite" data-sum>Ventana de PVC · Oscilobatiente · Blanco · sin persiana</p>
+    </div>
+
+    <form class="k4-controls" data-config aria-label="Configurador de ventana" onsubmit="return false">
+      <fieldset class="cfg">
+        <legend class="cfg__lg"><span class="mono">A</span> Tipo de carpintería</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="material" value="Aluminio"><span>Aluminio</span></label>
+          <label class="chip"><input type="radio" name="material" value="PVC" checked><span>PVC</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="cfg">
+        <legend class="cfg__lg"><span class="mono">B</span> Tipo de apertura</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="apertura" value="abatible"><span>Abatible</span></label>
+          <label class="chip"><input type="radio" name="apertura" value="practicable"><span>Practicable</span></label>
+          <label class="chip"><input type="radio" name="apertura" value="oscilobatiente" checked><span>Oscilobatiente</span></label>
+          <label class="chip"><input type="radio" name="apertura" value="oscilo-paralela"><span>Oscilo-paralela</span></label>
+          <label class="chip"><input type="radio" name="apertura" value="corredera"><span>Corredera</span></label>
+          <label class="chip"><input type="radio" name="apertura" value="corredera-elevable"><span>Corredera elevable</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="cfg">
+        <legend class="cfg__lg"><span class="mono">C</span> Color carpintería</legend>
+        <div class="chips chips--color" data-colors></div>
+        <p class="cfg__note">Los tonos madera y especiales aparecen como trama en el dibujo.</p>
+      </fieldset>
+      <fieldset class="cfg">
+        <legend class="cfg__lg"><span class="mono">D</span> Mono-persianas</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="persiana" value="si"><span>Sí</span></label>
+          <label class="chip"><input type="radio" name="persiana" value="no" checked><span>No</span></label>
+        </div>
+      </fieldset>
+      <a class="btn btn--solid k4-cta" href="#contacto" data-prefill-config>Pedir presupuesto con esta ventana</a>
+    </form>
+  </div>
+</section>
+
+<!-- K5 · Proyectos -->
+<section class="k5" id="proyectos" aria-labelledby="k5-h">
+  <div class="k5-intro wrap">
+    <p class="label label--light">04 · Proyectos</p>
+    <h2 class="h2 h2--light" id="k5-h">Nuestros proyectos de instalación de ventanas en <em>Bizkaia</em></h2>
+    <p class="k5-p">Una referencia visual de nuestra experiencia en la fabricación e instalación de todo tipo de cerramientos en Bilbao y en Bizkaia.</p>
+  </div>
+  <div class="k5-track">
+    <div class="k5-stage" data-k5-stage>
+      <div class="k5-strip" data-k5-strip>
+        <figure class="k5-slide">
+          <img src="assets/img/echt-haus-terrasse.jpg" width="1920" height="1440" loading="lazy" decoding="async" alt="Terraza cubierta con correderas de suelo a techo">
+          <figcaption class="k5-cap"><span class="mono">01 / 03</span> Terraza</figcaption>
+        </figure>
+        <figure class="k5-slide">
+          <img src="assets/img/echt-pool-glasfront.jpg" width="1920" height="1440" loading="lazy" decoding="async" alt="Frente acristalado junto a una piscina">
+          <figcaption class="k5-cap"><span class="mono">02 / 03</span> Piscina</figcaption>
+        </figure>
+        <figure class="k5-slide">
+          <img src="assets/img/echt-galerie-fenster.jpg" width="1920" height="1440" loading="lazy" decoding="async" alt="Galería con una larga fila de ventanas">
+          <figcaption class="k5-cap"><span class="mono">03 / 03</span> Galería</figcaption>
+        </figure>
+      </div>
+      <div class="k5-frame" aria-hidden="true">
+        <p class="k5-count"><span class="mono" data-k5-num>01</span><span class="mono k5-count__of">/ 03</span><span class="k5-count__w" data-k5-word>Terraza</span></p>
+      </div>
+      <div class="k5-white" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- K6 · Otros cerramientos -->
+<section class="k6" id="cerramientos" aria-labelledby="k6-h">
+  <div class="k6-grid wrap">
+    <figure class="k6-photo">
+      <img src="assets/img/echt-balkone-fassade.jpg" width="2000" height="1350" loading="lazy" decoding="async" alt="Fachada con balcones y cerramientos acristalados">
+    </figure>
+    <div class="k6-text">
+      <p class="label">05 · Otros cerramientos</p>
+      <h2 class="h2" id="k6-h">Cerramientos que definen tu <em>entorno</em></h2>
+      <p class="k6-p">Para cada espacio de tu hogar o negocio.</p>
+      <ol class="k6-list" data-k6-list>
+        <li><button type="button" aria-pressed="false" data-item="Verandas / Pérgolas"><span class="mono">01</span><span class="k6-li">Verandas / Pérgolas</span></button></li>
+        <li><button type="button" aria-pressed="false" data-item="Cerramientos de escaparates y locales"><span class="mono">02</span><span class="k6-li">Cerramientos de escaparates y locales</span></button></li>
+        <li><button type="button" aria-pressed="false" data-item="Cierres de cocina"><span class="mono">03</span><span class="k6-li">Cierres de cocina</span></button></li>
+        <li><button type="button" aria-pressed="false" data-item="Toldos"><span class="mono">04</span><span class="k6-li">Toldos</span></button></li>
+        <li><button type="button" aria-pressed="false" data-item="Barandillas"><span class="mono">05</span><span class="k6-li">Barandillas</span></button></li>
+      </ol>
+      <a class="btn btn--solid" href="#contacto" data-prefill-k6>Solicitar presupuesto para tus nuevos cerramientos</a>
+    </div>
+  </div>
+</section>
+
+<!-- K7 · Financiación -->
+<section class="k7" id="financiacion" aria-labelledby="k7-h">
+  <div class="k7-track">
+    <div class="k7-stage" data-k7-stage>
+      <svg class="k7-mark" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M58 40 L100 158 L142 40" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"/>
+      </svg>
+      <div class="k7-in wrap">
+        <h2 class="k7-h" id="k7-h">
+          <span class="lama"><span>¡Financiamos</span></span>
+          <span class="lama"><span>tus</span></span>
+          <span class="lama"><span><em>ventanas</em>!</span></span>
+        </h2>
+        <div class="k7-body">
+          <p>Financiación personalizada para la instalación de ventanas de PVC y aluminio en Bilbao. Paga cómodamente en plazos que se adapten a ti.</p>
+          <a class="btn btn--light" href="#contacto" data-prefill="Financiación">Solicita información</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- K8 · Contacto -->
+<section class="k8" id="contacto" aria-labelledby="k8-h">
+  <div class="k8-grid wrap">
+    <div class="k8-side">
+      <p class="label">06 · Contacto</p>
+      <h2 class="h2 k8-h" id="k8-h">¿Hablamos?</h2>
+      <p class="k8-sub">Presupuestos sin compromiso</p>
+      <dl class="k8-data">
+        <div><dt class="mono">Aquí nos encontramos</dt><dd>Calle Henao 14 (Esquina Obispo Orueta)<br>48009 Bilbao, Bizkaia</dd></div>
+        <div><dt class="mono">Por mail</dt><dd><a href="mailto:info@venter.es">info@venter.es</a></dd></div>
+        <div><dt class="mono">Nuestro horario</dt><dd>Lunes a jueves: 09:00–14:30 y 16:30–19:30<br>Viernes: 09:00–14:30</dd></div>
+      </dl>
+      <figure class="k8-photo">
+        <img src="assets/img/echt-terrasse-schiebefenster.jpg" width="2048" height="1536" loading="lazy" decoding="async" alt="Vista desde el salón por una corredera abierta hacia la terraza">
+      </figure>
+    </div>
+
+    <form class="k8-form glass-card" data-form novalidate>
+      <p class="k8-form__lead">Cuéntanos qué necesitas. Al enviar se abre tu programa de correo con todo rellenado para <strong>info@venter.es</strong>.</p>
+      <div class="field">
+        <label for="f-nombre">Nombre</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="f-tel">Teléfono</label>
+        <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="f-msg">¿Qué necesitas?</label>
+        <textarea id="f-msg" name="mensaje" rows="5" required data-msg></textarea>
+      </div>
+      <label class="check">
+        <input type="checkbox" name="privacidad" required>
+        <span>He leído y acepto la <a href="datenschutz.html">política de privacidad</a></span>
+      </label>
+      <div class="k8-actions">
+        <button class="btn btn--solid" type="submit">Enviar</button>
+        <a class="k8-alt" href="mailto:info@venter.es">o escríbenos: info@venter.es</a>
+      </div>
+      <p class="k8-status" role="status" aria-live="polite" data-status></p>
+    </form>
+  </div>
+  <div class="k8-base" aria-hidden="true"></div>
+</section>
+
+<!-- K9 · Opiniones -->
+<section class="k9" id="opiniones" aria-labelledby="k9-h">
+  <div class="wrap">
+    <h2 class="h2" id="k9-h">Nuestros clientes <em>opinan</em></h2>
+    <div class="k9-quotes">
+      <blockquote class="k9-q"><span class="mono">01</span><p>Empresa seria con buenos profesionales. Es mi referencia cuando me surge algún problema. Mi reconocimiento a todos, y a Emilce q es una buena coordinadora de los trabajos.</p></blockquote>
+      <blockquote class="k9-q" lang="eu"><span class="mono">02</span><p>Joseba es crack!! Gure lehoiak puntu puntuan utzi ditu.</p></blockquote>
+      <blockquote class="k9-q"><span class="mono">03</span><p>Nos han cambiado las ventanas de casa, buen servicio, buena atención y, muy importante, respondiendo después de la instalación para resolver una pequeña incidencia técnica. Buenos y recomendables profesionales.</p></blockquote>
+    </div>
+    <p class="k9-src">Opiniones publicadas en venter.es. Venter no verifica si las opiniones proceden de clientes.</p>
+    <div class="k9-ctas">
+      <a class="btn btn--outline" href="https://www.google.com/search?q=Venter+Sistemas+Bilbao+opiniones" target="_blank" rel="noopener noreferrer">Ver opiniones en Google</a>
+      <a class="link-arrow" href="#contacto">Contacta con nosotros</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="ftr__sill" aria-hidden="true"></div>
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <a class="ftr__logo" href="#vista" aria-label="Venter Sistemas, volver arriba"><img src="assets/img/logo-original.webp" width="600" height="124" alt="Venter Sistemas" loading="lazy"></a>
+      <p>Especialistas en Ventanas de Aluminio y PVC y otro tipo de cerramientos en Bilbao.</p>
+    </div>
+    <div class="ftr__col">
+      <p class="mono ftr__lbl">Contacto</p>
+      <p>Calle Henao 14 (Esquina Obispo Orueta)<br>48009 Bilbao, Bizkaia</p>
+      <p><a href="mailto:info@venter.es">info@venter.es</a></p>
+      <p>Lunes a jueves: 09:00–14:30, 16:30–19:30<br>Viernes: 09:00–14:30</p>
+    </div>
+    <nav class="ftr__col" aria-label="Pie de página">
+      <p class="mono ftr__lbl">Venter</p>
+      <a href="#material">Ventanas de Aluminio</a>
+      <a href="#material">Ventanas de PVC</a>
+      <a href="#contacto">Solicitar presupuesto</a>
+      <a href="#financiacion">Financiamos tus ventanas</a>
+      <a href="#cerramientos">Otros cerramientos</a>
+    </nav>
+    <nav class="ftr__col" aria-label="Legal">
+      <p class="mono ftr__lbl">Legal</p>
+      <a href="impressum.html">Aviso legal</a>
+      <a href="datenschutz.html">Política de privacidad</a>
+      <a href="datenschutz.html">Política de cookies</a>
+    </nav>
+  </div>
+  <div class="wrap ftr__base">
+    <p>Financiado por la Unión Europea – NextGenerationEU</p>
+    <p>© Venter Sistemas</p>
+    <p class="ftr__demo">Demo-Entwurf von PROJEKT EX (<a href="https://projektex.de" rel="noopener">projektex.de</a>)</p>
+  </div>
+</footer>
+
+<div class="mbar" data-mbar aria-label="Contacto rápido">
+  <a class="mbar__a" href="mailto:info@venter.es">Escríbenos</a>
+  <a class="mbar__b" href="#contacto">Presupuesto</a>
+</div>
+
+<dialog class="dlg" id="dlg-aluminio" aria-labelledby="dlg-al-h">
+  <div class="dlg__in">
+    <p class="label">Ventanas de aluminio</p>
+    <h2 class="h2" id="dlg-al-h">Ventanas de Aluminio en <em>Bilbao</em></h2>
+    <p>Descubre la excelencia en ventanas de aluminio con Venter. En nuestra empresa, nos enorgullecemos de ofrecer productos de la más alta calidad que combinan durabilidad, elegancia y rendimiento excepcional.</p>
+    <p class="mono dlg__lbl">Tipos de aperturas</p>
+    <ul class="dlg__list"><li>Abatibles / Practicables / Oscilobatientes / Oscilo-paralela</li><li>Correderas / Correderas elevables</li></ul>
+    <div class="dlg__ctas">
+      <a class="btn btn--solid" href="#contacto" data-prefill="Ventanas de aluminio" data-close>Solicitar presupuesto</a>
+      <button class="btn btn--outline" type="button" data-close>Volver</button>
+    </div>
+  </div>
+</dialog>
+<dialog class="dlg" id="dlg-pvc" aria-labelledby="dlg-pvc-h">
+  <div class="dlg__in">
+    <p class="label">Ventanas de PVC</p>
+    <h2 class="h2" id="dlg-pvc-h">Ventanas de PVC en <em>Bilbao</em></h2>
+    <p>En Ventanas Venter, contamos con más de 20 años de experiencia en la fabricación e instalación de ventanas de PVC de alta calidad, ofreciendo soluciones duraderas y estéticamente atractivas para cada hogar. Nuestra dedicación y profesionalidad en el sector nos permiten garantizar productos que no solo mejoran la eficiencia energética de los espacios, sino que también aportan un valor estético inigualable.</p>
+    <p class="mono dlg__lbl">Tipos de aperturas</p>
+    <ul class="dlg__list"><li>Abatibles / Practicables / Oscilobatientes / Oscilo-paralela</li><li>Correderas / Correderas elevables</li></ul>
+    <div class="dlg__ctas">
+      <a class="btn btn--solid" href="#contacto" data-prefill="Ventanas de PVC" data-close>Solicitar presupuesto</a>
+      <button class="btn btn--outline" type="button" data-close>Volver</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/main.js?v=1"></script>
 </body>
 </html>
