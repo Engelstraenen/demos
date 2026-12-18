@@ -1,0 +1,430 @@
+/* Idéal Pneu Saint-Égrève – « Bien plus que des pneus » (Runde 4) */
+
+@font-face {
+  font-family: "Unbounded";
+  src: url("../fonts/unbounded-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --dunkel: #282838;
+  --akzent: #f86828;
+  --hell: #f8f8f8;
+  --weiss: #ffffff;
+  --linie: #dbdbdb;
+  --grau: #666666;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --text: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --rand: clamp(20px, 5vw, 80px);
+  --kopf-h: 96px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--kopf-h); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--text);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--dunkel);
+  background: var(--weiss);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, figure, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.skip {
+  position: absolute; left: 16px; top: -64px; z-index: 100;
+  background: var(--dunkel); color: var(--weiss); padding: 8px 16px;
+}
+.skip:focus { top: 16px; }
+:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; }
+
+/* Logo freistellen: Dateigrund #f8f8f8 wird auf Weiß gehoben, multiply lässt nur die Zeichnung stehen */
+.logo-frei { mix-blend-mode: multiply; filter: brightness(1.05) contrast(1.04); }
+
+/* ---------- Knöpfe ---------- */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 0 32px;
+  font-family: var(--text); font-weight: 600; font-size: 18px; line-height: 1;
+  text-decoration: none; border: 0; border-radius: 4px;
+  background: var(--akzent); color: var(--dunkel);
+  cursor: pointer;
+  transition: transform .3s var(--ease), background-color .3s var(--ease), color .3s var(--ease);
+}
+.knopf:hover { transform: translateY(-2px); background: var(--dunkel); color: var(--weiss); }
+.knopf--dunkel { background: var(--dunkel); color: var(--weiss); }
+.knopf--rahmen { background: transparent; color: var(--weiss); box-shadow: inset 0 0 0 2px var(--weiss); min-height: 64px; font-size: 19px; }
+.knopf--rahmen:hover { background: var(--weiss); color: var(--dunkel); }
+
+/* ---------- Kopf ---------- */
+.kopf {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  background: var(--weiss);
+}
+.kopf__inner {
+  position: relative;
+  height: var(--kopf-h);
+  display: flex; align-items: center; gap: 40px;
+  padding: 0 var(--rand);
+}
+.kopf__logo { flex: none; display: block; }
+.kopf__logo img { height: 64px; width: auto; }
+.kopf__nav { display: flex; gap: 36px; margin-left: auto; transition: transform .6s var(--ease); }
+/* Desktop: Nummernknopf liegt rechts außen; die Navigation rückt erst nach dem Hero für ihn zur Seite */
+html:not(.js) .kopf__nav, .js .nach-hero .kopf__nav { transform: translateX(calc(-1 * var(--tel-b) - 40px)); }
+:root { --tel-b: 232px; }
+.kopf__nav a {
+  font-weight: 600; font-size: 17px; text-decoration: none;
+  padding: 8px 0; position: relative;
+}
+.kopf__nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px;
+  background: var(--akzent); transform: scaleX(0); transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+.kopf__nav a:hover::after { transform: scaleX(1); }
+.kopf__tel {
+  position: absolute; right: var(--rand); top: calc((var(--kopf-h) - 56px) / 2);
+  width: var(--tel-b); justify-content: center;
+  display: inline-flex; align-items: center;
+  min-height: 56px; padding: 0 16px;
+  background: var(--akzent); color: var(--dunkel); text-decoration: none;
+  font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: -0.01em;
+  white-space: nowrap; border-radius: 4px;
+  transition: background-color .3s var(--ease), color .3s var(--ease), opacity .4s var(--ease), transform .4s var(--ease), visibility 0s linear 0s;
+}
+.kopf__tel:hover { background: var(--dunkel); color: var(--weiss); }
+/* Nummer steht im ersten Bildschirm nur einmal (im Hero); der Kopf-Knopf kommt erst nach dem Hero */
+.js .kopf__tel { opacity: 0; visibility: hidden; transform: translateY(-8px); transition: background-color .3s var(--ease), color .3s var(--ease), opacity .4s var(--ease), transform .4s var(--ease), visibility 0s linear .4s; }
+.js .nach-hero .kopf__tel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.kopf__menu { display: none; }
+
+/* Der Faden: schlichte Linie, zeichnet beim Scrollen die Strecke */
+.faden { position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; overflow: hidden; pointer-events: none; }
+.faden__linie {
+  display: block; height: 100%; background: var(--akzent);
+  transform-origin: left center;
+  transform: scaleX(var(--fortschritt, 0));
+}
+@supports (animation-timeline: scroll()) {
+  .faden__linie { animation: faden-ziehen linear both; animation-timeline: scroll(root block); }
+}
+@keyframes faden-ziehen { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  height: 100vh; height: 100svh; min-height: 680px;
+  overflow: hidden;
+  color: var(--weiss);
+  background: var(--dunkel);
+}
+.hero__bild { position: absolute; inset: 0; }
+.hero__bild img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;
+  filter: url(#schaerfen);
+  animation: zoom 1.4s var(--ease) both;
+}
+@keyframes zoom { from { transform: scale(1.04); } to { transform: none; } }
+
+/* weicher Verlauf nur im unteren Drittel hinter dem Text – Schild, Himmel und Fassade bleiben hell */
+.hero__verlauf {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(40, 40, 56, .9) 0%, rgba(40, 40, 56, .72) 22%, rgba(40, 40, 56, .36) 40%, rgba(40, 40, 56, 0) 56%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(40, 40, 56, .35) 0%, rgba(40, 40, 56, 0) 100%);
+}
+/* Text unten links, unterhalb des Fassadenschilds: erst liest man „Idéal pneu“ am Gebäude, dann die Überschrift */
+.hero__inhalt {
+  position: absolute; left: var(--rand); right: var(--rand); bottom: clamp(48px, 7vh, 72px);
+}
+.hero__titel {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(60px, min(7vw, 12.5vh), 120px);
+  line-height: .98; letter-spacing: -0.045em;
+  text-shadow: 0 2px 32px rgba(40, 40, 56, .45);
+}
+.hero__fuss {
+  margin-top: 32px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px;
+}
+.zeile { display: block; }
+.zeile > span {
+  display: inline-block;
+  animation: zeile-hoch .8s var(--ease) both;
+  animation-delay: calc(120ms + var(--i, 0) * 60ms);
+}
+@keyframes zeile-hoch { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+.hero__satz {
+  max-width: 36ch;
+  font-size: clamp(20px, 1.5vw, 23px); line-height: 1.4; font-weight: 400;
+  text-shadow: 0 1px 12px rgba(40, 40, 56, .7);
+  animation: auftauchen .7s var(--ease) .3s both;
+}
+.hero__aktionen {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  animation: auftauchen .7s var(--ease) .4s both;
+}
+@keyframes auftauchen { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Haupt-Aktion: Rad aus dem Logo + Nummer (die einzige Nummer im ersten Bildschirm) */
+.anruf {
+  display: inline-flex; align-items: center; gap: 16px;
+  min-height: 64px; padding: 0 28px 0 18px;
+  background: var(--akzent); color: var(--dunkel); text-decoration: none;
+  border-radius: 4px;
+  transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+.anruf:hover { background: var(--weiss); }
+.rad { flex: none; width: 36px; height: 36px; transition: transform .9s var(--ease); }
+.anruf:hover .rad { transform: rotate(180deg); }
+.anruf__nummer {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(22px, 1.75vw, 26px); line-height: 1; letter-spacing: -0.02em; white-space: nowrap;
+}
+
+/* ---------- Horaires & accès ---------- */
+.info { background: var(--dunkel); color: var(--weiss); }
+.info__inner {
+  max-width: 1440px; margin: 0 auto; padding: 40px var(--rand);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 24px 64px;
+}
+.info__status {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em;
+}
+.info__punkt { width: 12px; height: 12px; border-radius: 50%; background: var(--akzent); flex: none; }
+.info__status.offen .info__punkt { background: #6dab3c; }
+.info__grid { display: flex; flex-wrap: wrap; gap: 16px 56px; margin-left: auto; }
+.info__grid dt { font-size: 15px; color: var(--linie); }
+.info__grid dd { font-weight: 600; font-size: 19px; }
+.info__grid a { text-decoration: none; border-bottom: 2px solid var(--akzent); }
+.info__grid a:hover { color: var(--akzent); }
+
+/* ---------- Gemeinsame Typo ---------- */
+.titel {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(40px, 5vw, 80px);
+  line-height: 1.02; letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.titel--hell { color: var(--weiss); }
+.lead { margin-top: 24px; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; max-width: 36ch; }
+.textlink {
+  display: inline-block; margin-top: 32px;
+  font-weight: 600; font-size: 19px; text-decoration: none;
+  padding-bottom: 4px; border-bottom: 2px solid var(--akzent);
+  transition: color .3s var(--ease);
+}
+.textlink::after { content: " →"; }
+.textlink:hover { color: var(--akzent); }
+
+/* ---------- Prestations: die Felge (angeschnitten) ---------- */
+.prestations { background: var(--dunkel); color: var(--weiss); padding: clamp(96px, 11vw, 168px) var(--rand); overflow: hidden; border-top: 1px solid rgba(248, 248, 248, .12); }
+.prestations__grid {
+  display: grid; grid-template-columns: 5fr 7fr; gap: clamp(48px, 6vw, 112px); align-items: center;
+  max-width: 1440px; margin: 0 auto;
+}
+.prestations__felge { position: relative; }
+.felge {
+  display: block; height: auto;
+  width: min(48vw, 720px); max-width: none;
+  margin-left: calc(-1 * var(--rand) - 14vw);
+  transform: rotate(var(--dreh, 0deg));
+}
+@supports (animation-timeline: view()) {
+  .felge { animation: felge-drehen linear both; animation-timeline: view(); }
+}
+@keyframes felge-drehen { from { transform: rotate(-90deg); } to { transform: rotate(180deg); } }
+.prestations .lead { color: var(--linie); }
+
+.speichen { margin-top: 48px; border-top: 1px solid rgba(248, 248, 248, .2); }
+.speichen li {
+  display: flex; align-items: baseline; gap: 8px 20px; flex-wrap: wrap;
+  padding: 18px 0; border-bottom: 1px solid rgba(248, 248, 248, .2);
+}
+.speichen span {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(22px, 2.2vw, 34px); line-height: 1.1; letter-spacing: -0.03em;
+}
+.speichen small { font-size: 17px; color: var(--linie); }
+
+/* ---------- Atelier: Bildstrecke ---------- */
+.atelier { background: var(--hell); padding: clamp(96px, 11vw, 168px) 0 clamp(96px, 10vw, 160px); }
+.atelier__kopf { padding: 0 var(--rand); max-width: 1440px; margin: 0 auto 64px; display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: end; }
+.atelier__kopf .lead { margin-top: 0; }
+.atelier__strecke {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(16px, 2vw, 32px);
+  padding-right: var(--rand);
+}
+.foto { overflow: hidden; }
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+.foto--breit { grid-column: 1 / span 8; aspect-ratio: 3 / 2; }
+.foto--hoch { grid-column: 9 / span 4; align-self: end; }
+.foto--hoch img { aspect-ratio: 4 / 5; object-position: 30% 40%; }
+.foto figcaption { margin-top: 16px; font-size: 17px; color: var(--grau); }
+
+/* ---------- Services ---------- */
+.services {
+  display: grid; grid-template-columns: 7fr 5fr; align-items: center;
+  gap: clamp(40px, 6vw, 112px);
+  padding: clamp(96px, 10vw, 160px) var(--rand) clamp(96px, 10vw, 160px) 0;
+  background: var(--weiss);
+}
+.services__bild { overflow: hidden; }
+.services__bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 60%; }
+
+/* ---------- Contact ---------- */
+.contact { background: var(--dunkel); color: var(--weiss); padding: clamp(96px, 11vw, 168px) var(--rand); }
+.contact__grid { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 5fr 6fr; gap: clamp(48px, 8vw, 144px); align-items: start; }
+.contact .lead { color: var(--linie); }
+.contact__tel { margin-top: 40px; }
+.contact__tel a {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(28px, 4vw, 60px); letter-spacing: -0.03em; text-decoration: none; white-space: nowrap;
+  border-bottom: 4px solid var(--akzent);
+}
+.contact__tel a:hover { color: var(--akzent); }
+.contact__adresse { margin-top: 32px; font-size: 18px; color: var(--linie); }
+.contact__adresse a { color: var(--weiss); }
+
+.formular { display: grid; gap: 24px; }
+.formular label { display: grid; gap: 8px; }
+.formular label span { font-weight: 600; font-size: 17px; }
+.formular input, .formular textarea {
+  width: 100%; font: inherit; font-size: 18px; color: var(--dunkel);
+  background: var(--hell); border: 0; border-bottom: 3px solid var(--linie); border-radius: 4px 4px 0 0;
+  padding: 16px; min-height: 56px;
+  transition: border-color .3s var(--ease);
+}
+.formular textarea { resize: vertical; min-height: 136px; }
+.formular input:focus, .formular textarea:focus { outline: none; border-bottom-color: var(--akzent); }
+.formular button { justify-self: start; margin-top: 8px; }
+.formular button:hover { background: var(--weiss); color: var(--dunkel); }
+.formular__hinweis { font-size: 16px; color: var(--linie); min-height: 1.6em; }
+
+/* ---------- Fuß ---------- */
+.fuss { background: var(--weiss); padding: 56px var(--rand); }
+.fuss__inner { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; font-size: 16px; color: var(--grau); }
+.fuss__logo { height: 64px; width: auto; }
+.fuss a { text-decoration: none; }
+.fuss a:hover { color: var(--akzent); }
+.fuss__links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 24px; }
+
+/* ---------- Mobile Anrufleiste ---------- */
+.anrufleiste { display: none; }
+
+/* ---------- Scroll-Einblendung (nur mit JS) ---------- */
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.js .reveal.sichtbar { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1240px) {
+  .kopf__inner { gap: 32px; }
+  .kopf__nav { gap: 24px; }
+  .kopf__nav a { font-size: 16px; }
+}
+@media (max-width: 1200px) {
+  .kopf__nav { display: none; transform: none !important; }
+  /* Tablet: Nummernknopf normal im Fluss und immer sichtbar */
+  .kopf__tel, .js .kopf__tel {
+    position: static; width: auto; padding: 0 20px; margin-left: auto;
+    opacity: 1; visibility: visible; transform: none;
+  }
+  .js .kopf__menu {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-left: auto; min-height: 48px; padding: 0 20px;
+    font: 600 17px/1 var(--text); color: var(--dunkel);
+    background: transparent; border: 2px solid var(--dunkel); border-radius: 4px; cursor: pointer;
+  }
+  .js .kopf__menu ~ .kopf__tel { margin-left: 0; }
+  /* aufgeklapptes Menü nur auf Knopfdruck, unter dem Kopf */
+  .js .kopf.offen .kopf__nav {
+    display: grid; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--weiss); padding: 8px var(--rand) 24px;
+    border-bottom: 1px solid var(--linie);
+  }
+  .js .kopf.offen .kopf__nav a { font-size: 22px; padding: 14px 0; border-bottom: 1px solid var(--linie); }
+}
+
+@media (max-width: 900px) {
+  :root { --kopf-h: 80px; }
+  .kopf__inner { gap: 16px; }
+  .kopf__logo img { height: 56px; }
+  .kopf__tel { display: none; }
+
+  /* Mobil: Foto randlos über die ganze Bühne; Schild oben frei, Text unten auf weichem Verlauf */
+  .hero { min-height: 600px; }
+  .hero__bild { top: var(--kopf-h); }
+  .hero__bild img { object-position: 18% 30%; }
+  .hero__verlauf {
+    background: linear-gradient(to top, rgba(40, 40, 56, .94) 0%, rgba(40, 40, 56, .8) 26%, rgba(40, 40, 56, .4) 44%, rgba(40, 40, 56, 0) 58%);
+  }
+  .hero__inhalt { bottom: calc(112px + env(safe-area-inset-bottom)); }
+  .hero__titel { font-size: clamp(42px, 11.8vw, 56px); line-height: 1; letter-spacing: -0.05em; }
+  .hero__fuss { margin-top: 20px; }
+  .hero__satz { font-size: 19px; max-width: 30ch; }
+  .hero__aktionen { display: none; }
+
+  .info__inner { padding: 32px var(--rand) 40px; }
+  .info__status { font-size: 20px; }
+  .info__grid { margin-left: 0; display: grid; gap: 16px; }
+
+  .prestations__grid, .atelier__kopf, .contact__grid { grid-template-columns: 1fr; }
+  .felge { width: 300px; margin-left: calc(-1 * var(--rand) - 96px); }
+  .atelier__kopf { margin-bottom: 40px; }
+  .atelier__strecke { padding: 0 var(--rand); grid-template-columns: 1fr; }
+  .foto--breit, .foto--hoch { grid-column: 1 / -1; }
+  .foto--hoch { width: 80%; justify-self: end; }
+
+  .services { grid-template-columns: 1fr; padding: 0 0 96px; }
+  .services__text { padding: 0 var(--rand); }
+
+  .fuss__links { margin-left: 0; }
+  body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+  .anrufleiste {
+    display: grid; grid-template-columns: 3fr 2fr; gap: 8px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--weiss); border-top: 1px solid var(--linie);
+  }
+  .anrufleiste .knopf { min-height: 56px; font-size: 18px; padding: 0 16px; }
+}
+
+@media (max-width: 360px) {
+  .kopf__tel { display: none; }
+}
+
+/* ---------- Reduzierte Bewegung ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .hero__bild img, .zeile > span, .hero__satz, .hero__aktionen { transform: none; opacity: 1; }
+  .js .reveal { opacity: 1; transform: none; }
+  .felge { transform: none; }
+  .faden__linie { transform: scaleX(1); }
+}

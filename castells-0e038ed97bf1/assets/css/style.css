@@ -1,0 +1,261 @@
+/* Castells Vilaseca – Big Shoulders Display 800 (Display, Schablonen-/Stahlbau-Charakter) + Barlow 400/500 (Text) */
+@font-face { font-family: "Big Shoulders Display"; src: url("../fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+:root {
+  --gelb: #f8c828;
+  --grau: #484848;
+  --dunkel: #333333;
+  --schwarz: #000000;
+  --hell: #f8f8f8;
+  --weiss: #ffffff;
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --text: "Barlow", system-ui, sans-serif;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --rand: clamp(24px, 6vw, 96px);
+  --kopf: 128px;
+  --leiste: 0px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--text); font-size: 19px; line-height: 1.55; color: var(--dunkel); background: var(--weiss); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+figure { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; }
+:focus-visible { outline: 3px solid var(--gelb); outline-offset: 3px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 48px; padding: 0 24px; border-radius: 0; border: 0;
+  font-family: var(--text); font-weight: 500; font-size: 18px; text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: transform .3s var(--ease), background-color .3s var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--gross { min-height: 64px; padding: 0 32px; font-size: 20px; }
+.btn--gelb { background: var(--gelb); color: var(--schwarz); }
+.btn--weiss { background: var(--weiss); color: var(--schwarz); }
+.btn--dunkel { background: var(--dunkel); color: var(--weiss); }
+/* Telefonnummer als Stahlstempel in der Display-Schrift */
+.btn--nummer { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: .02em; }
+.btn--nummer small { font-family: var(--text); font-weight: 500; font-size: 18px; letter-spacing: 0; }
+
+/* Kopf – ruhige weiße Zeile (Ala superior), Logo groß und klar */
+.kopf {
+  position: relative; z-index: 20; height: var(--kopf);
+  display: flex; align-items: center; gap: 48px; padding: 0 var(--rand);
+  background: var(--weiss); border-bottom: 4px solid var(--gelb);
+}
+.kopf__logo { display: block; flex: none; }
+.kopf__logo img { height: 104px; width: auto; }
+.kopf__nav { display: flex; gap: 40px; margin-left: auto; }
+.kopf__nav a { font-weight: 500; font-size: 19px; text-decoration: none; color: var(--schwarz); padding: 8px 0; background: linear-gradient(var(--gelb), var(--gelb)) 0 100% / 0 3px no-repeat; transition: background-size .4s var(--ease); }
+.kopf__nav a:hover { background-size: 100% 3px; }
+.kopf__tel { min-height: 56px; font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: .02em; }
+.menu { display: none; }
+
+/* Hero – randlose Bühne; Gesichter oben frei, Text liegt unten auf dem Trägerstapel */
+.hero { position: relative; height: calc(100vh - var(--kopf) - var(--leiste)); height: calc(100svh - var(--kopf) - var(--leiste)); min-height: 600px; overflow: hidden; color: var(--weiss); background: var(--dunkel); }
+.hero__bild { position: absolute; inset: 0; animation: enthuellen 900ms var(--ease) both; }
+.hero__bild img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; animation: zoom 2400ms var(--ease) both; }
+/* weicher Verlauf nur unten, hinter dem Text */
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.5) 24%, rgba(0,0,0,.12) 40%, rgba(0,0,0,0) 50%);
+}
+.hero__text { position: absolute; z-index: 2; left: var(--rand); right: var(--rand); bottom: clamp(32px, 5.5vh, 56px); }
+.hero__titel { font-size: clamp(64px, 8vw, 120px); line-height: .9; letter-spacing: -0.005em; }
+.zeile { display: block; overflow: hidden; padding-bottom: .04em; }
+.zeile > span { display: inline-block; animation: hoch 800ms var(--ease) both; }
+.zeile:nth-child(1) > span { animation-delay: 300ms; }
+.zeile:nth-child(2) > span { animation-delay: 360ms; }
+
+/* Satz und Aktion in einer linksbündigen Reihe direkt unter der Überschrift */
+.hero__fuss {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 24px 48px; margin-top: 28px;
+  animation: auf 800ms var(--ease) 540ms both;
+}
+.hero__satz { margin: 0; font-size: clamp(20px, 1.6vw, 24px); font-weight: 500; line-height: 1.35; max-width: 28ch; }
+.hero__aktion { display: flex; align-items: center; gap: 16px; flex: none; }
+
+@keyframes enthuellen { from { clip-path: inset(6% 6% 6% 6%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes zoom { from { transform: scale(1.1); } to { transform: scale(1); } }
+@keyframes hoch { from { transform: translateY(105%); } to { transform: translateY(0); } }
+@keyframes auf { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Faden: Ánima der Viga */
+.viga { position: relative; }
+.viga__anima {
+  position: absolute; z-index: 1; top: 0; bottom: 0; left: calc(var(--rand) / 2 - 2px); width: 4px;
+  background: var(--gelb); transform-origin: top; transform: scaleY(var(--p, 1)); pointer-events: none;
+}
+.viga__anima::before, .viga__anima::after { content: ""; position: absolute; left: -10px; width: 24px; height: 4px; background: var(--gelb); }
+.viga__anima::before { top: 0; }
+.viga__anima::after { bottom: 0; }
+@supports (animation-timeline: scroll()) {
+  .viga__anima { animation: anima linear both; animation-timeline: scroll(root); }
+  @keyframes anima { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+}
+
+/* Typo */
+.titel { font-size: clamp(56px, 6.4vw, 112px); line-height: .92; letter-spacing: -0.005em; color: var(--schwarz); }
+.titel--hell { color: var(--weiss); }
+.lead { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.5; max-width: 40ch; margin: 24px 0 0; }
+.lead--hell { color: #cccccc; }
+
+/* Servicios */
+.servicios { padding: 128px var(--rand); background: var(--weiss); }
+.servicios__kopf { max-width: 1040px; margin-bottom: 72px; }
+.servicios__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.servicios__bild img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 35% 50%; }
+.glieder { list-style: none; margin: 0; padding: 0 0 0 32px; border-top: 8px solid var(--dunkel); border-bottom: 8px solid var(--dunkel); position: relative; }
+.glieder::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--gelb); }
+.glied { padding: 32px 0; border-bottom: 1px solid #cccccc; }
+.glied:last-child { border-bottom: 0; }
+.glied h3 { font-size: clamp(40px, 3.8vw, 60px); line-height: .95; color: var(--schwarz); }
+.glied p { margin: 8px 0 0; font-size: 19px; color: var(--grau); }
+
+/* Material */
+.material { background: var(--dunkel); color: var(--weiss); padding-bottom: 128px; }
+.material__buehne { height: clamp(360px, 70vh, 760px); overflow: hidden; }
+.material__buehne img { width: 100%; height: 100%; object-fit: cover; }
+.material__text { padding: 96px var(--rand) 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
+.material__text .lead { margin: 0; }
+.strecke { list-style: none; margin: 0; padding: 0 var(--rand); display: grid; grid-template-columns: 1.4fr 1fr .8fr 1fr; gap: 16px; align-items: end; }
+.strecke li { position: relative; }
+.strecke img { width: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+.strecke li:nth-child(3) img { aspect-ratio: 3 / 4; }
+.strecke li:nth-child(1) img { aspect-ratio: 4 / 3.4; }
+.strecke span { display: block; margin-top: 16px; font-family: var(--display); font-weight: 800; font-size: 28px; text-transform: uppercase; line-height: 1; color: var(--weiss); }
+.strecke span::before { content: ""; display: inline-block; width: 24px; height: 4px; background: var(--gelb); vertical-align: middle; margin-right: 12px; }
+
+/* Casa */
+.casa { padding: 128px var(--rand); background: var(--hell); display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: auto auto; gap: 48px clamp(32px, 6vw, 96px); }
+.casa__gross { grid-row: 1 / span 2; }
+.casa__gross img { width: 100%; height: 100%; min-height: 560px; object-fit: cover; }
+.casa__text .titel { font-size: clamp(72px, 9vw, 160px); }
+.casa__ester { margin: 24px 0 0; padding-left: 24px; border-left: 4px solid var(--gelb); font-weight: 500; color: var(--schwarz); max-width: 36ch; }
+.casa__team img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.casa__team figcaption { margin-top: 12px; font-size: 17px; color: var(--grau); }
+
+/* Kontakt – Ala inferior */
+.kontakt { background: var(--schwarz); color: var(--weiss); padding: 128px var(--rand); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 6vw, 96px); }
+.kontakt__tel { display: inline-block; margin: 32px 0 40px; font-family: var(--display); font-weight: 800; font-size: clamp(64px, 7vw, 120px); letter-spacing: .01em; line-height: 1; color: var(--gelb); text-decoration: none; }
+.kontakt__daten { margin: 0; display: grid; gap: 24px; }
+.kontakt__daten dt { font-weight: 500; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; color: var(--gelb); }
+.kontakt__daten dd { margin: 4px 0 0; color: #cccccc; }
+.kontakt__daten a { color: var(--weiss); }
+.formular { display: grid; gap: 24px; align-content: start; }
+.formular label { display: grid; gap: 8px; }
+.formular label span { font-weight: 500; font-size: 17px; color: #cccccc; }
+.formular input, .formular textarea {
+  width: 100%; font: inherit; color: var(--weiss); background: transparent;
+  border: 0; border-bottom: 2px solid #5a5a5a; padding: 12px 0; border-radius: 0; min-height: 48px;
+  transition: border-color .3s var(--ease);
+}
+.formular input:focus, .formular textarea:focus { outline: none; border-color: var(--gelb); }
+.formular textarea { resize: vertical; }
+.formular button { justify-self: start; margin-top: 8px; }
+.formular__alt { margin: 0; font-size: 17px; color: #cccccc; }
+.formular__alt a { color: var(--weiss); }
+
+.fuss { background: var(--schwarz); color: #949494; border-top: 1px solid var(--dunkel); padding: 32px var(--rand); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 16px; }
+.fuss p { margin: 0; }
+.fuss nav { display: flex; gap: 24px; }
+.fuss a { color: #cccccc; }
+
+.anrufleiste { display: none; }
+
+/* Scroll-Einblendung (nur mit JS) */
+.js .zeigen { opacity: 0; transform: translateY(16px); transition: opacity 800ms var(--ease), transform 800ms var(--ease); }
+.js .zeigen.ist-da { opacity: 1; transform: none; }
+
+/* Tablet */
+@media (max-width: 1180px) {
+  .kopf { gap: 32px; }
+  .kopf__nav { gap: 24px; }
+}
+@media (max-width: 1080px) {
+  .servicios__grid, .material__text, .kontakt { grid-template-columns: 1fr; }
+  .casa { grid-template-columns: 1fr; }
+  .casa__gross { grid-row: auto; }
+  .casa__gross img { min-height: 0; aspect-ratio: 4 / 3; }
+  .strecke { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  :root { --kopf: 104px; }
+  .kopf__logo img { height: 80px; }
+  .kopf__nav { display: none; }
+  .kopf__tel { margin-left: auto; }
+  /* Menü ohne JS: details/summary */
+  .menu { display: block; position: relative; }
+  .menu summary { list-style: none; width: 48px; height: 48px; display: grid; align-content: center; justify-items: center; gap: 6px; cursor: pointer; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary span { display: block; width: 28px; height: 3px; background: var(--schwarz); transition: transform .3s var(--ease), opacity .3s var(--ease); }
+  .menu[open] summary span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+  .menu[open] summary span:nth-child(2) { opacity: 0; }
+  .menu[open] summary span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+  .menu__panel {
+    position: absolute; left: 0; right: 0; top: var(--kopf); z-index: 25;
+    display: grid; padding: 16px var(--rand) 32px; background: var(--weiss); border-bottom: 3px solid var(--gelb);
+  }
+  .kopf { position: relative; }
+  .menu { position: static; }
+  .menu__panel a { font-family: var(--display); font-weight: 800; font-size: 44px; text-transform: uppercase; line-height: 1; text-decoration: none; color: var(--schwarz); padding: 12px 0; border-bottom: 1px solid #cccccc; }
+  .menu__panel .menu__tel { border: 0; margin-top: 16px; background: var(--gelb); padding: 14px 16px; font-size: 36px; }
+}
+
+/* Handy – eigene Komposition */
+@media (max-width: 760px) {
+  :root { --kopf: 80px; --rand: 24px; --leiste: calc(72px + env(safe-area-inset-bottom)); }
+  body { font-size: 18px; padding-bottom: var(--leiste); }
+  .kopf { gap: 16px; border-bottom-width: 3px; }
+  .kopf__logo img { height: 60px; }
+  .kopf__tel { display: none; }
+  .menu { margin-left: auto; }
+  .menu__panel a { font-size: 40px; }
+  .menu__panel .menu__tel { font-size: 32px; }
+
+  /* Hero endet über der Anruf-Leiste: nichts wird verdeckt. Gesichter oben, Text unten auf den Trägern */
+  .hero { min-height: 540px; }
+  .hero__bild img { object-position: 28% 40%; }
+  .hero::after { background: linear-gradient(to top, rgba(0,0,0,.8) 0%, rgba(0,0,0,.55) 26%, rgba(0,0,0,.14) 44%, rgba(0,0,0,0) 54%); }
+  .hero__text { bottom: 32px; }
+  .hero__titel { font-size: clamp(48px, 14.4vw, 56px); line-height: .92; }
+  .hero__fuss { margin-top: 16px; }
+  .hero__satz { font-size: 19px; }
+  .hero__aktion { display: none; } /* auf dem Handy übernimmt die feste Leiste Anruf + Pedido */
+
+  .viga__anima { left: 8px; width: 3px; }
+  .viga__anima::before, .viga__anima::after { left: -6px; width: 15px; }
+  .servicios, .casa, .kontakt { padding-top: 88px; padding-bottom: 88px; }
+  .servicios__kopf { margin-bottom: 48px; }
+  .servicios__bild img { aspect-ratio: 1 / 1; }
+  .glieder { padding-left: 24px; }
+  .glied { padding: 24px 0; }
+  .material { padding-bottom: 88px; }
+  .material__buehne { height: 56vh; }
+  .material__text { padding: 64px var(--rand) 40px; gap: 24px; }
+  .strecke { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; }
+  .strecke li { flex: 0 0 78%; scroll-snap-align: start; }
+  .strecke li img, .strecke li:nth-child(n) img { aspect-ratio: 4 / 5; }
+  .anrufleiste {
+    display: grid; grid-template-columns: 3fr 2fr; gap: 8px;
+    position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; height: var(--leiste);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--weiss); border-top: 1px solid #cccccc;
+  }
+  .anrufleiste .btn { min-height: 56px; padding: 0 12px; font-size: 18px; }
+  .anrufleiste .btn--nummer { font-size: 24px; gap: 6px; padding: 0 8px; }
+  .anrufleiste .btn--nummer small { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero__bild, .hero__bild img, .zeile > span, .hero__fuss { clip-path: none; transform: none; opacity: 1; }
+  .js .zeigen { opacity: 1; transform: none; }
+  .viga__anima { transform: none; }
+  html { scroll-behavior: auto; }
+}
