@@ -1,0 +1,807 @@
+/* Garage Mondon Père & Fils – Motrio Saint-Chamond */
+
+@font-face {
+  font-family: "Big Shoulders Display";
+  src: url("../fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-latin-600-normal.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --rot: #e80818;
+  --schwarz: #000000;
+  --weiss: #ffffff;
+  --hell: #f8f8f8;
+  --grau: #5a5a5a;
+  --linie: #dcdcdc;
+  --grau-hell: #989898;
+
+  --display: "Big Shoulders Display", "Arial Narrow", Arial, sans-serif;
+  --text: "Bricolage Grotesque", Arial, Helvetica, sans-serif;
+
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --kopf: 92px;
+  --rand: clamp(24px, 4.5vw, 64px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--kopf);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--text);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--schwarz);
+  background: var(--weiss);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+em { font-style: normal; color: var(--rot); }
+
+:focus-visible { outline: 3px solid var(--rot); outline-offset: 3px; }
+
+/* ---------- Kopf ---------- */
+.kopf {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--kopf);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 0 var(--rand);
+  background: var(--weiss);
+  border-bottom: 1px solid var(--linie);
+}
+.kopf__logo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: none;
+  text-decoration: none;
+  color: var(--schwarz);
+}
+.kopf__logo img { height: 56px; width: auto; }
+.kopf__trenner {
+  width: 1px;
+  height: 48px;
+  background: var(--linie);
+}
+
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Wortmarke Mondon – nach dem Original: Reifen als O, gelbe Raute, „Père & Fils“ im Rahmen */
+.marke {
+  display: block;
+  height: 60px;
+  width: auto;
+  aspect-ratio: 332 / 90;
+  color: var(--schwarz);
+  --logo-grund: var(--weiss);
+}
+.marke--hell { color: var(--weiss); --logo-grund: var(--schwarz); }
+
+.kopf__nav {
+  display: flex;
+  gap: 32px;
+  margin-left: auto;
+}
+.kopf__nav a {
+  position: relative;
+  font-weight: 500;
+  font-size: 17px;
+  text-decoration: none;
+  padding: 8px 0;
+}
+.kopf__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 2px;
+  height: 2px;
+  background: var(--rot);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 400ms var(--ease);
+}
+.kopf__nav a:hover::after { transform: scaleX(1); }
+
+.kopf__tel {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: var(--rot);
+  white-space: nowrap;
+}
+.kopf__menu { display: none; }
+
+/* ---------- Knöpfe ---------- */
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 32px;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease);
+}
+.knopf:active { transform: translateY(1px); }
+.knopf--rot { background: var(--rot); color: var(--weiss); }
+.knopf--rot:hover { background: var(--schwarz); }
+.knopf__nr {
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255,255,255,0.5);
+  letter-spacing: 0.03em;
+}
+
+/* Hero-Aktion als ein Schild – wie das rote Fassadenschild: große Zeile, kleine Zeile, rot + weiß an einem Stück */
+.schild {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  min-height: 80px;
+  padding: 12px 32px;
+  text-decoration: none;
+  transition: background-color 300ms var(--ease), color 300ms var(--ease);
+}
+.schild__klein {
+  font-family: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.schild__gross {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.schild--rot { background: var(--rot); color: var(--weiss); }
+.schild--rot:hover { background: var(--schwarz); }
+.schild--weiss { background: var(--weiss); color: var(--schwarz); }
+.schild--weiss .schild__klein { color: var(--grau); }
+.schild--weiss:hover { color: var(--rot); }
+.schild__pfeil {
+  width: 26px;
+  height: 18px;
+  transition: transform 300ms var(--ease);
+}
+.schild--weiss:hover .schild__pfeil { transform: translateX(5px); }
+
+/* ---------- Bühne ---------- */
+.buehne {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--schwarz);
+  color: var(--weiss);
+}
+.buehne__bild {
+  position: absolute;
+  inset: var(--kopf) 0 0 0;
+  overflow: hidden;
+  animation: enthuellen 900ms var(--ease) both;
+}
+.buehne__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Ausschnitt: Fassadenschild oben voll im Bild, Schaufenster-Schriftzug klar über der Überschrift */
+  object-position: 50% 14%;
+  /* Handyfoto: leicht nachgeschärft, damit es auf 1440 px nicht weich wirkt */
+  filter: url(#scharf) contrast(1.06) saturate(1.06);
+  animation: zoom 2400ms var(--ease) both;
+}
+/* Weicher Verlauf nur im unteren Drittel hinter dem Text – Schild und Fassade bleiben hell und rot */
+.buehne__bild::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.62) 22%, rgba(0,0,0,0.22) 40%, rgba(0,0,0,0) 52%),
+    linear-gradient(to right, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 45%);
+  pointer-events: none;
+}
+.buehne__inhalt {
+  position: absolute;
+  left: var(--rand);
+  right: var(--rand);
+  bottom: clamp(28px, 4vh, 48px);
+  z-index: 2;
+}
+.buehne__titel {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(60px, 7vw, 120px);
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.3);
+}
+.zeile {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0 0.06em;
+  margin: -0.14em 0 -0.06em;
+}
+.zeile > span {
+  display: inline-block;
+  animation: zeile 800ms var(--ease) both;
+}
+.zeile:nth-child(1) > span { animation-delay: 300ms; }
+.zeile:nth-child(2) > span { animation-delay: 360ms; }
+.zeile:nth-child(3) > span { animation-delay: 420ms; }
+
+.buehne__satz {
+  margin-top: 20px;
+  font-size: clamp(19px, 1.45vw, 22px);
+  line-height: 1.4;
+  font-weight: 600;
+  text-shadow: 0 1px 12px rgba(0,0,0,0.45);
+  animation: auftauchen 800ms var(--ease) 560ms both;
+}
+.buehne__knoepfe {
+  display: inline-flex;
+  margin-top: 28px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+  animation: auftauchen 800ms var(--ease) 640ms both;
+}
+
+@keyframes enthuellen {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes zoom {
+  from { transform: scale(1.1); }
+  to   { transform: scale(1); }
+}
+@keyframes zeile {
+  from { transform: translateY(105%); }
+  to   { transform: translateY(0); }
+}
+@keyframes auftauchen {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Typo ---------- */
+.titel {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(48px, 5.6vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.titel--hell { color: var(--weiss); }
+.lead {
+  max-width: 36ch;
+  margin-top: 24px;
+  font-size: clamp(19px, 1.5vw, 22px);
+  color: var(--grau);
+}
+
+/* ---------- Atelier ---------- */
+.atelier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 112px);
+  padding: clamp(96px, 11vw, 160px) var(--rand);
+  align-items: start;
+}
+.atelier__bild {
+  position: sticky;
+  top: calc(var(--kopf) + 32px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.atelier__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 50%;
+}
+
+.teile {
+  position: relative;
+  margin-top: 64px;
+  padding-left: 56px;
+}
+/* Der Faden: Fahrbahnmarkierung */
+.faden {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: repeating-linear-gradient(to bottom, var(--schwarz) 0 32px, transparent 32px 52px);
+  transform-origin: top center;
+}
+.teile li {
+  position: relative;
+  padding: 32px 0;
+  border-top: 1px solid var(--linie);
+}
+.teile li:last-child { border-bottom: 1px solid var(--linie); }
+.teile li::before {
+  content: "";
+  position: absolute;
+  left: -52px;
+  top: 46px;
+  width: 12px;
+  height: 12px;
+  background: var(--rot);
+}
+.teile h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(36px, 3.6vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.teile p {
+  margin-top: 8px;
+  font-size: 19px;
+  color: var(--grau);
+}
+
+/* ---------- Véhicules ---------- */
+.volant {
+  background: var(--schwarz);
+  color: var(--weiss);
+}
+.volant__bild {
+  height: min(86vh, 820px);
+  overflow: hidden;
+}
+.volant__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+.volant__text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 112px);
+  align-items: end;
+  padding: clamp(64px, 8vw, 112px) var(--rand) clamp(96px, 10vw, 144px);
+}
+.volant__spalte p {
+  max-width: 40ch;
+  font-size: clamp(19px, 1.5vw, 22px);
+  color: var(--linie);
+}
+.pfeil {
+  display: inline-block;
+  margin-top: 32px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--rot);
+  font-weight: 500;
+  font-size: 19px;
+  text-decoration: none;
+  transition: color 300ms var(--ease);
+}
+.pfeil::after { content: " →"; }
+.pfeil:hover { color: var(--rot); }
+
+/* ---------- Le garage ---------- */
+.garage {
+  background: var(--hell);
+  padding: clamp(96px, 11vw, 160px) var(--rand);
+}
+.zitat {
+  max-width: 20ch;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(44px, 5.2vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.route {
+  position: relative;
+  margin-top: clamp(64px, 8vw, 112px);
+}
+.route__linie {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 4px;
+  background: repeating-linear-gradient(to right, var(--schwarz) 0 32px, transparent 32px 52px);
+  transform-origin: left center;
+}
+.route ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+.route li {
+  position: relative;
+  padding-top: 48px;
+}
+.route li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--rot);
+}
+.route strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(28px, 2.4vw, 36px);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.route span {
+  display: block;
+  margin-top: 8px;
+  color: var(--grau);
+}
+.garage__region {
+  max-width: 46ch;
+  margin-top: clamp(64px, 8vw, 96px);
+  font-size: clamp(19px, 1.5vw, 22px);
+  font-weight: 500;
+}
+
+/* ---------- Kontakt ---------- */
+.kontakt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 112px);
+  padding: clamp(96px, 11vw, 160px) var(--rand);
+}
+.kontakt__tel {
+  display: inline-block;
+  margin-top: 40px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(44px, 5vw, 80px);
+  line-height: 1;
+  color: var(--rot);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.kontakt__tel:hover { color: var(--schwarz); }
+.kontakt__daten {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+.kontakt__daten dt {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--grau);
+  margin-bottom: 8px;
+}
+.kontakt__daten a { text-decoration-color: var(--rot); text-underline-offset: 4px; }
+
+.formular {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  padding: clamp(32px, 4vw, 56px);
+  background: var(--hell);
+}
+.formular label { display: grid; gap: 8px; }
+.formular label span {
+  font-weight: 500;
+  font-size: 16px;
+}
+.formular input,
+.formular textarea {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 2px solid var(--schwarz);
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 19px;
+  color: var(--schwarz);
+  resize: vertical;
+}
+.formular input:focus,
+.formular textarea:focus {
+  outline: none;
+  border-bottom-color: var(--rot);
+}
+.formular textarea::placeholder { color: var(--grau-hell); }
+.formular .knopf { justify-self: start; margin-top: 8px; }
+.formular__hinweis { font-size: 16px; color: var(--grau); }
+.formular__hinweis a { text-underline-offset: 3px; }
+
+/* ---------- Fuß ---------- */
+.fuss {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: 64px var(--rand) 48px;
+  background: var(--schwarz);
+  color: var(--grau-hell);
+  font-size: 16px;
+}
+.fuss__marken {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+.fuss__marken .marke { height: 64px; }
+.fuss img { height: 56px; width: auto; }
+.fuss a { color: var(--weiss); }
+
+.anrufleiste { display: none; }
+
+/* ---------- Scroll-Bewegung ---------- */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 800ms var(--ease), transform 800ms var(--ease);
+}
+html.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* Faden zeichnet sich mit: Rückfall per JS-Klasse */
+html.js .faden { transform: scaleY(0); transition: transform 1600ms var(--ease); }
+html.js .faden.is-in { transform: scaleY(1); }
+html.js .route__linie { transform: scaleX(0); transition: transform 1400ms var(--ease); }
+html.js .route__linie.is-in { transform: scaleX(1); }
+
+@supports (animation-timeline: view()) {
+  html.js .faden,
+  html.js .route__linie { transition: none; }
+  html.js .faden {
+    animation: faden-y linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 55%;
+  }
+  html.js .route__linie {
+    animation: faden-x linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@keyframes faden-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes faden-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+  .kopf__nav { gap: 24px; }
+  .kopf__tel { display: none; }
+}
+@media (max-width: 1000px) and (min-width: 861px) {
+  .kopf { gap: 24px; }
+  .kopf__nav { gap: 18px; }
+  .kopf__nav a { font-size: 16px; }
+  .kopf .marke { height: 52px; }
+  .kopf__logo img { height: 48px; }
+  .kopf__trenner { display: none; }
+  .kopf__logo { gap: 14px; }
+}
+
+/* ---------- Handy ---------- */
+@media (max-width: 860px) {
+  :root { --kopf: 72px; --rand: 20px; }
+  body { font-size: 17px; padding-bottom: 88px; }
+
+  .kopf { gap: 16px; }
+  .kopf__logo { gap: 10px; }
+  .kopf__logo img { height: 44px; }
+  .kopf__trenner { height: 36px; }
+  .kopf .marke { height: 44px; }
+  .kopf__menu {
+    display: grid;
+    place-content: center;
+    gap: 7px;
+    width: 48px;
+    height: 48px;
+    margin-left: auto;
+    margin-right: -8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .kopf__menu span {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: var(--schwarz);
+    transition: transform 300ms var(--ease);
+  }
+  .kopf__menu[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
+  .kopf__menu[aria-expanded="true"] span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+
+  .kopf__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 8px var(--rand) 24px;
+    background: var(--weiss);
+    border-bottom: 1px solid var(--linie);
+  }
+  .kopf__nav.offen { display: flex; }
+  .kopf__nav a {
+    padding: 14px 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 30px;
+    text-transform: uppercase;
+    border-top: 1px solid var(--linie);
+  }
+  .kopf__nav a::after { display: none; }
+
+  .buehne { min-height: 560px; }
+  /* Ausschnitt so gewählt, dass „Garage Mondon Père & Fils“ vollständig im Bild steht */
+  .buehne__bild img { object-position: 32% 50%; }
+  .buehne__bild::after {
+    background: linear-gradient(to top, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.66) 30%, rgba(0,0,0,0.2) 48%, rgba(0,0,0,0) 58%);
+  }
+  .buehne__inhalt { bottom: 104px; }
+  html.js .buehne__inhalt { bottom: 24px; }
+  .buehne__titel { font-size: clamp(48px, 14vw, 56px); line-height: 0.92; }
+  .buehne__satz { margin-top: 16px; font-size: 18px; }
+  .buehne__knoepfe { display: flex; flex-direction: column; margin-top: 24px; }
+  .schild {
+    grid-auto-flow: column;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 64px;
+    padding: 8px 20px;
+  }
+  .schild--weiss { min-height: 52px; }
+  .schild__klein { font-size: 13px; }
+  .schild__gross { font-size: 30px; }
+  .schild--weiss .schild__gross { font-size: 24px; }
+
+  .atelier,
+  .volant__text,
+  .kontakt { grid-template-columns: 1fr; }
+  .atelier { gap: 48px; }
+  .atelier__bild { position: relative; top: 0; aspect-ratio: 4 / 3; margin: 0 calc(var(--rand) * -1); }
+  .teile { margin-top: 48px; padding-left: 40px; }
+  .faden { left: 6px; }
+  .teile li { padding: 24px 0; }
+  .teile li::before { left: -38px; top: 36px; }
+
+  .volant__bild { height: 62svh; min-height: 340px; }
+  .volant__bild img { object-position: 40% 60%; }
+
+  .route__linie {
+    left: 5px;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    height: auto;
+    background: repeating-linear-gradient(to bottom, var(--schwarz) 0 32px, transparent 32px 52px);
+    transform-origin: top center;
+  }
+  html.js .route__linie { transform: scaleY(0); }
+  html.js .route__linie.is-in { transform: scaleY(1); }
+  .route ol { grid-template-columns: 1fr; gap: 40px; }
+  .route li { padding: 0 0 0 48px; }
+  .route li::before { top: 8px; }
+
+  .kontakt__daten { grid-template-columns: 1fr; gap: 24px; }
+  .formular { margin: 0 calc(var(--rand) * -1); padding: 40px var(--rand); }
+  .formular .knopf { justify-self: stretch; }
+
+  .anrufleiste {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    border-radius: 2px;
+    background: var(--rot);
+    color: var(--weiss);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    transition: transform 500ms var(--ease), opacity 500ms var(--ease);
+  }
+  html.js .anrufleiste.versteckt {
+    transform: translateY(calc(100% + 24px));
+    opacity: 0;
+    pointer-events: none;
+  }
+  .fuss { padding-bottom: 32px; }
+}
+
+@media (max-width: 380px) {
+  .kopf { gap: 8px; }
+  .kopf__trenner { display: none; }
+  .kopf .marke { height: 40px; }
+  .kopf__logo img { height: 40px; }
+  .schild__gross { font-size: 26px; }
+}
+
+@media (max-width: 860px) {
+  @supports (animation-timeline: view()) {
+    html.js .route__linie { animation-name: faden-y; }
+  }
+}
+
+/* ---------- Ruhig ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html.js .reveal { opacity: 1; transform: none; }
+  html.js .faden { transform: none; }
+  html.js .route__linie { transform: none; }
+}
