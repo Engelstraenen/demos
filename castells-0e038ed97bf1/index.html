@@ -1,179 +1,369 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Castells Vilaseca – Comercial de hierros y aceros en Barcelona desde 1880</title>
-<meta name="description" content="Corte a medida, manipulado y elaborado del hierro. Transporte propio. Gran Via de les Corts Catalanes, 222, Barcelona.">
-<link rel="preload" href="assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/echt-werkstatt-halle.jpg" as="image">
-<link rel="stylesheet" href="assets/css/style.css">
-<script>document.documentElement.classList.add('js');</script>
+<meta name="robots" content="noindex, nofollow">
+<title>Castells Vilaseca · Hierro y acero en Barcelona desde 1880</title>
+<meta name="description" content="Castells Vilaseca, comercial de ferros i acers en Barcelona desde 1880. Vigas, chapas, tubos y todo tipo de hierro negro. Corte a medida, manipulado y elaborado del material, con transporte propio.">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="assets/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-desktop-poster.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-mobil-poster.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
 </head>
 <body>
+<a class="skip" href="#perfiles">Saltar al contenido</a>
 
-<header class="kopf">
-  <a class="kopf__logo" href="#inicio" aria-label="Castells Vilaseca – inicio">
-    <img data-px-logo="original" src="assets/img/logo-original.jpg" alt="Castells Vilaseca" width="400" height="196">
+<!-- ============ CABECERA ============ -->
+<header class="head" id="head">
+  <a class="head__logo" href="#inicio" aria-label="Castells Vilaseca – inicio">
+    <img data-px-logo="original" src="assets/img/logo-original.jpg" width="400" height="196" alt="Castells Vilaseca · Comercial de ferros i acers, S.L.">
   </a>
-  <nav class="kopf__nav" aria-label="Principal">
-    <a href="#servicios">Servicios</a>
-    <a href="#material">Material</a>
-    <a href="#casa">La casa</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
-  <a class="btn btn--gelb kopf__tel" href="tel:+34933316500">933 316 500</a>
-  <details class="menu">
-    <summary aria-label="Menú"><span></span><span></span><span></span></summary>
-    <nav class="menu__panel" aria-label="Menú móvil">
-      <a href="#servicios">Servicios</a>
-      <a href="#material">Material</a>
-      <a href="#casa">La casa</a>
-      <a href="#contacto">Contacto</a>
-      <a class="menu__tel" href="tel:+34933316500">933 316 500</a>
+  <div class="head__bar">
+    <p class="status" id="status" aria-live="polite"><span class="status__dot" aria-hidden="true"></span><span class="status__txt">De lunes a viernes de 8 a 18 h</span></p>
+    <nav class="head__nav" aria-label="Principal">
+      <a href="#perfiles">Perfiles</a>
+      <a href="#servicios">Corte a medida</a>
+      <a href="#productos">Productos</a>
+      <a href="#empresa">Empresa</a>
     </nav>
-  </details>
+    <a class="btn btn--or head__cta" href="#pedido">Haz aquí tu pedido</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="burger__l" aria-hidden="true"></span><span class="burger__l" aria-hidden="true"></span><span class="sr">Menú</span></button>
+  </div>
 </header>
 
-<main id="inicio">
-  <section class="hero" aria-labelledby="hero-titel">
-    <div class="hero__bild">
-      <img src="assets/img/echt-werkstatt-halle.jpg" alt="El equipo de Castells Vilaseca moviendo una viga en el taller" width="1400" height="935" fetchpriority="high">
+<div class="menu" id="menu" hidden>
+  <nav class="menu__nav" aria-label="Menú móvil">
+    <a href="#perfiles"><span class="mono">01</span>Perfiles</a>
+    <a href="#servicios"><span class="mono">02</span>Corte a medida</a>
+    <a href="#productos"><span class="mono">03</span>Productos</a>
+    <a href="#clientes"><span class="mono">04</span>Clientes</a>
+    <a href="#empresa"><span class="mono">05</span>Empresa</a>
+    <a href="#pedido"><span class="mono">06</span>Pedido</a>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--or" href="tel:+34933316500">Llamar 933 316 500</a>
+    <a class="btn btn--line" href="mailto:info@castellsvilaseca.cat">info@castellsvilaseca.cat</a>
+    <p class="mono">De lunes a viernes de 8 a 18 h. No cerramos a mediodía.</p>
+  </div>
+</div>
+
+<main>
+<!-- ============ K1 · EL ALMACÉN ============ -->
+<section class="hero track" id="inicio" aria-labelledby="h-hero">
+  <div class="stage hero__stage">
+    <div class="hero__media" aria-hidden="true">
+      <picture class="hero__poster">
+        <source media="(max-width: 767px)" srcset="assets/img/hero-mobil-poster.webp" type="image/webp">
+        <source media="(max-width: 767px)" srcset="assets/img/hero-mobil-poster.jpg">
+        <source srcset="assets/img/hero-desktop-poster.webp" type="image/webp">
+        <img src="assets/img/hero-desktop-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+      </picture>
+      <video class="hero__video" id="heroVideo" muted playsinline loop autoplay preload="auto" disablepictureinpicture></video>
+      <img class="hero__wall" id="heroWall" src="assets/img/echt-lager-profile.jpg" alt="" width="2560" height="1706" decoding="async">
+      <div class="hero__shade"></div>
+      <div class="hero__black" id="heroBlack"></div>
+      <svg class="hero__profile" id="heroProfile" viewBox="0 0 100 100" aria-hidden="true">
+        <path id="morphPath" d="M10 10 L90 10 L90 20 L90 30 L90 40 L90 60 L90 70 L90 80 L90 90 L10 90 L10 80 L10 70 L10 60 L10 40 L10 30 L10 20 Z" />
+      </svg>
     </div>
-    <div class="hero__text">
-      <h1 id="hero-titel" class="hero__titel">
-        <span class="zeile"><span>Vivimos el hierro</span></span>
-        <span class="zeile"><span>con pasión.</span></span>
-      </h1>
-      <div class="hero__fuss">
-        <p class="hero__satz">Desde 1880 en Barcelona: corte a medida, elaborado y transporte propio.</p>
-        <div class="hero__aktion">
-          <a class="btn btn--gelb btn--gross btn--nummer" href="tel:+34933316500"><small>Llamar</small> 933 316 500</a>
-          <a class="btn btn--weiss btn--gross" href="#contacto">Hacer un pedido</a>
+
+    <div class="hero__copy" id="heroCopy">
+      <p class="kicker mono">Más de 140 años a su servicio.</p>
+      <h1 class="hero__title" id="h-hero"><span class="ln"><span>Vivimos</span></span> <span class="ln"><span>el hierro</span></span> <span class="ln"><span>con pasión.</span></span></h1>
+      <p class="hero__lead">Corte a medida, manipulado y elaborado del material. También disponemos de transporte propio.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--or" href="#pedido">Haz aquí tu pedido</a>
+        <a class="btn btn--glass" href="tel:+34933316500"><span class="mono">Llamar</span> 933 316 500</a>
+      </div>
+    </div>
+
+    <p class="hero__hint mono" id="heroHint" aria-hidden="true"><span class="hero__hint-line"></span>Gran Via de les Corts Catalanes, 222 · Barcelona</p>
+    <button class="vbtn" id="vbtn" type="button" aria-pressed="false" aria-label="Pausar vídeo"><span class="vbtn__i" aria-hidden="true"></span></button>
+    <p class="hero__into mono" id="heroInto" aria-hidden="true">IPN · Doble T</p>
+  </div>
+</section>
+
+<!-- ============ K2 · EL PERFIL ============ -->
+<section class="perfil track" id="perfiles" aria-labelledby="h-perfil">
+  <div class="stage perfil__stage">
+    <div class="perfil__bg" aria-hidden="true"><img src="assets/img/echt-profile-stapel.jpg" alt="" width="2000" height="1500" loading="lazy" decoding="async"></div>
+    <div class="perfil__grid wrap" data-fit>
+      <figure class="perfil__draw" aria-label="Dibujo técnico de la viga seleccionada">
+        <svg id="ipnSvg" viewBox="0 0 560 600" role="img" aria-labelledby="ipnSvgT">
+          <title id="ipnSvgT">Sección de la viga IPN con sus medidas h, b y e</title>
+          <g class="dim" id="dimH"><path id="dimHl" d="M0 0"/><text id="dimHt" x="0" y="0">h</text></g>
+          <g class="dim" id="dimB"><path id="dimBl" d="M0 0"/><text id="dimBt" x="0" y="0">b</text></g>
+          <path id="ipnPath" class="ipn" d="M0 0Z"/>
+          <g class="dim dim--e" id="dimE"><path id="dimEl" d="M0 0"/><text id="dimEt" x="0" y="0">e</text></g>
+        </svg>
+        <figcaption class="mono" id="ipnCap">IPN 80</figcaption>
+      </figure>
+
+      <div class="perfil__panel">
+        <p class="kicker mono kicker--or">Perfilómetro · Pesos y medidas</p>
+        <h2 class="h2" id="h-perfil">Cada viga tiene sus medidas.</h2>
+        <div class="tabs" role="tablist" aria-label="Tipo de viga">
+          <button role="tab" class="tab is-on" aria-selected="true" data-tipo="Doble T IPN">Doble T IPN</button>
+          <button role="tab" class="tab" aria-selected="false" data-tipo="Doble T IPE">Doble T IPE</button>
+          <button role="tab" class="tab" aria-selected="false" data-tipo="Perfil en T">Perfil en T</button>
+          <button role="tab" class="tab" aria-selected="false" data-tipo="Perfil U PN">Perfil U PN</button>
+          <button role="tab" class="tab" aria-selected="false" data-tipo="Doble T HEB">Doble T HEB</button>
+          <button role="tab" class="tab" aria-selected="false" data-tipo="Angular de lados iguales L">Angular L</button>
+        </div>
+
+        <div class="meter" id="meterIpn">
+          <div class="meter__size"><span class="mono">IPN</span><output id="oSize" class="big">80</output></div>
+          <label class="sr" for="ipnRange">Tamaño de la viga IPN</label>
+          <input id="ipnRange" class="range" type="range" min="0" max="20" step="1" value="0" aria-valuetext="IPN 80">
+          <div class="range__ticks mono" aria-hidden="true"><span>80</span><span>200</span><span>340</span><span>600</span></div>
+          <dl class="vals">
+            <div><dt class="mono">h</dt><dd><output id="oH">80</output><small> mm</small></dd></div>
+            <div><dt class="mono">b</dt><dd><output id="oB">42</output><small> mm</small></dd></div>
+            <div><dt class="mono">e</dt><dd><output id="oE">3,9</output><small> mm</small></dd></div>
+            <div><dt class="mono">Peso</dt><dd><output id="oKg">6,10</output><small> kg/m</small></dd></div>
+          </dl>
+          <div class="calc">
+            <label for="ipnLen" class="mono">Longitud (m)</label>
+            <input id="ipnLen" type="number" inputmode="decimal" min="0.5" max="24" step="0.5" value="6">
+            <p class="calc__res"><span class="mono">Peso aproximado</span> <output id="oTot">36,6</output> <span class="mono">kg</span></p>
+          </div>
+          <button class="btn btn--or" type="button" id="addIpn">Añadir a mi pedido</button>
+          <p class="note mono">Valores de la tabla «Pesos y medidas», dimensiones en mm.</p>
+        </div>
+
+        <div class="meter meter--ask" id="meterAsk" hidden>
+          <p class="ask__t"><span id="askTipo">Doble T IPE</span></p>
+          <p>Consúltenos las medidas de este perfil.</p>
+          <button class="btn btn--or" type="button" id="addAsk">Consultar este perfil</button>
         </div>
       </div>
     </div>
-  </section>
-
-  <div class="viga">
-    <span class="viga__anima" aria-hidden="true"></span>
-
-    <section class="servicios" id="servicios" aria-labelledby="serv-titel">
-      <div class="servicios__kopf zeigen">
-        <h2 id="serv-titel" class="titel">El hierro, como lo necesitas.</h2>
-        <p class="lead">Para facilitar el trabajo a nuestros clientes: talleres, obras, mantenimiento y particulares.</p>
-      </div>
-      <div class="servicios__grid">
-        <figure class="servicios__bild zeigen">
-          <img src="assets/img/echt-werkstatt-arbeiter.jpg" alt="Corte de un perfil con la sierra de cinta" width="1024" height="862" loading="lazy">
-        </figure>
-        <ol class="glieder">
-          <li class="glied zeigen">
-            <h3>Corte a medida</h3>
-            <p>Cortamos el hierro a la medida que nos pides.</p>
-          </li>
-          <li class="glied zeigen">
-            <h3>Manipulado</h3>
-            <p>Manipulamos el material para facilitarte el trabajo.</p>
-          </li>
-          <li class="glied zeigen">
-            <h3>Elaborado</h3>
-            <p>Hierro montado y elaborado.</p>
-          </li>
-          <li class="glied zeigen">
-            <h3>Transporte propio</h3>
-            <p>Lo recoges tú o te lo enviamos.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="material" id="material" aria-labelledby="mat-titel">
-      <figure class="material__buehne">
-        <img src="assets/img/echt-lager-profile.jpg" alt="Estanterías con tubos cuadrados y rectangulares en el almacén" width="2560" height="1706" loading="lazy">
-      </figure>
-      <div class="material__text zeigen">
-        <h2 id="mat-titel" class="titel titel--hell">Todo tipo de hierro.</h2>
-        <p class="lead lead--hell">Hierro negro – vigas, pletinas, chapas, perfiles –, calibrado, galvanizado, acero inoxidable y aluminio. También material artístico forjado y de fundición, y ferretería industrial.</p>
-      </div>
-      <ul class="strecke" aria-label="Productos">
-        <li class="zeigen"><img src="assets/img/echt-profile-stapel.jpg" alt="Vigas doble T apiladas" width="1000" height="750" loading="lazy"><span>Vigas doble T</span></li>
-        <li class="zeigen"><img src="assets/img/echt-profile-nah.jpg" alt="Barras corrugadas" width="500" height="375" loading="lazy"><span>Corrugados</span></li>
-        <li class="zeigen"><img src="assets/img/echt-stahl-gitter.jpg" alt="Armaduras de hierro montado" width="500" height="667" loading="lazy"><span>Hierro montado y elaborado</span></li>
-        <li class="zeigen"><img src="assets/img/echt-stahl-buendel.jpg" alt="Barras roscadas cincadas" width="666" height="500" loading="lazy"><span>Barras roscadas cincadas</span></li>
-      </ul>
-    </section>
-
-    <section class="casa" id="casa" aria-labelledby="casa-titel">
-      <figure class="casa__gross zeigen">
-        <img src="assets/img/echt-werkstatt-maschine.jpg" alt="Taller de Castells Vilaseca con murales de colores" width="1080" height="935" loading="lazy">
-      </figure>
-      <div class="casa__text zeigen">
-        <h2 id="casa-titel" class="titel">Desde 1880.</h2>
-        <p class="lead">Más de 140 años al servicio de la construcción, talleres mecánicos, hoteles, hospitales, escuelas, escultores, estudiantes de bellas artes y particulares.</p>
-        <p class="casa__ester">Desde 2003, Ester Castells Caballé, quinta generación, administra la empresa.</p>
-      </div>
-      <figure class="casa__team zeigen">
-        <img src="assets/img/echt-team.jpg" alt="El equipo de Castells Vilaseca" width="640" height="480" loading="lazy">
-        <figcaption>El equipo de Castells Vilaseca.</figcaption>
-      </figure>
-    </section>
-
-    <section class="kontakt" id="contacto" aria-labelledby="kontakt-titel">
-      <div class="kontakt__info zeigen">
-        <h2 id="kontakt-titel" class="titel titel--hell">Haz tu pedido o pide presupuesto.</h2>
-        <a class="kontakt__tel" href="tel:+34933316500">933 316 500</a>
-        <dl class="kontakt__daten">
-          <div><dt>Horario</dt><dd>Lunes a viernes, de 8 a 18 h.<br>No cerramos a mediodía.</dd></div>
-          <div><dt>Dirección</dt><dd>Gran Via de les Corts Catalanes, 222<br>08004 Barcelona</dd></div>
-          <div><dt>Contacto</dt><dd><a href="tel:+34934220088">934 220 088</a><br><a href="mailto:info@castellsvilaseca.cat">info@castellsvilaseca.cat</a></dd></div>
-        </dl>
-      </div>
-      <form class="formular zeigen" action="mailto:info@castellsvilaseca.cat" method="post" enctype="text/plain" data-formular>
-        <label><span>Nombre</span><input name="Nombre" type="text" autocomplete="name" required></label>
-        <label><span>Teléfono</span><input name="Teléfono" type="tel" autocomplete="tel" required></label>
-        <label><span>Correo electrónico</span><input name="Correo electrónico" type="email" autocomplete="email"></label>
-        <label><span>Consulta</span><textarea name="Consulta" rows="4" placeholder="Material, medidas, unidades…" required></textarea></label>
-        <button class="btn btn--gelb btn--gross" type="submit">Enviar</button>
-        <p class="formular__alt">¿Prefieres llamar? <a href="tel:+34933316500">933 316 500</a> · <a href="mailto:info@castellsvilaseca.cat">info@castellsvilaseca.cat</a></p>
-      </form>
-    </section>
   </div>
+</section>
+
+<!-- ============ K3 · CORTE A MEDIDA ============ -->
+<section class="corte track" id="servicios" aria-labelledby="h-corte">
+  <div class="stage corte__stage">
+    <div class="corte__img corte__img--a" id="corteA" aria-hidden="true"><img src="assets/img/echt-werkstatt-arbeiter.jpg" alt="" width="2048" height="1724" decoding="async"></div>
+    <div class="corte__img corte__img--b" id="corteB"><img src="assets/img/echt-werkstatt-maschine.jpg" alt="Taller de Castells Vilaseca: un operario guía una barra sobre los caballetes amarillos de la sierra" width="2160" height="1870" loading="lazy" decoding="async"></div>
+    <div class="corte__shade" aria-hidden="true"></div>
+    <svg class="corte__cut" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line id="cutLine" x1="-2" y1="62" x2="78" y2="2" pathLength="1"/></svg>
+
+    <div class="corte__copy wrap" data-fit>
+      <p class="kicker mono kicker--or">Servicios</p>
+      <h2 class="h2" id="h-corte">Lo cortamos a su medida.</h2>
+      <p class="corte__lead">Para facilitar el trabajo a nuestros clientes.</p>
+      <ul class="svc" aria-label="Servicios">
+        <li class="svc__w" data-i="0">Corte a medida</li>
+        <li class="svc__w" data-i="1">Manipulado</li>
+        <li class="svc__w" data-i="2">Elaborado del material</li>
+      </ul>
+      <p class="corte__end" id="corteEnd"><span class="mono">+</span> También disponemos de transporte propio.</p>
+      <a class="btn btn--or corte__cta" href="#pedido" data-prefill="Corte a medida: ">Pedir presupuesto</a>
+    </div>
+
+    <span class="tag mono" data-tag="0" aria-hidden="true">Corte a medida</span>
+    <span class="tag mono" data-tag="1" aria-hidden="true">Manipulado</span>
+    <span class="tag mono" data-tag="2" aria-hidden="true">Elaborado</span>
+
+    <div class="corte__light" id="corteLight" aria-hidden="true"><span class="rail-line"></span><span class="bar"></span></div>
+  </div>
+</section>
+
+<!-- ============ K4 · EL SURTIDO ============ -->
+<section class="surtido track" id="productos" aria-labelledby="h-surtido">
+  <div class="stage surtido__stage">
+    <div class="surtido__head wrap">
+      <p class="kicker mono">Productos · 12 familias</p>
+      <h2 class="h2" id="h-surtido">Todo tipo de hierro negro.</h2>
+      <p class="surtido__sub">También hierro calibrado, galvanizado, acero inoxidable y aluminio.</p>
+    </div>
+    <div class="rail" id="rail">
+      <ul class="rail__in" id="railIn">
+        <li class="w"><span class="w__n mono">01</span><span class="w__t">Vigas</span></li>
+        <li class="w w--note"><span class="w__n mono">02</span><span class="w__t">Chapas</span><small class="mono">Dimensiones: desde 2000×1000×1,5 mm hasta 6000×1500×10 mm</small></li>
+        <li class="w"><span class="w__n mono">03</span><span class="w__t">Tejidos metálicos</span></li>
+        <li class="ph ph--a"><img src="assets/img/echt-stahl-buendel.jpg" alt="Barras roscadas zincadas en el almacén" width="1332" height="1000" loading="lazy" decoding="async"><span class="ph__l mono">Barras roscadas zincadas</span></li>
+        <li class="w"><span class="w__n mono">04</span><span class="w__t">Material de construcción</span></li>
+        <li class="w"><span class="w__n mono">05</span><span class="w__t">Ferretería industrial</span></li>
+        <li class="w w--note"><span class="w__n mono">06</span><span class="w__t">Tubos</span><small class="mono">Tubos redondos, cuadrados, rectangulares y de perfiles especiales</small></li>
+        <li class="ph ph--b"><img src="assets/img/echt-profile-nah.jpg" alt="Corrugados en el almacén" width="1000" height="750" loading="lazy" decoding="async"><span class="ph__l mono">Corrugados</span></li>
+        <li class="w"><span class="w__n mono">07</span><span class="w__t">Hierros planos y barras</span></li>
+        <li class="w"><span class="w__n mono">08</span><span class="w__t">Perfiles especiales</span></li>
+        <li class="w"><span class="w__n mono">09</span><span class="w__t">Material industrial</span></li>
+        <li class="w"><span class="w__n mono">10</span><span class="w__t">Acero inoxidable</span></li>
+        <li class="ph ph--c"><img src="assets/img/echt-stahl-gitter.jpg" alt="Hierro montado y elaborado" width="1000" height="1334" loading="lazy" decoding="async"><span class="ph__l mono">Hierro montado y elaborado</span></li>
+        <li class="w"><span class="w__n mono">11</span><span class="w__t">Puertas</span></li>
+        <li class="w w--end" id="wEnd"><span class="w__n mono">12</span><span class="w__t">Material artístic<span class="o" id="wO">o</span><br>forjado y de fundición</span></li>
+      </ul>
+    </div>
+    <ul class="carousel" id="carousel" aria-label="Fotos del almacén"></ul>
+    <div class="surtido__foot wrap">
+      <span class="prog" aria-hidden="true"><span class="prog__f" id="railProg"></span></span>
+      <a class="btn btn--dark" href="#pedido" data-prefill="Productos: ">Ver todos los productos y pedir</a>
+    </div>
+    <div class="surtido__white" id="surtWhite" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ K5 · CLIENTES ============ -->
+<section class="clientes" id="clientes" aria-labelledby="h-cli">
+  <div class="clientes__grid">
+    <figure class="cli__main" data-par="0.92">
+      <img src="assets/img/echt-moebel-regal.jpg" alt="Mueble de hierro y madera sobre fondo blanco" width="2000" height="1432" loading="lazy" decoding="async">
+    </figure>
+    <div class="cli__copy">
+      <p class="kicker mono">Quién trabaja con nuestro hierro</p>
+      <h2 class="h2" id="h-cli">Del taller al estudio del escultor.</h2>
+      <ul class="cli__list">
+        <li>Industria de la construcción</li>
+        <li>Talleres mecánicos</li>
+        <li>Mantenimiento de hoteles, hospitales, escuelas</li>
+        <li>Artistas escultores</li>
+        <li>Estudiantes de Bellas Artes</li>
+        <li>Particulares</li>
+      </ul>
+      <p class="cli__lead">Trabajamos con todas aquellas actividades que necesitan hierro cortado a medida y manipulado.</p>
+      <a class="btn btn--dark" href="tel:+34933316500">Llamar 933 316 500</a>
+    </div>
+    <figure class="cli__t1" data-par="1.12">
+      <div class="zoomer"><img src="assets/img/echt-tisch-fliesen.jpg" alt="Mesa de madera con baldosas hidráulicas y estructura de hierro" width="1554" height="1032" loading="lazy" decoding="async"></div>
+    </figure>
+    <figure class="cli__t2" data-par="0.88">
+      <img src="assets/img/echt-tisch-holz-stahl.jpg" alt="Mesa de madera con patas de acero" width="1562" height="1002" loading="lazy" decoding="async">
+    </figure>
+  </div>
+  <div class="bridge" id="bridge" aria-hidden="true"><span class="bridge__line" id="bridgeLine"></span></div>
+</section>
+
+<!-- ============ K6 · DESDE 1880 ============ -->
+<section class="hist track" id="empresa" aria-labelledby="h-hist">
+  <div class="stage hist__stage">
+    <div class="hist__bg" id="histBg"><img src="assets/img/echt-werkstatt-halle.jpg" alt="Equipo de Castells Vilaseca moviendo una viga en el almacén" width="2800" height="1870" loading="lazy" decoding="async"></div>
+    <div class="hist__shade" id="histShade" aria-hidden="true"></div>
+    <div class="hist__line" aria-hidden="true"><span class="hist__fill" id="histFill"></span></div>
+
+    <div class="hist__in wrap">
+      <p class="hist__year mono" id="histYear" aria-hidden="true">1880</p>
+      <div class="phase phase--a" id="phA">
+        <h2 class="h2" id="h-hist">Desde 1880.</h2>
+        <p>De las primeras herramientas del campo al material de construcción, forja, ferretería industrial…</p>
+      </div>
+      <div class="phase phase--b" id="phB">
+        <p class="phase__y mono">2003</p>
+        <p class="phase__big">Ester Castells Caballé, quinta generación al frente de la empresa, pasa a ser su administradora.</p>
+      </div>
+      <div class="phase phase--c" id="phC">
+        <p class="phase__intro">Una empresa no es nada sin su equipo, <span class="or">¡y nosotros tenemos uno muy bueno!</span></p>
+        <ul class="team">
+          <li><b>Fidel</b><span>Los orígenes, la trayectoria, la constancia… Con agradecimiento, siempre Fidels.</span></li>
+          <li><b>Ester</b><span>Todos le dicen «jefa», pero a ella le gusta más formar parte de la orquesta.</span></li>
+          <li><b>Bernat</b><span>¿Existe algún libro que no haya leído?</span></li>
+          <li><b>Cristina</b><span>Detrás del teléfono, la mejor sonrisa.</span></li>
+        </ul>
+      </div>
+    </div>
+    <figure class="hist__team" id="histTeam"><img src="assets/img/echt-team.jpg" alt="El equipo de Castells Vilaseca con delantales de la empresa" width="1280" height="960" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="news" id="noticias" aria-label="Noticias">
+    <div class="news__head wrap"><p class="kicker mono kicker--or">Noticias</p><a class="ig" href="https://www.instagram.com/ferroscastellsvilaseca/" target="_blank" rel="noopener">Síguenos en Instagram <b>@ferroscastellsvilaseca</b></a></div>
+    <div class="news__band" tabindex="0" aria-label="Noticias recientes, desplazamiento automático">
+      <ul class="news__track">
+        <li><span class="mono">17.07.2026</span> Nuestro engranaje, todas vosotras</li>
+        <li><span class="mono">17.02.2026</span> El hierro también tiene memoria</li>
+        <li><span class="mono">12.06.2025</span> Feria de la Forja de Alpens</li>
+        <li><span class="mono">20.05.2025</span> Gracias padre… ¡Gracias Fidel!</li>
+        <li aria-hidden="true"><span class="mono">17.07.2026</span> Nuestro engranaje, todas vosotras</li>
+        <li aria-hidden="true"><span class="mono">17.02.2026</span> El hierro también tiene memoria</li>
+        <li aria-hidden="true"><span class="mono">12.06.2025</span> Feria de la Forja de Alpens</li>
+        <li aria-hidden="true"><span class="mono">20.05.2025</span> Gracias padre… ¡Gracias Fidel!</li>
+      </ul>
+    </div>
+    <div class="news__turn wrap" aria-hidden="true"><span class="news__turn-v"></span><span class="news__turn-h" id="turnH"></span></div>
+</section>
+
+<!-- ============ K7 · TU PEDIDO ============ -->
+<section class="pedido" id="pedido" aria-labelledby="h-ped">
+  <div class="pedido__grid wrap">
+    <div class="pedido__mark" aria-hidden="true">
+      <svg viewBox="0 0 100 100" class="markI">
+        <defs><clipPath id="fillClip"><rect id="fillRect" x="0" y="100" width="100" height="100"/></clipPath></defs>
+        <rect x="0" y="0" width="100" height="100" class="markI__sq"/>
+        <path class="markI__o" d="M18 14 L82 14 L82 22 L58 28 L55 32 L55 68 L58 72 L82 78 L82 86 L18 86 L18 78 L42 72 L45 68 L45 32 L42 28 L18 22 Z"/>
+        <path class="markI__f" clip-path="url(#fillClip)" d="M18 14 L82 14 L82 22 L58 28 L55 32 L55 68 L58 72 L82 78 L82 86 L18 86 L18 78 L42 72 L45 68 L45 32 L42 28 L18 22 Z"/>
+      </svg>
+      <p class="mono pedido__pct"><output id="pct">0</output> % completado</p>
+    </div>
+
+    <div class="pedido__main">
+      <p class="kicker mono">Pedido · presupuesto</p>
+      <h2 class="h2" id="h-ped">Haz ahora tu pedido o pide presupuesto.</h2>
+      <p class="pedido__lead">Si tienes cualquier duda, puedes llamarnos al <a href="tel:+34933316500">933 316 500</a> y te atenderemos con mucho gusto.</p>
+      <div class="pbar" aria-hidden="true"><span id="pbar"></span></div>
+      <form class="form" id="form" action="mailto:info@castellsvilaseca.cat" method="post" enctype="text/plain" novalidate>
+        <div class="f"><label for="fNombre">Nombre</label><input id="fNombre" name="nombre" type="text" autocomplete="name" required></div>
+        <div class="f"><label for="fTel">Teléfono</label><input id="fTel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <div class="f"><label for="fMail">Correo electrónico</label><input id="fMail" name="email" type="email" autocomplete="email" required></div>
+        <div class="f f--wide"><label for="fQue">¿Qué necesitas?</label><textarea id="fQue" name="mensaje" rows="4" required></textarea></div>
+        <label class="chk"><input type="checkbox" id="fOk" required> <span>He leído y acepto la <a href="datenschutz.html">Política de privacidad</a></span></label>
+        <div class="form__go">
+          <button class="btn btn--or btn--big" type="submit">Enviar</button>
+          <a class="btn btn--dark" href="tel:+34933316500">Llamar 933 316 500</a>
+        </div>
+        <p class="form__msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+
+    <address class="pedido__info">
+      <p class="mono">Dirección</p>
+      <p>Gran Via de les Corts Catalanes, 222<br>08004 Barcelona</p>
+      <p class="mono">Teléfono</p>
+      <p><a href="tel:+34933316500">933 316 500</a> · <a href="tel:+34934220088">934 220 088</a></p>
+      <p class="mono">Correo</p>
+      <p><a href="mailto:info@castellsvilaseca.cat">info@castellsvilaseca.cat</a></p>
+      <p class="mono">Horario</p>
+      <p>De lunes a viernes de 8 a 18 h. No cerramos a mediodía.</p>
+    </address>
+  </div>
+</section>
 </main>
 
-<!-- PX-BAUSTEINE-START -->
-<style>
-/* PROJEKT EX Pflichtbausteine */
-.px-block{padding:56px 20px;font:inherit}.px-wrap{max-width:1080px;margin:0 auto}.px-block h2{font-size:clamp(26px,4vw,38px);margin:0 0 18px}
-.px-karte{border:1px solid rgba(127,127,127,.28);border-radius:16px;padding:20px;margin:0 0 14px}
-.px-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;margin:6px 8px 0 0;color:inherit}
-.px-btn--voll{background:#f8c828;color:#fff;border-color:#f8c828}
-.px-form{display:grid;gap:12px;max-width:640px}.px-form label{font-weight:600;font-size:15px}.px-form input,.px-form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid rgba(127,127,127,.45);border-radius:10px;font:inherit;background:transparent;color:inherit}
-.px-hinweis{font-size:14px;opacity:.85;margin:10px 0 0}.px-klein{font-size:13px;opacity:.75}.px-sterne{font-weight:700;font-size:20px}
-</style>
-<section class="px-block" id="px-bewertungen" data-px="bewertungen"><div class="px-wrap"><h2>Opiniones</h2><a class="px-btn px-btn--voll" data-px="google-bewertungen" href="https://www.google.com/search?q=Castells+Vilaseca+Barcelona+Bewertungen" target="_blank" rel="noopener">Ver opiniones en Google</a></div></section>
-<script>
-(function(){var f=document.getElementById('px-kontakt-form');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
-var g=function(n){var x=f.querySelector('[name='+n+']');return x?x.value.trim():''};
-var body=f.getAttribute('data-l-name')+': '+g('name')+'\n'+f.getAttribute('data-l-tel')+': '+g('telefon')+'\n'+f.getAttribute('data-l-mail')+': '+g('email')+'\n\n'+g('anliegen');
-location.href='mailto:'+f.getAttribute('data-mail')+'?subject='+encodeURIComponent(f.getAttribute('data-betreff'))+'&body='+encodeURIComponent(body);});})();
-</script>
-<!-- PX-BAUSTEINE-ENDE -->
-<footer class="fuss">
-  <p>© 2026 Ferros Castells Vilaseca · Comercial de ferros i acers, S.L.</p>
-  <nav aria-label="Legal">
-    <a href="https://www.instagram.com/ferroscastellsvilaseca/" rel="noopener">Instagram</a>
-    <a href="#">Aviso legal</a>
-    <a href="#">Privacidad</a>
-  </nav>
+<!-- ============ K8 · PIE ============ -->
+<footer class="pie" id="pie">
+  <div class="pie__top wrap">
+    <a class="pie__logo" href="#inicio" id="toTop" aria-label="Volver arriba"><img src="assets/img/logo-original.jpg" width="400" height="196" alt="Castells Vilaseca" loading="lazy"></a>
+    <p class="pie__name">Castells Vilaseca · <span>Comercial de ferros i acers, S.L.</span></p>
+  </div>
+  <div class="pie__grid wrap">
+    <div><p class="mono">Dirección</p><p>Gran Via de les Corts Catalanes, 222<br>08004 Barcelona</p></div>
+    <div><p class="mono">Teléfono</p><p><a href="tel:+34933316500">933 316 500</a><br><a href="tel:+34934220088">934 220 088</a></p></div>
+    <div><p class="mono">Correo</p><p><a href="mailto:info@castellsvilaseca.cat">info@castellsvilaseca.cat</a></p><p class="mono">Horario</p><p>De lunes a viernes de 8 a 18 h.<br>No cerramos a mediodía.</p></div>
+    <div class="pie__act">
+      <a class="btn btn--or" href="tel:+34933316500">Llamar 933 316 500</a>
+      <a class="btn btn--line" href="mailto:info@castellsvilaseca.cat">Escríbenos</a>
+      <a class="btn btn--line" href="https://www.google.com/search?q=Castells+Vilaseca+Barcelona+Bewertungen" target="_blank" rel="noopener">Ver opiniones en Google</a>
+      <a class="pie__ig" href="https://www.instagram.com/ferroscastellsvilaseca/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="d"/></svg>Instagram @ferroscastellsvilaseca</a>
+    </div>
+  </div>
+  <div class="pie__legal wrap">
+    <nav aria-label="Legal"><a href="impressum.html">Aviso legal</a><a href="datenschutz.html">Política de privacidad</a><a href="datenschutz.html">Política de cookies</a></nav>
+    <p>© 2026 Ferros Castells Vilaseca</p>
+    <button type="button" class="up mono" id="upBtn">Volver arriba ↑</button>
+  </div>
+  <p class="pie__brand wrap">Demo-Entwurf von PROJEKT EX (projektex.de)</p>
 </footer>
 
-<div class="anrufleiste">
-  <a class="btn btn--gelb btn--nummer" href="tel:+34933316500"><small>Llamar</small> 933 316 500</a>
-  <a class="btn btn--dunkel" href="#contacto">Hacer pedido</a>
+<div class="mbar" id="mbar">
+  <a class="mbar__call" href="tel:+34933316500">Llamar 933 316 500</a>
+  <a class="mbar__ped" href="#pedido">Pedido</a>
 </div>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/main.js?v=1"></script>
 </body>
 </html>
