@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>PROJEKT EX · AR-Shooter V2 — Zeitriss</title>
+  <link rel="stylesheet" href="./engine/hud-base.css" />
+  <style>
+    :root { --accent: #f59e0b; }
+    /* Precision optical corner brackets */
+    .bracket { position: absolute; width: 22px; height: 22px; border-color: rgba(245,158,11,0.55); border-style: solid; pointer-events: none; }
+    .b-tl { top: 10px; left: 12px; border-width: 1.5px 0 0 1.5px; }
+    .b-tr { top: 10px; right: 12px; border-width: 1.5px 1.5px 0 0; }
+    .b-bl { bottom: 10px; left: 12px; border-width: 0 0 1.5px 1.5px; }
+    .b-br { bottom: 10px; right: 12px; border-width: 0 1.5px 1.5px 0; }
+
+    /* Top tactical compass strip */
+    .compass {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 14px; padding: 4px 14px;
+      background: rgba(14, 16, 20, 0.68); backdrop-filter: blur(8px);
+      border: 1px solid rgba(245,158,11,0.35); border-radius: 4px;
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: #fde68a;
+    }
+    .compass .hi { color: #ffffff; font-weight: 800; }
+    .hud-banner { top: 40px; border-radius: 4px; border-color: rgba(245,158,11,0.4); }
+
+    .top-left { position: absolute; top: 16px; left: 20px; display: flex; gap: 6px; }
+    .tac-btn {
+      border-radius: 4px; border: 1.3px solid rgba(255,255,255,0.42);
+      padding: 6px 10px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .tac-btn.active { border-color: var(--accent); background: rgba(245,158,11,0.28); color: #fef3c7; }
+
+    /* Left gadget stack */
+    .left-dock { position: absolute; left: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 7px; }
+    .left-row { display: flex; gap: 7px; }
+    .tac-pad {
+      min-width: 78px; height: 40px; border-radius: 5px;
+      font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; padding: 0 10px;
+    }
+    .tac-pad.active { border-color: var(--accent); background: rgba(245,158,11,0.3); color: #fef3c7; }
+
+    /* Right fire + ammo block */
+    .right-dock { position: absolute; right: 20px; bottom: 18px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .ammo-card {
+      padding: 5px 10px; border-radius: 4px;
+      background: rgba(14,16,20,0.7); border: 1px solid rgba(245,158,11,0.38);
+      font-family: var(--font-mono); font-size: 14px; font-weight: 800; color: #fef3c7;
+      font-variant-numeric: tabular-nums;
+    }
+    .fire-rect {
+      width: 96px; height: 54px; border-radius: 6px;
+      border-color: rgba(245,158,11,0.85); background: rgba(245,158,11,0.2);
+      font-size: 12px; letter-spacing: 0.12em;
+    }
+
+    /* Bottom center weapon strip */
+    .wp-strip {
+      position: absolute; bottom: 18px; left: 42%; transform: translateX(-50%);
+      display: flex; gap: 4px; padding: 3px; border-radius: 5px;
+      background: rgba(14,16,20,0.72); border: 1px solid rgba(255,255,255,0.18);
+    }
+    .wp-item {
+      border: 1px solid transparent; border-radius: 3px; padding: 5px 9px;
+      background: transparent; color: #cbd5e1; font-family: var(--font-mono);
+      font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .wp-item.active { background: var(--accent); color: #111827; }
+  </style>
+</head>
+<body>
+  <main class="ar-stage" id="stage">
+    <img class="ar-bg-img" id="bgImg" src="./assets/room-sofa-3.jpg" alt="Wohnzimmer bei Abendlicht als AR-Hintergrund" />
+    <video class="ar-bg-video" id="bgVideo" playsinline muted></video>
+    <div class="ar-vignette"></div>
+    <div class="ar-webgl" id="webgl"></div>
+
+    <div class="ar-hud">
+      <div class="bracket b-tl"></div><div class="bracket b-tr"></div>
+      <div class="bracket b-bl"></div><div class="bracket b-br"></div>
+
+      <div class="compass"><span>W</span><span>315</span><span class="hi">N · 000</span><span>045</span><span>O</span></div>
+      <div class="hud-banner" id="banner">ZEITRISS V2 · RAUM-MODUS</div>
+
+      <div class="top-left">
+        <button class="hud-btn tac-btn" id="btnCam">KAMERA</button>
+        <button class="hud-btn tac-btn" id="btnSound">TON</button>
+      </div>
+      <a class="brand-tag" href="./index.html">PROJEKT EX · V2</a>
+
+      <!-- Rangefinder Crosshair -->
+      <svg class="crosshair" id="crosshair" viewBox="0 0 40 40" fill="none">
+        <path d="M6 14V6h8M26 6h8v8M34 26v8h-8M14 34H6v-8" stroke="rgba(245,158,11,0.85)" stroke-width="1.3"/>
+        <circle cx="20" cy="20" r="1.8" fill="#fef3c7"/>
+      </svg>
+
+      <!-- Left Gimmicks & Controls -->
+      <div class="left-dock">
+        <div class="left-row">
+          <button class="hud-btn tac-pad" id="btnBulletTime">ZEITLUPE</button>
+          <button class="hud-btn tac-pad" id="btnPortal">PORTAL</button>
+        </div>
+        <div class="left-row">
+          <button class="hud-btn tac-pad" id="btnGrenade">GRAV-GRAN (<span id="grenCount">3</span>)</button>
+          <button class="hud-btn tac-pad" id="btnShield">AEGIS-SCHILD</button>
+        </div>
+      </div>
+
+      <!-- Bottom Center Weapons -->
+      <div class="wp-strip">
+        <button class="wp-item active" data-idx="0">M24</button>
+        <button class="wp-item" data-idx="1">AK-47</button>
+        <button class="wp-item" data-idx="2">M870</button>
+        <button class="wp-item" data-idx="3">M4A1</button>
+      </div>
+
+      <!-- Right Fire & Ammo -->
+      <div class="right-dock">
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="ammo-card" id="ammoVal">06/06</span>
+          <button class="hud-btn tac-btn" id="btnReload">LADEN</button>
+          <button class="hud-btn tac-btn" id="btnAim">ZIELEN</button>
+        </div>
+        <button class="hud-btn fire-rect" id="btnFire">FEUER</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initARShooter } from './engine/ar-core.js';
+
+    const stage = document.getElementById('stage');
+    const banner = document.getElementById('banner');
+    const ammoVal = document.getElementById('ammoVal');
+    const grenCount = document.getElementById('grenCount');
+    const btnShield = document.getElementById('btnShield');
+    const btnBulletTime = document.getElementById('btnBulletTime');
+    const btnPortal = document.getElementById('btnPortal');
+    const btnAim = document.getElementById('btnAim');
+    const btnCam = document.getElementById('btnCam');
+    const btnSound = document.getElementById('btnSound');
+    const crosshair = document.getElementById('crosshair');
+    const items = [...document.querySelectorAll('.wp-item')];
+
+    function showToast(text) { banner.textContent = text; }
+
+    const game = initARShooter({
+      container: document.getElementById('webgl'),
+      bgImg: document.getElementById('bgImg'),
+      videoEl: document.getElementById('bgVideo'),
+      roomUrl: './assets/room-sofa-3.jpg',
+      lighting: {
+        exposure: 1.15,
+        sky: 0xffe4b5,
+        ground: 0x3b2c20,
+        hemiIntensity: 1.15,
+        keyColor: 0xffcf8b,
+        keyIntensity: 2.35,
+        keyPos: [1.5, 4.2, 2.0],
+        rimColor: 0x60a5fa,
+        rimIntensity: 1.25,
+        rimPos: [0, 1.5, -4.0]
+      },
+      weapons: ['sniper', 'ak47', 'shotgun', 'm4a1'],
+      shieldType: 'aegis',
+      grenadeType: 'gravity',
+      accentHex: '#f59e0b',
+      onEventToast: showToast,
+      onStateChange: (st) => {
+        ammoVal.textContent = `${String(st.ammo).padStart(2,'0')}/${String(st.maxAmmo).padStart(2,'0')}`;
+        grenCount.textContent = String(st.grenades);
+        btnShield.classList.toggle('active', st.shieldActive);
+        btnBulletTime.classList.toggle('active', st.bulletTime);
+        btnPortal.classList.toggle('active', st.portalActive);
+        btnAim.classList.toggle('active', st.ads);
+        btnCam.classList.toggle('active', st.cameraLive);
+        btnSound.classList.toggle('active', st.soundOn);
+        stage.classList.toggle('bullettime-on', st.bulletTime);
+        crosshair.classList.toggle('ads', st.ads);
+        const ids = ['sniper', 'ak47', 'shotgun', 'm4a1'];
+        items.forEach((el, idx) => el.classList.toggle('active', ids[idx] === st.weaponId));
+      }
+    });
+
+    document.getElementById('btnFire').addEventListener('click', () => game.fireWeapon());
+    document.getElementById('btnReload').addEventListener('click', () => game.reloadWeapon());
+    document.getElementById('btnGrenade').addEventListener('click', () => game.throwGrenade());
+    btnShield.addEventListener('click', () => game.toggleShield());
+    btnBulletTime.addEventListener('click', () => game.toggleBulletTime());
+    btnPortal.addEventListener('click', () => game.togglePortal());
+    btnAim.addEventListener('click', () => game.toggleADS());
+    btnCam.addEventListener('click', () => game.toggleCamera());
+    btnSound.addEventListener('click', () => game.toggleSound());
+    items.forEach((el) => el.addEventListener('click', () => {
+      game.selectWeaponByIndex(Number(el.dataset.idx));
+      showToast(`WAFFE: ${game.getState().weaponName.toUpperCase()}`);
+    }));
+    document.getElementById('webgl').addEventListener('click', () => game.fireWeapon());
+  </script>
+</body>
+</html>

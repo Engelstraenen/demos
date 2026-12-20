@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>PROJEKT EX · AR-Shooter V3 — Cyber-Übernahme</title>
+  <link rel="stylesheet" href="./engine/hud-base.css" />
+  <style>
+    :root { --accent: #10b981; --ice: #67e8f9; }
+    .hud-banner { border-color: rgba(16,185,129,0.45); color: #d1fae5; }
+    .top-left { position: absolute; top: 12px; left: 16px; display: flex; gap: 6px; }
+    .mini-pill {
+      padding: 5px 10px; border-radius: 6px; font-size: 10px;
+      letter-spacing: 0.08em; border-color: rgba(255,255,255,0.35);
+    }
+    .mini-pill.active { border-color: var(--accent); background: rgba(16,185,129,0.28); color: #d1fae5; }
+
+    /* Live 3D-tracked Drone Target Brackets */
+    .tracker-layer { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
+    .target-box {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 68px; height: 48px; border: 1.2px solid rgba(248,113,113,0.85);
+      border-radius: 4px; transition: border-color 180ms var(--ease-out);
+    }
+    .target-box.hacked { border-color: #10b981; }
+    .target-box.frozen { border-color: #67e8f9; }
+    .target-meta {
+      position: absolute; bottom: calc(100% + 3px); left: 0; white-space: nowrap;
+      padding: 2px 5px; border-radius: 3px; background: rgba(10,14,20,0.78);
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.06em;
+      color: #fecaca;
+    }
+    .target-box.hacked .target-meta { color: #a7f3d0; }
+    .target-box.frozen .target-meta { color: #cffafe; }
+
+    /* Left Smart-Visor Action Pods */
+    .visor-left { position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 7px; }
+    .pod-btn {
+      min-width: 112px; height: 36px; border-radius: 8px; padding: 0 11px;
+      justify-content: space-between; font-size: 10px; letter-spacing: 0.06em;
+      border-color: rgba(255,255,255,0.38);
+    }
+    .pod-btn.active { border-color: var(--accent); background: rgba(16,185,129,0.28); color: #ecfdf5; }
+
+    /* Right Controls */
+    .visor-right { position: absolute; right: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .fire-hex {
+      width: 84px; height: 54px; border-radius: 10px;
+      border-color: rgba(16,185,129,0.85); background: rgba(16,185,129,0.22);
+      font-size: 12px; letter-spacing: 0.1em;
+    }
+    .ammo-line {
+      font-family: var(--font-mono); font-size: 13px; font-weight: 800; color: #a7f3d0;
+      padding: 4px 9px; border-radius: 6px; background: rgba(10,14,20,0.72);
+      border: 1px solid rgba(16,185,129,0.35); font-variant-numeric: tabular-nums;
+    }
+
+    /* Bottom Weapon Switcher */
+    .wp-bar {
+      position: absolute; bottom: 16px; left: 39%; transform: translateX(-50%);
+      display: flex; gap: 4px; padding: 4px; border-radius: 8px;
+      background: rgba(10,14,20,0.72); border: 1px solid rgba(16,185,129,0.3);
+    }
+    .wp-tab {
+      border: 0; border-radius: 5px; padding: 5px 10px;
+      background: transparent; color: #cbd5e1; font-family: var(--font-mono);
+      font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .wp-tab.active { background: #10b981; color: #052e16; }
+  </style>
+</head>
+<body>
+  <main class="ar-stage" id="stage">
+    <img class="ar-bg-img" id="bgImg" src="./assets/room-loft-3.jpg" alt="Industrieller Loft-Flur als AR-Hintergrund" />
+    <video class="ar-bg-video" id="bgVideo" playsinline muted></video>
+    <div class="ar-vignette"></div>
+    <div class="ar-webgl" id="webgl"></div>
+    <div class="tracker-layer" id="trackerLayer"></div>
+
+    <div class="ar-hud">
+      <div class="top-left">
+        <button class="hud-btn mini-pill" id="btnCam">KAMERA</button>
+        <button class="hud-btn mini-pill" id="btnSound">TON</button>
+      </div>
+
+      <div class="hud-banner" id="banner">CYBER-ÜBERNAHME V3 · SMART-VISIER</div>
+      <a class="brand-tag" href="./index.html">PROJEKT EX · V3</a>
+
+      <svg class="crosshair" id="crosshair" viewBox="0 0 36 36" fill="none">
+        <polygon points="18,4 31,18 18,32 5,18" stroke="rgba(103,232,249,0.78)" stroke-width="1.2"/>
+        <circle cx="18" cy="18" r="2" fill="#10b981"/>
+      </svg>
+
+      <div class="visor-left">
+        <button class="hud-btn pod-btn" id="btnHack"><span>DROHNEN-HACK</span><span id="hackCount">0</span></button>
+        <button class="hud-btn pod-btn" id="btnShield"><span>SCHILD + KÖDER</span><span>AR</span></button>
+        <button class="hud-btn pod-btn" id="btnGrenade"><span>EMP-GRANATE</span><span id="grenCount">3</span></button>
+      </div>
+
+      <div class="wp-bar">
+        <button class="wp-tab active" data-idx="0">KRYO-M4</button>
+        <button class="wp-tab" data-idx="1">EMP-AK</button>
+        <button class="wp-tab" data-idx="2">M870</button>
+        <button class="wp-tab" data-idx="3">G17</button>
+      </div>
+
+      <div class="visor-right">
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="ammo-line" id="ammoVal">20/20</span>
+          <button class="hud-btn mini-pill" id="btnReload">LADEN</button>
+          <button class="hud-btn mini-pill" id="btnAim">ZIELEN</button>
+        </div>
+        <button class="hud-btn fire-hex" id="btnFire">FEUER</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initARShooter } from './engine/ar-core.js';
+
+    const banner = document.getElementById('banner');
+    const ammoVal = document.getElementById('ammoVal');
+    const grenCount = document.getElementById('grenCount');
+    const hackCount = document.getElementById('hackCount');
+    const trackerLayer = document.getElementById('trackerLayer');
+    const btnShield = document.getElementById('btnShield');
+    const btnHack = document.getElementById('btnHack');
+    const btnAim = document.getElementById('btnAim');
+    const btnCam = document.getElementById('btnCam');
+    const btnSound = document.getElementById('btnSound');
+    const crosshair = document.getElementById('crosshair');
+    const tabs = [...document.querySelectorAll('.wp-tab')];
+
+    // Pre-create 3 reusable target bracket nodes
+    const bracketEls = [0, 1, 2].map(() => {
+      const box = document.createElement('div');
+      box.className = 'target-box';
+      const meta = document.createElement('div');
+      meta.className = 'target-meta';
+      box.appendChild(meta);
+      trackerLayer.appendChild(box);
+      return { box, meta };
+    });
+
+    function showToast(text) { banner.textContent = text; }
+
+    const game = initARShooter({
+      container: document.getElementById('webgl'),
+      bgImg: document.getElementById('bgImg'),
+      videoEl: document.getElementById('bgVideo'),
+      roomUrl: './assets/room-loft-3.jpg',
+      lighting: {
+        exposure: 1.15,
+        sky: 0xfef3c7,
+        ground: 0x292019,
+        hemiIntensity: 1.05,
+        keyColor: 0xffdca8,
+        keyIntensity: 2.25,
+        keyPos: [0.5, 4.4, 1.5],
+        rimColor: 0x67e8f9,
+        rimIntensity: 1.25,
+        rimPos: [-3.2, 1.8, -2.5]
+      },
+      weapons: ['cryo', 'emp', 'shotgun', 'glock'],
+      shieldType: 'holo',
+      grenadeType: 'emp',
+      accentHex: '#10b981',
+      onEventToast: showToast,
+      onDroneProjections: (list) => {
+        bracketEls.forEach((b, i) => {
+          const item = list[i];
+          if (!item) { b.box.style.display = 'none'; return; }
+          b.box.style.display = 'block';
+          b.box.style.left = `${item.x.toFixed(1)}px`;
+          b.box.style.top = `${item.y.toFixed(1)}px`;
+          b.box.classList.toggle('hacked', item.hacked);
+          b.box.classList.toggle('frozen', item.frozen);
+          const tag = item.hacked ? 'VERBÜNDET' : item.frozen ? 'VEREIST' : item.emp ? 'EMP-STÖRUNG' : 'FEIND';
+          b.meta.textContent = `${item.name} · ${item.dist}m · ${tag}`;
+        });
+      },
+      onStateChange: (st) => {
+        ammoVal.textContent = `${st.ammo}/${st.maxAmmo}`;
+        grenCount.textContent = String(st.grenades);
+        hackCount.textContent = String(st.hackedCount);
+        btnShield.classList.toggle('active', st.shieldActive);
+        btnHack.classList.toggle('active', st.hackedCount > 0);
+        btnAim.classList.toggle('active', st.ads);
+        btnCam.classList.toggle('active', st.cameraLive);
+        btnSound.classList.toggle('active', st.soundOn);
+        crosshair.classList.toggle('ads', st.ads);
+        const ids = ['cryo', 'emp', 'shotgun', 'glock'];
+        tabs.forEach((t, idx) => t.classList.toggle('active', ids[idx] === st.weaponId));
+      }
+    });
+
+    document.getElementById('btnFire').addEventListener('click', () => game.fireWeapon());
+    document.getElementById('btnReload').addEventListener('click', () => game.reloadWeapon());
+    document.getElementById('btnGrenade').addEventListener('click', () => game.throwGrenade());
+    btnShield.addEventListener('click', () => game.toggleShield());
+    btnHack.addEventListener('click', () => game.triggerDroneHack());
+    btnAim.addEventListener('click', () => game.toggleADS());
+    btnCam.addEventListener('click', () => game.toggleCamera());
+    btnSound.addEventListener('click', () => game.toggleSound());
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      game.selectWeaponByIndex(Number(t.dataset.idx));
+      showToast(`WAFFE: ${game.getState().weaponName.toUpperCase()}`);
+    }));
+    document.getElementById('webgl').addEventListener('click', () => game.fireWeapon());
+  </script>
+</body>
+</html>

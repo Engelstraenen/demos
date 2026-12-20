@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>PROJEKT EX · AR-Shooter V1 — Raum-Taktik (empfohlen)</title>
+  <link rel="stylesheet" href="./engine/hud-base.css" />
+  <style>
+    :root { --accent: #38bdf8; }
+    .top-left { position: absolute; top: 12px; left: 16px; display: flex; align-items: center; gap: 8px; }
+    .icon-circle { width: 32px; height: 32px; border-radius: 999px; font-size: 12px; border-width: 1.4px; }
+    .timer-pill {
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(10,14,20,0.58); border: 1px solid rgba(255,255,255,0.16);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+    }
+
+    /* Left vertical health bar (faithful to reference) */
+    .hp-col { position: absolute; left: 16px; top: 62px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .hp-val { font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,0.85); font-variant-numeric: tabular-nums; }
+    .hp-track { width: 7px; height: 124px; border-radius: 999px; background: rgba(10,14,20,0.55); border: 1px solid rgba(255,255,255,0.45); overflow: hidden; display: flex; align-items: flex-end; }
+    .hp-fill { width: 100%; height: 100%; background: #ffffff; border-radius: 999px; transition: height 180ms var(--ease-out); }
+
+    /* Left action stack: Cover, Shield, Grenade, AIM */
+    .left-actions { position: absolute; left: 40px; bottom: 16px; display: flex; align-items: flex-end; gap: 10px; }
+    .ring-lg { width: 64px; height: 64px; border-radius: 999px; font-size: 11px; letter-spacing: 0.08em; border-width: 1.8px; }
+    .ring-md { width: 46px; height: 46px; border-radius: 999px; position: relative; font-size: 10px; flex-direction: column; gap: 1px; }
+    .ring-col { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+    .badge {
+      position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 4px;
+      border-radius: 999px; background: #ffffff; color: #0f172a;
+      font-size: 10px; font-weight: 800; display: grid; place-items: center; font-variant-numeric: tabular-nums;
+    }
+    .hud-btn.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.28); color: #e0f2fe; }
+
+    /* Right segmented ammo bar + Reload + FIRE */
+    .ammo-col { position: absolute; right: 16px; top: 56px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .ammo-val { font-family: var(--font-mono); font-size: 12px; font-weight: 800; text-shadow: 0 1px 4px rgba(0,0,0,0.85); font-variant-numeric: tabular-nums; }
+    .ammo-segs { display: flex; flex-direction: column-reverse; gap: 2px; padding: 3px; border-radius: 6px; background: rgba(10,14,20,0.52); border: 1px solid rgba(255,255,255,0.38); }
+    .ammo-seg { width: 9px; height: 4px; border-radius: 1px; background: rgba(255,255,255,0.2); }
+    .ammo-seg.on { background: #ffffff; }
+
+    .right-actions { position: absolute; right: 44px; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+    /* Compact weapon dock bottom-center */
+    .weapon-dock {
+      position: absolute; bottom: 14px; left: 36%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 5px; padding: 4px;
+      border-radius: 999px; background: rgba(10,14,20,0.62);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .wp-chip {
+      border: 1px solid transparent; border-radius: 999px;
+      padding: 5px 10px; background: transparent; color: #cbd5e1;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.03em; cursor: pointer;
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    }
+    .wp-chip.active { background: #ffffff; color: #0f172a; }
+    .btn-label { font-size: 9px; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.92; }
+  </style>
+</head>
+<body>
+  <main class="ar-stage" id="stage">
+    <img class="ar-bg-img" id="bgImg" src="./assets/room-loft-2.jpg" alt="Heller Loft-Raum als AR-Hintergrund" />
+    <video class="ar-bg-video" id="bgVideo" playsinline muted></video>
+    <div class="ar-vignette"></div>
+    <div class="ar-webgl" id="webgl"></div>
+
+    <div class="ar-hud">
+      <div class="top-left">
+        <button class="hud-btn icon-circle" id="btnCam" title="Live-Kamera aktivieren" aria-label="Kamera">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
+        <button class="hud-btn icon-circle" id="btnSound" title="Ton umschalten" aria-label="Ton">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <span class="timer-pill" id="timer">02:47</span>
+      </div>
+
+      <div class="hud-banner" id="banner">WELLE 6 · RAUM-TAKTIK V1</div>
+
+      <a class="brand-tag" href="./index.html">PROJEKT EX · V1</a>
+
+      <!-- Crosshair -->
+      <svg class="crosshair" id="crosshair" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="10" stroke="rgba(255,255,255,0.68)" stroke-width="1.2"/>
+        <circle cx="18" cy="18" r="1.6" fill="#ffffff"/>
+        <line x1="18" y1="2" x2="18" y2="7" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
+        <line x1="18" y1="29" x2="18" y2="34" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
+        <line x1="2" y1="18" x2="7" y2="18" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
+        <line x1="29" y1="18" x2="34" y2="18" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
+      </svg>
+
+      <!-- Left Health Bar -->
+      <div class="hp-col">
+        <span class="hp-val" id="hpVal">170</span>
+        <div class="hp-track"><div class="hp-fill" id="hpFill"></div></div>
+      </div>
+
+      <!-- Left Action Rings -->
+      <div class="left-actions">
+        <div class="ring-col">
+          <button class="hud-btn ring-md" id="btnGrenade" aria-label="Granate werfen">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="14" r="6"/><path d="M12 8V5h3"/><path d="M9 5h6"/></svg>
+            <span class="btn-label">GRAN</span>
+            <span class="badge" id="grenadeCount">3</span>
+          </button>
+          <button class="hud-btn ring-lg" id="btnAim" aria-label="Zielen">AIM</button>
+        </div>
+        <div class="ring-col">
+          <button class="hud-btn ring-md" id="btnCover" aria-label="Möbel-Deckung">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="10" width="18" height="9" rx="2"/><path d="M7 10V7h10v3"/></svg>
+            <span class="btn-label">DECK</span>
+          </button>
+          <button class="hud-btn ring-md" id="btnShield" aria-label="Reflektor-Schild">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="btn-label">SCHILD</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Weapon Switch Dock -->
+      <div class="weapon-dock" id="weaponDock" role="tablist" aria-label="Waffenwahl">
+        <button class="wp-chip active" data-idx="0">M4A1</button>
+        <button class="wp-chip" data-idx="1">M870</button>
+        <button class="wp-chip" data-idx="2">G17</button>
+        <button class="wp-chip" data-idx="3">AK-47</button>
+      </div>
+
+      <!-- Right Segmented Ammo Bar -->
+      <div class="ammo-col">
+        <span class="ammo-val" id="ammoVal">30/30</span>
+        <div class="ammo-segs" id="ammoSegs"></div>
+      </div>
+
+      <!-- Right Reload + Fire -->
+      <div class="right-actions">
+        <button class="hud-btn ring-md" id="btnReload" aria-label="Nachladen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button class="hud-btn ring-lg" id="btnFire" aria-label="Feuern">FEUER</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initARShooter } from './engine/ar-core.js';
+
+    const banner = document.getElementById('banner');
+    const ammoVal = document.getElementById('ammoVal');
+    const ammoSegs = document.getElementById('ammoSegs');
+    const grenadeCount = document.getElementById('grenadeCount');
+    const crosshair = document.getElementById('crosshair');
+    const btnShield = document.getElementById('btnShield');
+    const btnCover = document.getElementById('btnCover');
+    const btnAim = document.getElementById('btnAim');
+    const btnCam = document.getElementById('btnCam');
+    const btnSound = document.getElementById('btnSound');
+    const chips = [...document.querySelectorAll('.wp-chip')];
+
+    // Build 18 ammo segments
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement('div');
+      s.className = 'ammo-seg on';
+      ammoSegs.appendChild(s);
+    }
+    const segEls = [...ammoSegs.children];
+
+    let toastTimer = null;
+    function showToast(text) {
+      banner.textContent = text;
+      banner.style.borderColor = 'rgba(56,189,248,0.75)';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.style.borderColor = 'rgba(255,255,255,0.16)';
+      }, 1800);
+    }
+
+    const game = initARShooter({
+      container: document.getElementById('webgl'),
+      bgImg: document.getElementById('bgImg'),
+      videoEl: document.getElementById('bgVideo'),
+      roomUrl: './assets/room-loft-2.jpg',
+      lighting: {
+        exposure: 1.18,
+        sky: 0xdbeafe,
+        ground: 0x5c4a3d,
+        hemiIntensity: 1.25,
+        keyColor: 0xfff7ed,
+        keyIntensity: 2.3,
+        keyPos: [3.2, 4.0, 2.2],
+        rimColor: 0x93c5fd,
+        rimIntensity: 1.1,
+        rimPos: [-3.0, 2.0, -2.5]
+      },
+      weapons: ['m4a1', 'shotgun', 'glock', 'ak47'],
+      shieldType: 'reflector',
+      grenadeType: 'frag',
+      accentHex: '#38bdf8',
+      onEventToast: showToast,
+      onStateChange: (st) => {
+        ammoVal.textContent = `${st.ammo}/${st.maxAmmo}`;
+        const lit = Math.round((st.ammo / st.maxAmmo) * segEls.length);
+        segEls.forEach((el, i) => el.classList.toggle('on', i < lit));
+        grenadeCount.textContent = String(st.grenades);
+        btnShield.classList.toggle('active', st.shieldActive);
+        btnCover.classList.toggle('active', st.coverActive);
+        btnAim.classList.toggle('active', st.ads);
+        btnCam.classList.toggle('active', st.cameraLive);
+        btnSound.classList.toggle('active', st.soundOn);
+        crosshair.classList.toggle('ads', st.ads);
+        const ids = ['m4a1', 'shotgun', 'glock', 'ak47'];
+        chips.forEach((c, idx) => c.classList.toggle('active', ids[idx] === st.weaponId));
+      }
+    });
+
+    document.getElementById('btnFire').addEventListener('click', () => game.fireWeapon());
+    document.getElementById('btnReload').addEventListener('click', () => game.reloadWeapon());
+    document.getElementById('btnGrenade').addEventListener('click', () => game.throwGrenade());
+    btnShield.addEventListener('click', () => game.toggleShield());
+    btnCover.addEventListener('click', () => game.toggleCover());
+    btnAim.addEventListener('click', () => game.toggleADS());
+    btnCam.addEventListener('click', () => game.toggleCamera());
+    btnSound.addEventListener('click', () => game.toggleSound());
+    chips.forEach((c) => c.addEventListener('click', () => {
+      game.selectWeaponByIndex(Number(c.dataset.idx));
+      showToast(`WAFFE: ${game.getState().weaponName.toUpperCase()}`);
+    }));
+    document.getElementById('webgl').addEventListener('click', () => game.fireWeapon());
+  </script>
+</body>
+</html>
