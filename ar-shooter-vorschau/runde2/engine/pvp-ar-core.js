@@ -246,7 +246,7 @@ export function initPvPARShooter(config) {
   let pingTimer = 0;
   let soundMuted = false;
 
-  const players = initialPlayers.map(p => ({ ...p, baseY: p.y, alive: true, respawnTimer: 0, hitFlash: 0 }));
+  const players = initialPlayers.map(p => ({ ...p, baseX: p.x, baseY: p.y, alive: true, respawnTimer: 0, hitFlash: 0 }));
 
   // --- Web Audio Synth ---
   let audioCtx = null;
@@ -730,9 +730,8 @@ export function initPvPARShooter(config) {
           }
           continue;
         }
-        p.x += p.vx * dt;
-        if (p.x < 0.18 || p.x > 0.78) p.vx *= -1;
-        p.y = p.baseY + Math.sin(now * 0.0012 + p.dist) * 0.006;
+        p.x = (p.baseX ?? p.x) + Math.sin(now * 0.001 + p.dist) * 0.002;
+        p.y = (p.baseY ?? p.y) + Math.sin(now * 0.0012 + p.dist) * 0.003;
       }
 
       // Occasional incoming shot from a nearby player

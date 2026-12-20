@@ -19,7 +19,7 @@ Alle eingesetzten 3D-Modelle und Raumfotos stehen unter freien, kommerziell nutz
 ## Bibliothek
 - **Three.js** (`vendor/three.module.min.js`, `vendor/GLTFLoader.js`): **MIT**.
 
-## Kamera-Stand-in Fotos für die Vorschau-Screenshots (Wikimedia Commons)
-- **V1 (Innenhof Berlin):** *Innenhof Hauptgebäude Humboldt-Universität zu Berlin* – Foto: Jens Cederskjold, Lizenz: CC BY-SA 2.0 (Wikimedia Commons).
-- **V2 (Park):** *Walking through an Inner Block Park on the West Baltimore Squares Spring Walk* – Foto: Friends of West Baltimore Squares, Lizenz: CC BY-SA 2.0 (Wikimedia Commons).
-- **V3 (Unterführung Berlin):** *Pedestrian tunnel, Lichtenberg station, Berlin 2025-04-13* – Foto: Roy Zuo, Lizenz: CC BY-SA 4.0 (Wikimedia Commons).
+## Kamera-Stand-in Fotos für die Vorschau-Screenshots (Pexels — Free Pexels License)
+- **V1 (Vorgarten / modernes Wohnhaus, 3 Personen auf Augenhöhe):** *Three People Standing in Front of Modern House* — Pexels Photo ID 34558068 (https://www.pexels.com/photo/three-people-standing-in-front-of-modern-house-34558068/), Lizenz: **Pexels License (Free to use, commercial allowed)**.
+- **V2 (Heller Innenflur, 2 Personen auf Augenhöhe):** *Smiling coworkers standing in modern office* — Pexels Photo ID 4173356 (https://www.pexels.com/photo/smiling-coworkers-standing-in-modern-office-4173356/), Lizenz: **Pexels License (Free to use, commercial allowed)**.
+- **V3 (Moderner Innenflur / Lobby mit Smartphones, 3 markierte Personen auf Augenhöhe):** *Group of People Standing on Hallway* — Pexels Photo ID 8134080 (https://www.pexels.com/photo/group-of-people-standing-on-hallway-8134080/), Lizenz: **Pexels License (Free to use, commercial allowed)**.

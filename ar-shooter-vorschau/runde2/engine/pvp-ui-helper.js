@@ -51,12 +51,13 @@ export function bindPvPUI(game, els) {
         el.className = 'ar-player';
         el.dataset.playerId = p.id;
         el.innerHTML =
-          '<div class="ar-player-tag"><span class="ar-player-dot"></span><span class="p-name"></span> · <span class="p-dist"></span></div>' +
-          '<div class="ar-player-hp"><div class="ar-player-hp-fill"></div></div>' +
+          '<div class="ar-player-header">' +
+            '<div class="ar-player-tag"><span class="ar-player-dot"></span><span class="p-name"></span> · <span class="p-dist"></span></div>' +
+            '<div class="ar-player-hp"><div class="ar-player-hp-fill"></div></div>' +
+          '</div>' +
           '<div class="ar-player-box">' +
             '<span class="ar-bracket tl"></span><span class="ar-bracket tr"></span>' +
             '<span class="ar-bracket bl"></span><span class="ar-bracket br"></span>' +
-
           '</div>';
         el.addEventListener('pointerdown', (ev) => {
           ev.stopPropagation();
@@ -67,6 +68,12 @@ export function bindPvPUI(game, els) {
       }
       el.style.left = (p.x * 100).toFixed(2) + '%';
       el.style.top = (p.y * 100).toFixed(2) + '%';
+      if (p.boxW) el.style.width = p.boxW + 'px';
+      if (p.boxH) el.style.height = p.boxH + 'px';
+      const hdr = el.querySelector('.ar-player-header');
+      if (hdr && (p.labelOffsetX || p.labelOffsetY)) {
+        hdr.style.transform = 'translateX(calc(-50% + ' + (p.labelOffsetX || 0) + 'px)) translateY(' + (p.labelOffsetY || 0) + 'px)';
+      }
       el.classList.toggle('dead', !p.alive);
       el.classList.toggle('hit', p.hitFlash > 0);
       el.querySelector('.p-name').textContent = p.name;
