@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PROJEKT EX · AR-Shooter V1 – Taktik-Feld (empfohlen)</title>
+<link rel="stylesheet" href="./engine/hud-pvp.css">
+<style>
+  .top-bar {
+    position: absolute; top: 10px; left: 12px; right: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .pill {
+    padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(12, 16, 22, 0.72); border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px); letter-spacing: 0.04em;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .top-group { display: flex; align-items: center; gap: 6px; }
+  .icon-btn {
+    width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24);
+    background: rgba(12, 16, 22, 0.72); color: #fff; font-size: 13px;
+    display: grid; place-items: center; backdrop-filter: blur(8px);
+  }
+  .left-cluster {
+    position: absolute; left: 14px; bottom: 14px;
+    display: grid; grid-template-columns: repeat(2, 54px); gap: 8px;
+  }
+  .act-btn {
+    width: 54px; height: 54px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.28); background: rgba(12, 16, 22, 0.68);
+    color: #f8fafc; font-size: 9px; font-weight: 800; letter-spacing: 0.04em;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; backdrop-filter: blur(8px); position: relative;
+  }
+  .act-btn.active { border-color: #38bdf8; background: rgba(14, 165, 233, 0.28); color: #fff; }
+  .act-badge {
+    position: absolute; top: -2px; right: -2px; min-width: 17px; height: 17px;
+    border-radius: 999px; background: #f8fafc; color: #0f172a; font-size: 10px;
+    font-weight: 800; display: grid; place-items: center; padding: 0 4px;
+  }
+  .weapon-dock {
+    position: absolute; bottom: 14px; left: 37%; transform: translateX(-50%);
+    display: flex; gap: 4px; padding: 4px; border-radius: 999px;
+    background: rgba(12, 16, 22, 0.72); border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+  }
+  .wp-chip {
+    padding: 6px 11px; border-radius: 999px; border: none; background: transparent;
+    color: #cbd5e1; font-size: 11px; font-weight: 700;
+  }
+  .wp-chip.active { background: #f8fafc; color: #0f172a; }
+  .right-cluster {
+    position: absolute; right: 16px; bottom: 14px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  }
+  .ammo-row { display: flex; align-items: center; gap: 6px; }
+  .fire-btn {
+    width: 68px; height: 68px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.75); background: rgba(15, 23, 42, 0.55);
+    color: #fff; font-size: 12px; font-weight: 900; letter-spacing: 0.08em;
+    backdrop-filter: blur(6px);
+  }
+  .fire-btn:active { background: rgba(239, 68, 68, 0.55); transform: scale(0.95); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <video id="cameraFeed" autoplay playsinline muted></video>
+  <div id="camFallbackBg" class="cam-fallback-bg">
+    <div class="cam-fallback-pill">KAMERA-FALLBACK · KEINE KAMERA FREIGEGEBEN</div>
+    <button id="btnRetryCam" class="cam-retry-btn">KAMERA AKTIVIEREN</button>
+  </div>
+  <div id="webglLayer"></div>
+  <div id="playersLayer"></div>
+  <div id="hitVignette"></div>
+
+  <svg class="crosshair" viewBox="0 0 28 28">
+    <circle cx="14" cy="14" r="7" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
+    <line x1="14" y1="2" x2="14" y2="7" stroke="#fff" stroke-width="1.3"/>
+    <line x1="14" y1="21" x2="14" y2="26" stroke="#fff" stroke-width="1.3"/>
+    <line x1="2" y1="14" x2="7" y2="14" stroke="#fff" stroke-width="1.3"/>
+    <line x1="21" y1="14" x2="26" y2="14" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="14" cy="14" r="1.4" fill="#fff"/>
+  </svg>
+  <div id="hitmarker" class="hitmarker">✕</div>
+  <div id="killfeed"></div>
+  <div id="toast"></div>
+
+  <!-- Drone Spectate / Scout Overlay -->
+  <div id="droneOverlay">
+    <div class="drone-frame"></div>
+    <div class="drone-top-bar">
+      <span>DROHNEN-KAMERA · HÖHE 3.4m · AKKU 88%</span>
+      <span id="droneTargetLabel">SPECTATE: LUKAS</span>
+    </div>
+    <div class="drone-controls">
+      <button id="btnNextSpec" class="drone-ctrl-btn">NÄCHSTER SPIELER</button>
+      <button id="btnExitDrone" class="drone-ctrl-btn primary">ZURÜCK ZUR WAFFE</button>
+    </div>
+  </div>
+
+  <!-- Lobby Overlay over Live Camera -->
+  <div id="lobbyOverlay">
+    <div class="lobby-card">
+      <div class="lobby-head">
+        <div>
+          <div class="lobby-brand">PROJEKT EX · AR-SHOOTER V1 (EMPFOHLEN)</div>
+          <div class="lobby-title">Taktik-Feld · Spieler in der Nähe</div>
+        </div>
+        <div id="lobbyCamBadge" class="cam-badge"><span class="cam-dot"></span><span class="cam-label">KAMERA STARTET …</span></div>
+      </div>
+
+      <div>
+        <div class="lobby-sec-label">Angemeldete Spieler in deiner Nähe (GPS / Raum-Code)</div>
+        <div class="player-list">
+          <div class="player-row"><strong>Eugen (Du)</strong><span class="player-meta">0 m · M4A1</span><span class="ready-tag">BEREIT</span></div>
+          <div class="player-row"><strong>Lukas</strong><span class="player-meta">4 m · M870</span><span class="ready-tag">BEREIT</span></div>
+          <div class="player-row"><strong>Mira</strong><span class="player-meta">7 m · AK-47</span><span class="ready-tag">BEREIT</span></div>
+          <div class="player-row"><strong>Tobi</strong><span class="player-meta">9 m · Glock 17</span><span class="ready-tag">BEREIT</span></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div class="lobby-sec-label">Raum-Code zum Beitreten</div>
+          <div class="room-code-box">
+            <span class="room-code-val">PX-4821</span>
+            <span style="font-size:11px;opacity:.75;">Jeder gegen jeden</span>
+          </div>
+          <div class="lobby-note">
+            Du spielst direkt in deiner echten Umgebung durch deine Handykamera gegen andere echte Spieler im selben Raum oder Park. In dieser Vorschau simulieren wir die 3 Mitspieler im Kamerabild.
+          </div>
+        </div>
+        <button id="btnStartMatch" class="start-btn" style="margin-top:10px;">MATCH STARTEN (4 SPIELER)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Match HUD -->
+  <div class="hud">
+    <div class="top-bar">
+      <div class="top-group">
+        <button id="btnLobbyBack" class="icon-btn" title="Lobby">☰</button>
+        <div id="hudCamBadge" class="cam-badge"><span class="cam-dot"></span><span class="cam-label">LIVE-KAMERA</span></div>
+        <div class="pill"><span id="hpVal">100 HP</span></div>
+      </div>
+      <div class="pill">RAUM PX-4821 · <span id="scoreVal">0 : 0</span> · <span style="opacity:.7">DEMO-GEGNER</span></div>
+      <div class="top-group">
+        <div class="pill">PROJEKT EX · V1</div>
+      </div>
+    </div>
+
+    <div class="left-cluster">
+      <button id="btnGrenade" class="act-btn">GRAN<span id="grenBadge" class="act-badge">3</span></button>
+      <button id="btnShield" class="act-btn">SCHILD</button>
+      <button id="btnDrone" class="act-btn">DROHNE</button>
+      <button id="btnJammer" class="act-btn">JAMMER</button>
+    </div>
+
+    <div class="weapon-dock">
+      <button class="wp-chip active" data-idx="0">M4A1</button>
+      <button class="wp-chip" data-idx="1">M870</button>
+      <button class="wp-chip" data-idx="2">G17</button>
+      <button class="wp-chip" data-idx="3">AK-47</button>
+    </div>
+
+    <div class="right-cluster">
+      <div class="ammo-row">
+        <div class="pill" id="ammoVal">30/30</div>
+        <button id="btnReload" class="icon-btn" title="Nachladen">↻</button>
+        <button id="btnADS" class="icon-btn" title="Zielen">◎</button>
+      </div>
+      <button id="btnFire" class="fire-btn">FEUER</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initPvPARShooter } from './engine/pvp-ar-core.js';
+import { bindPvPUI } from './engine/pvp-ui-helper.js';
+
+const ui = bindPvPUI(null, {
+  playersLayer: document.getElementById('playersLayer'),
+  hitVignette: document.getElementById('hitVignette'),
+  hitmarker: document.getElementById('hitmarker'),
+  killfeed: document.getElementById('killfeed'),
+  toast: document.getElementById('toast'),
+  ammoVal: document.getElementById('ammoVal'),
+  hpVal: document.getElementById('hpVal'),
+  scoreVal: document.getElementById('scoreVal'),
+  grenBadge: document.getElementById('grenBadge'),
+  droneOverlay: document.getElementById('droneOverlay'),
+  droneTargetLabel: document.getElementById('droneTargetLabel'),
+  videoEl: document.getElementById('cameraFeed'),
+  camFallbackBg: document.getElementById('camFallbackBg'),
+  camBadges: [document.getElementById('lobbyCamBadge'), document.getElementById('hudCamBadge')],
+  droneStyle: 'tactical'
+});
+
+let game;
+game = initPvPARShooter({
+  container: document.getElementById('webglLayer'),
+  videoEl: document.getElementById('cameraFeed'),
+  weaponIds: ['m4a1', 'shotgun', 'glock', 'ak47'],
+  envTint: 'neutral',
+  shieldColor: 0x56c8ff,
+  shieldReflects: true,
+  grenadeType: 'frag',
+  droneModeStyle: 'tactical',
+  ...ui,
+  onPlayersUpdate: (pl, ex) => {
+    uiWithGame?.onPlayersUpdate(pl, ex);
+  }
+});
+const uiWithGame = bindPvPUI(game, {
+  playersLayer: document.getElementById('playersLayer'),
+  hitVignette: document.getElementById('hitVignette'),
+  hitmarker: document.getElementById('hitmarker'),
+  killfeed: document.getElementById('killfeed'),
+  toast: document.getElementById('toast'),
+  ammoVal: document.getElementById('ammoVal'),
+  hpVal: document.getElementById('hpVal'),
+  scoreVal: document.getElementById('scoreVal'),
+  grenBadge: document.getElementById('grenBadge'),
+  droneOverlay: document.getElementById('droneOverlay'),
+  droneTargetLabel: document.getElementById('droneTargetLabel'),
+  videoEl: document.getElementById('cameraFeed'),
+  camFallbackBg: document.getElementById('camFallbackBg'),
+  camBadges: [document.getElementById('lobbyCamBadge'), document.getElementById('hudCamBadge')],
+  droneStyle: 'tactical'
+});
+
+document.getElementById('btnStartMatch').addEventListener('click', () => {
+  document.getElementById('lobbyOverlay').classList.add('hidden');
+  game.startMatch();
+});
+document.getElementById('btnLobbyBack').addEventListener('click', () => {
+  document.getElementById('lobbyOverlay').classList.remove('hidden');
+});
+document.getElementById('btnRetryCam').addEventListener('click', () => game.startCamera());
+document.getElementById('btnFire').addEventListener('click', () => game.fireWeapon());
+document.getElementById('btnReload').addEventListener('click', () => game.reloadWeapon());
+document.getElementById('btnADS').addEventListener('click', () => game.toggleADS());
+document.getElementById('btnGrenade').addEventListener('click', () => game.throwGrenade());
+document.getElementById('btnShield').addEventListener('click', (e) => {
+  e.currentTarget.classList.toggle('active', game.toggleShield());
+});
+document.getElementById('btnDrone').addEventListener('click', (e) => {
+  e.currentTarget.classList.toggle('active', game.toggleDroneSpectate());
+});
+document.getElementById('btnExitDrone').addEventListener('click', () => {
+  game.toggleDroneSpectate(false);
+  document.getElementById('btnDrone').classList.remove('active');
+});
+document.getElementById('btnNextSpec').addEventListener('click', () => game.cycleSpectateTarget());
+document.getElementById('btnJammer').addEventListener('click', () => game.triggerJammer());
+
+document.querySelectorAll('.wp-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.wp-chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    game.selectWeaponByIndex(Number(btn.dataset.idx));
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+/* PROJEKT EX — Live-Camera PvP AR HUD Base */
+*, *::before, *::after { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+  background: #0c0f14; color: #f1f5f9;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+}
+
+/* Fullscreen Live Camera Video Layer */
+.stage {
+  position: relative; width: 100vw; height: 100vh; overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #1e2530 0%, #0d1117 100%);
+}
+#cameraFeed {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 1; background: #0c0f14;
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+#cameraFeed.drone-tactical { transform: scale(1.08); filter: contrast(1.08) saturate(0.85); }
+#cameraFeed.drone-thermal { transform: scale(1.08); filter: contrast(1.35) saturate(0.25) hue-rotate(95deg) brightness(0.95); }
+#cameraFeed.nightvision { filter: contrast(1.2) saturate(0.3) sepia(0.6) hue-rotate(78deg) brightness(1.05); }
+
+/* Camera Fallback Grid (only visible if camera permission denied) */
+.cam-fallback-bg {
+  position: absolute; inset: 0; z-index: 2; display: none;
+  background:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+    radial-gradient(circle at 50% 45%, #1c2430 0%, #0b0e13 100%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+  align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+}
+.cam-fallback-bg.visible { display: flex; }
+.cam-fallback-pill {
+  padding: 6px 14px; border-radius: 999px;
+  background: rgba(18, 22, 30, 0.86); border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+}
+.cam-retry-btn {
+  padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.12); color: #fff; font-size: 12px; font-weight: 700;
+  cursor: pointer; backdrop-filter: blur(8px);
+}
+
+/* 3D WebGL Overlay */
+#webglLayer { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+
+/* AR Tracked Real Players Overlay */
+#playersLayer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.ar-player {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 96px; height: 126px; pointer-events: auto; cursor: crosshair;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  transition: opacity 0.2s ease;
+}
+.ar-player.dead { opacity: 0.28; pointer-events: none; }
+.ar-player-tag {
+  background: rgba(10, 14, 20, 0.82); border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px; padding: 3px 7px; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.04em; white-space: nowrap; backdrop-filter: blur(6px);
+  display: flex; align-items: center; gap: 5px; margin-bottom: 4px;
+}
+.ar-player-dot { width: 6px; height: 6px; border-radius: 50%; background: #ef4444; }
+.ar-player-hp {
+  width: 68px; height: 4px; background: rgba(0,0,0,0.65);
+  border-radius: 2px; overflow: hidden; margin-bottom: 4px;
+}
+.ar-player-hp-fill { height: 100%; background: #ef4444; transition: width 0.15s ease; }
+.ar-player-box {
+  position: relative; width: 72px; height: 92px;
+  border-radius: 6px; background: rgba(239, 68, 68, 0.05);
+}
+.ar-player-box::before, .ar-player-box::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+}
+/* Tactical corner brackets */
+.ar-bracket {
+  position: absolute; width: 12px; height: 12px; border-color: rgba(248, 113, 113, 0.85); border-style: solid;
+}
+.ar-bracket.tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.ar-bracket.tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.ar-bracket.bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.ar-bracket.br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+.ar-player.hit .ar-player-box { background: rgba(255, 90, 90, 0.34); }
+.ar-player-sil {
+  position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+  width: 34px; height: 64px; opacity: 0.26;
+}
+
+/* Decoy & Squad Ping Markers */
+.ar-decoy, .ar-ping {
+  position: absolute; transform: translate(-50%, -50%); pointer-events: none;
+  padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.05em; backdrop-filter: blur(6px);
+}
+.ar-decoy { background: rgba(14, 165, 233, 0.24); border: 1px dashed #38bdf8; color: #bae6fd; }
+.ar-ping { background: rgba(245, 158, 11, 0.25); border: 1px solid #fbbf24; color: #fef3c7; }
+
+/* Incoming Hit Vignette */
+#hitVignette {
+  position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0;
+  transition: opacity 0.22s ease;
+  box-shadow: inset 0 0 90px rgba(239, 68, 68, 0.78);
+}
+#hitVignette.blocked { box-shadow: inset 0 0 80px rgba(56, 189, 248, 0.65); }
+
+/* Drone Spectate Frame Overlay */
+#droneOverlay {
+  position: absolute; inset: 0; z-index: 15; display: none; pointer-events: none;
+  background: radial-gradient(circle at center, transparent 58%, rgba(4, 10, 16, 0.68) 100%);
+}
+#droneOverlay.active { display: block; }
+.drone-frame {
+  position: absolute; inset: 14px; border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 8px; pointer-events: none;
+}
+.drone-top-bar {
+  position: absolute; top: 48px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; padding: 6px 14px;
+  border-radius: 999px; background: rgba(8, 14, 22, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.5); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.08em; color: #bae6fd; pointer-events: auto;
+}
+.drone-controls {
+  position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px; pointer-events: auto;
+}
+.drone-ctrl-btn {
+  padding: 8px 16px; border-radius: 8px; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.06em; cursor: pointer; backdrop-filter: blur(8px);
+  background: rgba(10, 16, 26, 0.86); color: #e2e8f0;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+}
+.drone-ctrl-btn.primary { background: rgba(14, 165, 233, 0.3); color: #fff; }
+
+/* Crosshair & Hitmarker */
+.crosshair {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 7; pointer-events: none; width: 28px; height: 28px;
+}
+.hitmarker {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.8);
+  z-index: 8; pointer-events: none; opacity: 0; transition: opacity 0.12s ease, transform 0.12s ease;
+  color: #f87171; font-size: 20px; font-weight: 900;
+}
+.hitmarker.show { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+
+/* Floating Damage & Killfeed */
+#killfeed {
+  position: absolute; top: 50px; right: 14px; z-index: 10;
+  display: flex; flex-direction: column; gap: 4px; align-items: flex-end; pointer-events: none;
+}
+.kf-item {
+  padding: 4px 9px; border-radius: 6px; background: rgba(10, 14, 20, 0.78);
+  border: 1px solid rgba(255,255,255,0.16); font-size: 10px; font-weight: 600;
+  color: #e2e8f0; backdrop-filter: blur(6px);
+}
+#toast {
+  position: absolute; top: 50px; left: 50%; transform: translateX(-50%);
+  z-index: 11; padding: 5px 12px; border-radius: 999px;
+  background: rgba(10, 14, 20, 0.85); border: 1px solid rgba(255,255,255,0.22);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em; opacity: 0;
+  transition: opacity 0.2s ease; pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+
+/* Lobby Overlay (Over Live Camera!) */
+#lobbyOverlay {
+  position: absolute; inset: 0; z-index: 20;
+  background: rgba(8, 11, 16, 0.56); backdrop-filter: blur(5px);
+  display: flex; align-items: center; justify-content: center; padding: 14px;
+}
+#lobbyOverlay.hidden { display: none; }
+.lobby-card {
+  width: min(740px, 96vw); max-height: 92vh; overflow-y: auto;
+  background: rgba(13, 18, 26, 0.90); border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 14px; padding: 14px 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px;
+}
+.lobby-head {
+  grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px;
+}
+.lobby-brand { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; opacity: 0.72; }
+.lobby-title { font-size: 17px; font-weight: 800; margin: 2px 0 0; }
+.cam-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+  background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: #a7f3d0;
+}
+.cam-badge.fallback {
+  background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fde68a;
+}
+.cam-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.lobby-sec-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0.65; margin-bottom: 6px;
+}
+.player-list { display: flex; flex-direction: column; gap: 5px; }
+.player-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 9px; border-radius: 8px; background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08); font-size: 12px;
+}
+.player-row strong { font-weight: 700; }
+.player-meta { font-size: 11px; opacity: 0.75; }
+.ready-tag {
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: rgba(16, 185, 129, 0.2); color: #6ee7b7;
+}
+.room-code-box {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 11px; border-radius: 9px; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14); margin-bottom: 8px;
+}
+.room-code-val { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 16px; font-weight: 800; letter-spacing: 0.14em; }
+.start-btn {
+  width: 100%; padding: 11px 16px; border-radius: 10px; border: none;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.08em; cursor: pointer;
+  color: #0b111a; background: #f8fafc; transition: transform 0.1s ease;
+}
+.start-btn:active { transform: scale(0.98); }
+.lobby-note { font-size: 10px; opacity: 0.65; line-height: 1.35; margin-top: 7px; }
+
+/* HUD Container */
+.hud { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+.hud button { pointer-events: auto; cursor: pointer; font-family: inherit; }
