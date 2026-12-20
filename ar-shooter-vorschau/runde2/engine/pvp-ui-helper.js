@@ -56,10 +56,7 @@ export function bindPvPUI(game, els) {
           '<div class="ar-player-box">' +
             '<span class="ar-bracket tl"></span><span class="ar-bracket tr"></span>' +
             '<span class="ar-bracket bl"></span><span class="ar-bracket br"></span>' +
-            '<svg class="ar-player-sil" viewBox="0 0 36 68" fill="currentColor">' +
-              '<circle cx="18" cy="10" r="7"/>' +
-              '<path d="M7 23c0-3 3-5 11-5s11 2 11 5l2 18h-5l-1 24h-5l-2-16-2 16h-5l-1-24H5l2-18z"/>' +
-            '</svg>' +
+
           '</div>';
         el.addEventListener('pointerdown', (ev) => {
           ev.stopPropagation();
@@ -158,6 +155,7 @@ export function bindPvPUI(game, els) {
       }
     },
     onDroneStateChange(active, targetName) {
+      document.body.classList.toggle('drone-mode', active);
       if (droneOverlay) droneOverlay.classList.toggle('active', active);
       if (droneTargetLabel) droneTargetLabel.textContent = 'SPECTATE: ' + targetName.toUpperCase();
       if (videoEl) {

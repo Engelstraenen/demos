@@ -208,6 +208,11 @@ game = initPvPARShooter({
   shieldReflects: true,
   grenadeType: 'frag',
   droneModeStyle: 'tactical',
+  initialPlayers: [
+    { id: 'p1', name: 'Lukas', dist: 6.4, hp: 100, maxHp: 100, x: 0.27, y: 0.56, vx: 0.002, team: 'enemy' },
+    { id: 'p2', name: 'Tobi', dist: 11.2, hp: 100, maxHp: 100, x: 0.43, y: 0.49, vx: -0.002, team: 'enemy' },
+    { id: 'p3', name: 'Mira', dist: 8.5, hp: 100, maxHp: 100, x: 0.54, y: 0.67, vx: 0.0015, team: 'enemy' }
+  ],
   ...ui,
   onPlayersUpdate: (pl, ex) => {
     uiWithGame?.onPlayersUpdate(pl, ex);

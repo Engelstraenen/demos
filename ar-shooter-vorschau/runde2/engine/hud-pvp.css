@@ -49,7 +49,7 @@ html, body {
 #playersLayer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 .ar-player {
   position: absolute; transform: translate(-50%, -50%);
-  width: 96px; height: 126px; pointer-events: auto; cursor: crosshair;
+  width: 84px; height: 112px; pointer-events: auto; cursor: crosshair;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
   transition: opacity 0.2s ease;
 }
@@ -67,8 +67,8 @@ html, body {
 }
 .ar-player-hp-fill { height: 100%; background: #ef4444; transition: width 0.15s ease; }
 .ar-player-box {
-  position: relative; width: 72px; height: 92px;
-  border-radius: 6px; background: rgba(239, 68, 68, 0.05);
+  position: relative; width: 58px; height: 80px;
+  border-radius: 4px; background: transparent;
 }
 .ar-player-box::before, .ar-player-box::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -115,11 +115,11 @@ html, body {
   border-radius: 8px; pointer-events: none;
 }
 .drone-top-bar {
-  position: absolute; top: 48px; left: 50%; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 12px; padding: 6px 14px;
-  border-radius: 999px; background: rgba(8, 14, 22, 0.85);
-  border: 1px solid rgba(56, 189, 248, 0.5); font-size: 11px; font-weight: 700;
-  letter-spacing: 0.08em; color: #bae6fd; pointer-events: auto;
+  position: absolute; top: 46px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; padding: 5px 14px;
+  border-radius: 999px; background: rgba(8, 14, 22, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.5); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.07em; color: #bae6fd; pointer-events: auto; white-space: nowrap;
 }
 .drone-controls {
   position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%);
@@ -156,7 +156,7 @@ html, body {
   color: #e2e8f0; backdrop-filter: blur(6px);
 }
 #toast {
-  position: absolute; top: 50px; left: 50%; transform: translateX(-50%);
+  position: absolute; top: 82px; left: 50%; transform: translateX(-50%);
   z-index: 11; padding: 5px 12px; border-radius: 999px;
   background: rgba(10, 14, 20, 0.85); border: 1px solid rgba(255,255,255,0.22);
   font-size: 11px; font-weight: 700; letter-spacing: 0.06em; opacity: 0;
@@ -225,3 +225,5 @@ html, body {
 /* HUD Container */
 .hud { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
 .hud button { pointer-events: auto; cursor: pointer; font-family: inherit; }
+
+body.drone-mode .weapon-dock, body.drone-mode .wp-strip, body.drone-mode .wp-bar { opacity: 0; pointer-events: none; }

@@ -18,3 +18,8 @@ Alle eingesetzten 3D-Modelle und Raumfotos stehen unter freien, kommerziell nutz
 
 ## Bibliothek
 - **Three.js** (`vendor/three.module.min.js`, `vendor/GLTFLoader.js`): **MIT**.
+
+## Kamera-Stand-in Fotos für die Vorschau-Screenshots (Wikimedia Commons)
+- **V1 (Innenhof Berlin):** *Innenhof Hauptgebäude Humboldt-Universität zu Berlin* – Foto: Jens Cederskjold, Lizenz: CC BY-SA 2.0 (Wikimedia Commons).
+- **V2 (Park):** *Walking through an Inner Block Park on the West Baltimore Squares Spring Walk* – Foto: Friends of West Baltimore Squares, Lizenz: CC BY-SA 2.0 (Wikimedia Commons).
+- **V3 (Unterführung Berlin):** *Pedestrian tunnel, Lichtenberg station, Berlin 2025-04-13* – Foto: Roy Zuo, Lizenz: CC BY-SA 4.0 (Wikimedia Commons).
