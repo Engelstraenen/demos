@@ -1,191 +1,367 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vasco Motor · Rectificado de motores en Bizkaia desde 1973</title>
-<meta name="description" content="Vasco Motor: rectificado de motores, laboratorio diésel, laboratorio de turbos, recambios y coche taller. Alonsotegi (Bizkaia), desde 1973.">
-<meta name="theme-color" content="#23272d">
-<link rel="preload" href="assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/echt-halle-hell-sauber.jpg" as="image">
-<link rel="stylesheet" href="assets/css/style.css">
-<script>document.documentElement.classList.add('js')</script>
+<meta name="robots" content="noindex, nofollow">
+<title>Vasco Motor, S.A. · Rectificados de motores desde 1973 · Alonsotegi (Bizkaia)</title>
+<meta name="description" content="Rectificado de motor, laboratorio diesel, laboratorio turbos, recambios de motor y salidas coche taller. Parque empresarial Arbuio, Pabellón 30, Alonsotegi (Bizkaia).">
+<meta name="theme-color" content="#252c39">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-mobil-poster.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-desktop-poster.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
+<script>document.documentElement.classList.add('js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('rm')}</script>
 </head>
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<a class="skip" href="#contenido">Ir al contenido</a>
-
-<header class="head" id="top">
-  <a class="head__logo" href="#top" aria-label="Vasco Motor – inicio">
-    <img data-px-logo="original" src="assets/img/logo-original.png" alt="Vasco Motor" width="193" height="113">
+<header class="top" id="top-bar">
+  <a class="top__logo" href="#inicio" aria-label="Vasco Motor, S.A. – inicio">
+    <img data-px-logo="original" src="assets/img/logo-original.png" width="193" height="113" alt="Vasco Motor S.A.">
   </a>
-  <nav class="head__nav" id="menu" aria-label="Principal">
-    <a href="#servicios">Servicios</a>
-    <a href="#taller">Desde 1973</a>
-    <a href="#taller-recogida">Recogida</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
-  <button class="head__burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menú</span></button>
+  <div class="top__actions">
+    <a class="btn btn--rojo top__call" href="tel:+34944438241"><span class="top__call-k">Llamar</span> <span class="top__call-n">94 443 82 41</span></a>
+    <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="top__menu-l">Menú</span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
+  </div>
 </header>
+
+<nav class="menu" id="menu" aria-label="Menú principal" hidden>
+  <ol class="menu__list">
+    <li><a href="#diesel"><span>01</span>Laboratorio diesel</a></li>
+    <li><a href="#rectificado"><span>02</span>Rectificado de motor</a></li>
+    <li><a href="#turbos"><span>03</span>Laboratorio turbos</a></li>
+    <li><a href="#recambios"><span>04</span>Recambios de motor</a></li>
+    <li><a href="#consulta"><span>05</span>Tu consulta</a></li>
+    <li><a href="#coche-taller"><span>06</span>Salidas coche taller</a></li>
+    <li><a href="#contacto"><span>07</span>Contacto</a></li>
+  </ol>
+  <div class="menu__foot">
+    <a href="tel:+34944438241" class="btn btn--rojo">Llamar · 94 443 82 41</a>
+    <a href="mailto:info@vascomotor.com" class="menu__mail">info@vascomotor.com</a>
+    <a href="https://vascomotor.com/trabaja-con-nosotros/" class="menu__mail" rel="noopener">Trabaja con nosotros</a>
+  </div>
+</nav>
+
+<nav class="pleuel" aria-label="Capítulos">
+  <span class="pleuel__c pleuel__c--g" aria-hidden="true"></span>
+  <span class="pleuel__rod" aria-hidden="true"><span class="pleuel__dot"></span></span>
+  <span class="pleuel__c pleuel__c--r" aria-hidden="true"></span>
+  <ol class="pleuel__stops">
+    <li><a href="#diesel" data-stop="diesel"><span>Diesel</span></a></li>
+    <li><a href="#rectificado" data-stop="rectificado"><span>Bloque</span></a></li>
+    <li><a href="#turbos" data-stop="turbos"><span>Turbos</span></a></li>
+    <li><a href="#recambios" data-stop="recambios"><span>Recambios</span></a></li>
+    <li><a href="#coche-taller" data-stop="coche-taller"><span>Coche taller</span></a></li>
+    <li><a href="#contacto" data-stop="contacto"><span>Contacto</span></a></li>
+  </ol>
+</nav>
 
 <main id="contenido">
 
-  <section class="hero" aria-labelledby="hero-titulo">
-    <img class="hero__img" src="assets/img/echt-halle-hell-sauber.jpg" alt="Nave de Vasco Motor en Alonsotegi con el rótulo de la empresa y la furgoneta propia delante" width="937" height="642" fetchpriority="high">
-    <div class="hero__calm" aria-hidden="true"></div>
-    <div class="hero__shade" aria-hidden="true"></div>
-    <div class="hero__copy">
-      <h1 id="hero-titulo" class="hero__title"><span class="l">Motores rectificados</span> <span class="l">desde 1973.</span></h1>
-      <p class="hero__lead">Culatas, bloques y cigüeñales en Alonsotegi (Bizkaia). Recogida y entrega diaria.</p>
-      <div class="hero__cta">
-        <a class="call" href="tel:+34944436976" aria-label="Llamar al 94 443 69 76">
-          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-          <span class="call__txt"><span class="call__label">Llamar al taller</span><span class="call__num">94 443 69 76</span></span>
-        </a>
+<!-- K1 · Taller -->
+<section class="hero" id="inicio" aria-label="Vasco Motor, S.A.">
+  <div class="hero__media">
+    <picture>
+      <source media="(max-width: 767px)" srcset="assets/img/hero-mobil-poster.webp" type="image/webp">
+      <source media="(max-width: 767px)" srcset="assets/img/hero-mobil-poster.jpg">
+      <source srcset="assets/img/hero-desktop-poster.webp" type="image/webp">
+      <img class="hero__poster" src="assets/img/hero-desktop-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+    </picture>
+    <video class="hero__video" muted playsinline loop autoplay preload="auto" aria-hidden="true"></video>
+    <div class="hero__shade"></div>
+  </div>
+  <div class="hero__content">
+    <p class="kicker">Vasco Motor, S.A. · Alonsotegi (Bizkaia)</p>
+    <h1 class="hero__title"><span class="ln"><span>Rectificados</span></span> <span class="ln"><span>de motores</span></span> <span class="ln"><span>desde 1973.</span></span></h1>
+    <p class="hero__lead">Motores, culatas, turbos e inyección. Rectificado, laboratorio y recambios, con recogida y entrega diaria en vehículos propios.</p>
+    <div class="hero__cta">
+      <a class="btn btn--rojo btn--l" href="tel:+34944438241">Llamar · 94 443 82 41</a>
+      <a class="btn btn--line btn--l" href="#consulta">Preparar consulta</a>
+    </div>
+  </div>
+  <p class="hero__scroll" aria-hidden="true"><span></span>Scroll<i class="hero__scroll-x">&nbsp;· el taller por dentro</i></p>
+  <button class="playpause" type="button" aria-label="Pausar el vídeo" data-state="play"><span class="i-pause" aria-hidden="true"></span><span class="i-play" aria-hidden="true"></span></button>
+</section>
+
+<!-- K2 · Laboratorio diesel -->
+<section class="scene scene--diesel" id="diesel" aria-labelledby="h-diesel">
+  <div class="stage">
+    <div class="layer layer--cam" aria-hidden="true">
+      <img class="cam" src="assets/img/labor-alpha.webp" alt="" width="3402" height="2256" decoding="async">
+    </div>
+    <div class="iris" aria-hidden="true"><img class="cam cam--iris" src="assets/img/bloque.webp" alt="" width="3402" height="2256" decoding="async"></div>
+    <svg class="ring" aria-hidden="true"><circle class="ring__c" pathLength="1"></circle></svg>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="panel">
+      <p class="kicker"><span class="kicker__n">01</span> · Laboratorio diesel</p>
+      <h2 id="h-diesel" class="h2">Inyectores y bombas, al banco de pruebas.</h2>
+      <p class="lead">Realizamos la comprobación, calibración y reparación de todo tipo de inyectores y bombas.</p>
+      <div class="swap">
+        <ol class="steps">
+          <li class="step sw"><span class="step__n">01</span><span class="step__t">Verificar el correcto funcionamiento de cada componente.</span><span class="step__l"></span></li>
+          <li class="step sw"><span class="step__n">02</span><span class="step__t">Detectar posibles averías.</span><span class="step__l"></span></li>
+          <li class="step sw"><span class="step__n">03</span><span class="step__t">Reparar o ajustar con la máxima precisión.</span><span class="step__l"></span></li>
+        </ol>
+        <div class="sw sw-cta">
+          <p class="closing">Para un rendimiento óptimo del sistema de inyección: más eficiencia, menos consumo de combustible, más fiabilidad y durabilidad.</p>
+          <a class="btn btn--ink" href="#consulta" data-pieza="Inyectores y bombas">Consultar inyección</a>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="strip" id="servicios" aria-labelledby="servicios-titulo">
-    <div class="strip__head">
-      <h2 id="servicios-titulo" class="h2" data-reveal>Pieza<br>a pieza.</h2>
-      <p class="strip__intro" data-reveal>Culatas, bloques, cigüeñales, turbos e inyección: todo pasa por nuestro taller y laboratorios en Alonsotegi.</p>
+<!-- K3 · Rectificado de motor -->
+<section class="scene scene--bloque" id="rectificado" aria-labelledby="h-bloque">
+  <div class="stage">
+    <div class="layer layer--cam" aria-hidden="true">
+      <img class="cam" src="assets/img/bloque.webp" alt="" width="3402" height="2256" decoding="async">
     </div>
-
-    <figure class="shot shot--block" data-reveal>
-      <div class="plate plate--light">
-        <img class="mul" src="assets/img/echt-motorblock-teile.jpg" alt="Bloques de motor con la distribución montada en el taller de Vasco Motor" width="1701" height="1130" loading="lazy">
+    <svg class="ring" aria-hidden="true"><circle class="ring__c" pathLength="1"></circle></svg>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="panel">
+      <p class="kicker"><span class="kicker__n">02</span> · Rectificado de motor</p>
+      <h2 id="h-bloque" class="h2">Cilindro a cilindro.</h2>
+      <div class="hojamat">
+      <div class="hoja">
+        <p class="hoja__head"><span>Hoja de trabajo</span> Los trabajos en la reparación de motores incluyen:</p>
+        <div class="hoja__win">
+          <ol class="hoja__list">
+            <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span><span class="hoja__n">01</span>Rectificación de cilindros</li>
+            <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span><span class="hoja__n">02</span>Rectificación de cigüeñal</li>
+            <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span><span class="hoja__n">03</span>Rectificación de base de bloque</li>
+            <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span><span class="hoja__n">04</span>Verificación de bielas</li>
+            <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span><span class="hoja__n">05</span>Alineación de bielas y montaje de pistones</li>
+            <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span><span class="hoja__n">06</span>Verificación de bancada</li>
+            <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span><span class="hoja__n">07</span>Comprobación a presión de culata</li>
+            <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span><span class="hoja__n">08</span>Rectificación de base de culata</li>
+            <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span><span class="hoja__n">09</span>Rectificación de válvulas</li>
+            <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span><span class="hoja__n">10</span>Rectificación de asiento de válvulas</li>
+            <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span><span class="hoja__n">11</span>Cambio de guía de válvulas</li>
+            <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span><span class="hoja__n">12</span>Reglaje de válvulas</li>
+          </ol>
+        </div>
       </div>
-      <figcaption>
-        <h3>Rectificado de bloques y culatas</h3>
-        <p>Cilindros, cigüeñal, bancada, válvulas.</p>
-      </figcaption>
-    </figure>
-
-    <div class="shot-row">
-      <figure class="shot shot--turbo" data-reveal>
-        <div class="plate plate--dark">
-          <img src="assets/img/echt-turbos.png" alt="Turbos revisados en el laboratorio de turbos de Vasco Motor" width="1700" height="1130" loading="lazy">
-        </div>
-        <figcaption>
-          <h3>Turbos</h3>
-          <p>Verificar, regular, reparar. También turbos nuevos.</p>
-        </figcaption>
-      </figure>
-
-      <figure class="shot shot--diesel" data-reveal>
-        <div class="plate plate--light">
-          <img class="mul" src="assets/img/echt-diesel-labor-maschinen.jpg" alt="Bancos de pruebas para inyectores y bombas en el laboratorio diésel de Vasco Motor" width="1024" height="690" loading="lazy">
-        </div>
-        <figcaption>
-          <h3>Laboratorio diésel</h3>
-          <p>Inyectores y bombas en banco de pruebas.</p>
-        </figcaption>
-      </figure>
+      <div class="mat">
+        <p class="mat__head">Y los materiales sustituidos son:</p>
+        <p class="mat__row"><span>Pistones</span><span>Juego de casquillos de biela, bancada y axiales</span><span>Juego de juntas de motor</span><span>Retenes de motor</span><span>Refrigerador de aceite</span><span>Kit de distribución</span><span>Bomba de agua</span></p>
+      </div>
+      </div>
+      <a class="btn btn--ink" href="#consulta" data-pieza="Motor completo">Pedir presupuesto de rectificado</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="year" id="taller" aria-labelledby="year-titulo">
-    <h2 id="year-titulo" class="year__title" data-reveal><span class="year__pre">Desde</span><span class="year__num">1973</span></h2>
-    <div class="scale" aria-hidden="true">
-      <div class="scale__track"></div>
-      <i class="scale__index"></i>
+<!-- K4 · Laboratorio turbos -->
+<section class="scene scene--turbos" id="turbos" aria-labelledby="h-turbos">
+  <div class="stage">
+    <div class="flood" aria-hidden="true">
+      <div class="frame" aria-hidden="true"></div>
+      <img class="turbo" data-t="0" src="assets/img/turbo-1.webp" alt="" width="769" height="908" decoding="async">
+      <img class="turbo" data-t="1" src="assets/img/turbo-2.webp" alt="" width="967" height="931" decoding="async">
+      <img class="turbo" data-t="2" src="assets/img/turbo-3.webp" alt="" width="862" height="787" decoding="async">
     </div>
-    <div class="year__body">
-      <p class="year__text" data-reveal>Especializados en rectificado de motores desde 1973, para automoción y el ámbito marino e industrial.</p>
-      <ul class="extras" id="taller-recogida">
-        <li data-reveal><h3>Recogida y entrega</h3><p>Con vehículos propios, cada día.</p></li>
-        <li data-reveal><h3>Coche taller</h3><p>Calentadores, inyectores y tornillos gripados, en tu taller.</p></li>
-        <li data-reveal><h3>Recambios</h3><p>Pistones, segmentos, válvulas, juntas.</p></li>
+    <div class="panel">
+      <p class="kicker"><span class="kicker__n">03</span> · Laboratorio turbos</p>
+      <h2 id="h-turbos" class="verbs"><span class="verb">Verificar.</span> <span class="verb">Regular.</span> <span class="verb">Reparar.</span></h2>
+      <p class="lead">En nuestro laboratorio especializado contamos con la maquinaria y la tecnología necesarias para verificar, regular y reparar turbos de forma precisa y eficiente.</p>
+      <p class="also">Además: venta de turbos nuevos y <em>recambios</em> de primeras marcas.</p>
+      <a class="btn btn--line" href="#consulta" data-pieza="Turbo">Consultar un turbo</a>
+    </div>
+    <div class="wipe" aria-hidden="true">
+      <p class="wipe__t">turbos nuevos y <span class="wipe__w">recambios</span> de primeras marcas</p>
+    </div>
+    <span class="wipe__line" aria-hidden="true"></span>
+  </div>
+</section>
+
+<!-- K5 · Recambios de motor -->
+<section class="scene scene--recambios" id="recambios" aria-labelledby="h-recambios">
+  <div class="stage">
+    <div class="rec__head">
+      <p class="kicker"><span class="kicker__n">04</span> · Recambios de motor</p>
+      <h2 id="h-recambios" class="h2">Recambios para todas las marcas.</h2>
+      <ul class="tags" aria-label="Sectores">
+        <li>Automoción</li><li>Marino</li><li>Industrial</li>
       </ul>
+      <p class="lead">Suministramos componentes de la máxima calidad.</p>
     </div>
-  </section>
+    <div class="rail">
+      <ol class="rail__row">
+        <li class="word"><span class="word__n">01</span><span class="word__t">Pistones</span></li>
+        <li class="word"><span class="word__n">02</span><span class="word__t">Segmentos</span></li>
+        <li class="word"><span class="word__n">03</span><span class="word__t">Cojinetes de cigüeñal</span></li>
+        <li class="word"><span class="word__n">04</span><span class="word__t">Válvulas</span></li>
+        <li class="word"><span class="word__n">05</span><span class="word__t">Guías</span></li>
+        <li class="word"><span class="word__n">06</span><span class="word__t">Árboles de levas</span></li>
+        <li class="word"><span class="word__n">07</span><span class="word__t">Taqués</span></li>
+        <li class="word"><span class="word__n">08</span><span class="word__t">Juntas de motor</span></li>
+        <li class="word"><span class="word__n">09</span><span class="word__t">Junta de culata</span></li>
+        <li class="word"><span class="word__n">10</span><span class="word__t">Tornillos de culata</span></li>
+      </ol>
+    </div>
+    <div class="rec__foot"><a class="btn btn--ink" href="#consulta" data-pieza="Recambios">Pedir un recambio</a></div>
+  </div>
+</section>
 
-  <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
-    <div class="contact__intro">
-      <h2 id="contacto-titulo" class="h2" data-reveal>Cuéntanos<br>qué motor es.</h2>
-      <p class="contact__lead" data-reveal>Llámanos o escríbenos a info@vascomotor.com.</p>
-      <ul class="contact__ways" data-reveal>
-        <li><a href="tel:+34944436976">94 443 69 76</a></li>
-        <li><a href="tel:+34944438241">94 443 82 41</a></li>
-        <li><a class="wa" href="https://wa.me/34652778609">WhatsApp 652 778 609</a></li>
-        <li><a class="mail" href="mailto:info@vascomotor.com">info@vascomotor.com</a></li>
-      </ul>
-      <dl class="contact__facts" data-reveal>
-        <div><dt>Dónde</dt><dd>Parque empresarial Arbuio, Pabellón 30<br>48810 Alonsotegi (Bizkaia)</dd></div>
-        <div><dt>Lunes a jueves</dt><dd>9:00–13:30 y 15:00–18:00</dd></div>
-        <div><dt>Viernes · julio y agosto</dt><dd>8:00–15:30</dd></div>
-      </dl>
+<!-- K6 · ¿Qué pieza es? -->
+<section class="consulta" id="consulta" aria-labelledby="h-consulta">
+  <div class="wrap">
+    <header class="consulta__head">
+      <p class="kicker"><span class="kicker__n">05</span> · Tu consulta</p>
+      <h2 id="h-consulta" class="h2">¿Qué pieza es?</h2>
+      <p class="lead">Elige la pieza y cómo nos llega. Te enseñamos qué hacemos con ella y dejamos la consulta preparada.</p>
+    </header>
+    <div class="consulta__grid">
+      <div class="pick">
+        <div class="pick__step">
+          <p class="pick__label" id="lab-pieza"><span class="dot dot--g">1</span> La pieza</p>
+          <div class="chips" role="radiogroup" aria-labelledby="lab-pieza" data-group="pieza">
+            <button type="button" class="chip" role="radio" aria-checked="false" data-v="Motor completo">Motor completo</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-v="Culata">Culata</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-v="Inyectores y bombas">Inyectores y bombas</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-v="Turbo">Turbo</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-v="Recambios">Recambios</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-v="Pieza gripada en mis instalaciones">Pieza gripada en mis instalaciones</button>
+          </div>
+        </div>
+        <span class="pick__rod" aria-hidden="true"></span>
+        <div class="pick__step">
+          <p class="pick__label" id="lab-camino"><span class="dot dot--r">2</span> Cómo nos llega</p>
+          <div class="chips chips--3" role="radiogroup" aria-labelledby="lab-camino" data-group="camino">
+            <button type="button" class="chip" role="radio" aria-checked="false" data-v="Recogedla vosotros">Recogedla vosotros</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-v="La llevo al taller">La llevo al taller</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-v="Venid con el coche taller">Venid con el coche taller</button>
+          </div>
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <p class="result__k">Lo que hacemos:</p>
+        <p class="result__empty">Elige una pieza para ver los trabajos.</p>
+        <ul class="result__list"></ul>
+        <p class="result__way"></p>
+        <p class="result__sum"></p>
+        <button type="button" class="btn btn--rojo btn--l result__go" disabled>Pasar a la consulta</button>
+      </div>
     </div>
-    <form class="form" action="mailto:info@vascomotor.com" method="post" enctype="text/plain" data-reveal>
-      <label><span>Nombre</span><input name="nombre" type="text" autocomplete="name" required></label>
-      <label><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" required></label>
-      <label class="form__wide"><span>E-mail</span><input name="email" type="email" autocomplete="email"></label>
-      <label class="form__wide"><span>Consulta</span><textarea name="consulta" rows="4" required placeholder="Ej.: motor diésel 2.0, pérdida de compresión"></textarea></label>
-      <button class="call call--submit" type="submit"><span>Enviar consulta</span></button>
-      <p class="form__alt">¿Prefieres hablar? <a href="tel:+34944436976">Llámanos</a> o escribe a <a href="mailto:info@vascomotor.com">info@vascomotor.com</a>.</p>
-    </form>
-  </section>
+    <span class="consulta__lane" aria-hidden="true"></span>
+  </div>
+</section>
+
+<!-- K7 · Salidas coche taller -->
+<section class="taller" id="coche-taller" aria-labelledby="h-taller">
+  <div class="taller__photo" aria-hidden="true">
+    <picture><source media="(max-width: 767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="assets/img/fassade-alpha.webp" alt="" width="1600" height="1752" decoding="async"></picture>
+    <span class="taller__dim"></span>
+  </div>
+  <div class="taller__panel">
+    <p class="kicker"><span class="kicker__n">06</span> · Salidas coche taller</p>
+    <h2 id="h-taller" class="h2">Si la pieza no puede venir, vamos nosotros.</h2>
+    <p class="lead">Contamos con un completo servicio de coche taller que nos permite desplazarnos hasta sus instalaciones para realizar reparaciones especializadas, evitando desplazamientos innecesarios de su vehículo o maquinaria.</p>
+    <p class="taller__sub">Estamos especializados en:</p>
+    <ol class="board">
+      <li><span>01</span>Extracción de calentadores gripados o rotos</li>
+      <li><span>02</span>Extracción de inyectores gripados</li>
+      <li><span>03</span>Extracción de tornillos rotos</li>
+      <li><span>04</span>Reparación de roscas</li>
+    </ol>
+    <p class="taller__note">Disponemos de vehículos propios de reparto para la entrega y recogida diaria.</p>
+    <a class="btn btn--rojo" href="#consulta" data-pieza="Pieza gripada en mis instalaciones" data-camino="Venid con el coche taller">Pedir el coche taller</a>
+  </div>
+</section>
+
+<!-- K8 · Contacto -->
+<section class="contacto" id="contacto" aria-labelledby="h-contacto">
+  <div class="wrap">
+    <p class="kicker"><span class="kicker__n">07</span> · Contacto</p>
+    <h2 id="h-contacto" class="h2">Parque empresarial Arbuio, Pabellón 30.</h2>
+    <div class="contacto__grid">
+      <div class="contacto__left">
+        <div class="duo">
+          <a class="disc disc--r" href="tel:+34944438241"><span class="disc__ring" aria-hidden="true"></span><span class="disc__k">Llamar</span><span class="disc__n">94 443 82 41</span></a>
+          <span class="duo__rod" aria-hidden="true"></span>
+          <a class="disc disc--g" href="https://wa.me/34652778609" rel="noopener"><span class="disc__ring" aria-hidden="true"></span><span class="disc__k">WhatsApp</span><span class="disc__n">652 778 609</span></a>
+        </div>
+        <address class="addr">
+          <p>Parque empresarial Arbuio, Pabellón 30<br>Alonsotegi – 48810 (Bizkaia)</p>
+          <p>Tlf.: <a href="tel:+34944438241">94 443 82 41</a> / <a href="tel:+34944436976">94 443 69 76</a></p>
+          <p>Email: <a href="mailto:info@vascomotor.com">info@vascomotor.com</a></p>
+        </address>
+        <div class="horario">
+          <p class="horario__k">Horario</p>
+          <table>
+            <tbody>
+              <tr data-h="lj"><th scope="row">Lunes a Jueves</th><td>De 9:00 a 13:30 y de 15:00 a 18:00</td></tr>
+              <tr data-h="v"><th scope="row">Viernes</th><td>De 8:00 a 15:30</td></tr>
+              <tr data-h="ja"><th scope="row">Julio y Agosto</th><td>De 8:00 a 15:30</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="trabaja"><a href="https://vascomotor.com/trabaja-con-nosotros/" rel="noopener">Trabaja con nosotros <span aria-hidden="true">→</span></a></p>
+      </div>
+      <form class="form" id="form" novalidate>
+        <p class="form__k">Cuéntanos qué necesitas</p>
+        <label class="field"><span>Nombre</span><input type="text" name="nombre" id="f-nombre" autocomplete="name" required></label>
+        <label class="field"><span>Teléfono</span><input type="tel" name="telefono" id="f-tel" autocomplete="tel" inputmode="tel"></label>
+        <label class="field"><span>Correo electrónico</span><input type="email" name="email" id="f-mail" autocomplete="email"></label>
+        <label class="field"><span>¿Qué necesitas?</span><textarea name="mensaje" id="f-msg" rows="4" required></textarea></label>
+        <p class="form__err" role="alert"></p>
+        <div class="form__row">
+          <button type="submit" class="btn btn--rojo btn--l">Enviar consulta</button>
+          <a class="form__tel" href="tel:+34944438241">o llama al 94 443 82 41</a>
+        </div>
+        <p class="form__small">Se abrirá tu programa de correo con el mensaje listo para info@vascomotor.com. <a href="mailto:info@vascomotor.com">Escribir un email</a></p>
+      </form>
+    </div>
+  </div>
+  <div class="opiniones">
+    <div class="wrap opiniones__in">
+      <p class="opiniones__k">Opiniones</p>
+      <a class="btn btn--line" href="https://www.google.com/search?q=Vasco+Motor+Bilbao+Bewertungen" rel="noopener">Ver opiniones en Google</a>
+    </div>
+  </div>
+</section>
 
 </main>
 
-<!-- PX-BAUSTEINE-START -->
-<style>
-/* PROJEKT EX Pflichtbausteine */
-.px-block{padding:56px 20px;font:inherit}.px-wrap{max-width:1080px;margin:0 auto}.px-block h2{font-size:clamp(26px,4vw,38px);margin:0 0 18px}
-.px-karte{border:1px solid rgba(127,127,127,.28);border-radius:16px;padding:20px;margin:0 0 14px}
-.px-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;margin:6px 8px 0 0;color:inherit}
-.px-btn--voll{background:#08b808;color:#fff;border-color:#08b808}
-.px-form{display:grid;gap:12px;max-width:640px}.px-form label{font-weight:600;font-size:15px}.px-form input,.px-form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid rgba(127,127,127,.45);border-radius:10px;font:inherit;background:transparent;color:inherit}
-.px-hinweis{font-size:14px;opacity:.85;margin:10px 0 0}.px-klein{font-size:13px;opacity:.75}.px-sterne{font-weight:700;font-size:20px}
-</style>
-<section class="px-block" id="px-bewertungen" data-px="bewertungen"><div class="px-wrap"><h2>Opiniones</h2><a class="px-btn px-btn--voll" data-px="google-bewertungen" href="https://www.google.com/search?q=Vasco+Motor+Bilbao+Bewertungen" target="_blank" rel="noopener">Ver opiniones en Google</a></div></section>
-<section class="px-block" id="px-jobs" data-px="jobs"><div class="px-wrap"><h2>Empleo y candidaturas</h2><p>¿Quiere trabajar en Vasco Motor? Envíenos su candidatura.</p><a class="px-btn px-btn--voll" href="mailto:info@vascomotor.com?subject=Enviar+candidatura+por+correo">Enviar candidatura por correo</a><a class="px-btn" href="https://vascomotor.com/trabaja-con-nosotros/" target="_blank" rel="noopener">Ver ofertas</a></div></section>
-<script>
-(function(){var f=document.getElementById('px-kontakt-form');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
-var g=function(n){var x=f.querySelector('[name='+n+']');return x?x.value.trim():''};
-var body=f.getAttribute('data-l-name')+': '+g('name')+'\n'+f.getAttribute('data-l-tel')+': '+g('telefon')+'\n'+f.getAttribute('data-l-mail')+': '+g('email')+'\n\n'+g('anliegen');
-location.href='mailto:'+f.getAttribute('data-mail')+'?subject='+encodeURIComponent(f.getAttribute('data-betreff'))+'&body='+encodeURIComponent(body);});})();
-</script>
-<!-- PX-BAUSTEINE-ENDE -->
-<!-- PX-BAUSTEINE-START -->
-<style>
-/* PROJEKT EX Pflichtbausteine */
-.px-block{padding:56px 20px;font:inherit}.px-wrap{max-width:1080px;margin:0 auto}.px-block h2{font-size:clamp(26px,4vw,38px);margin:0 0 18px}
-.px-karte{border:1px solid rgba(127,127,127,.28);border-radius:16px;padding:20px;margin:0 0 14px}
-.px-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;margin:6px 8px 0 0;color:inherit}
-.px-btn--voll{background:#08b808;color:#fff;border-color:#08b808}
-.px-form{display:grid;gap:12px;max-width:640px}.px-form label{font-weight:600;font-size:15px}.px-form input,.px-form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid rgba(127,127,127,.45);border-radius:10px;font:inherit;background:transparent;color:inherit}
-.px-hinweis{font-size:14px;opacity:.85;margin:10px 0 0}.px-klein{font-size:13px;opacity:.75}.px-sterne{font-weight:700;font-size:20px}
-</style>
-<section class="px-block" id="px-bewertungen" data-px="bewertungen"><div class="px-wrap"><h2>Opiniones</h2><a class="px-btn px-btn--voll" data-px="google-bewertungen" href="https://www.google.com/search?q=Vasco+Motor+Bilbao+Bewertungen" target="_blank" rel="noopener">Ver opiniones en Google</a></div></section>
-<section class="px-block" id="px-jobs" data-px="jobs"><div class="px-wrap"><h2>Empleo y candidaturas</h2><p>¿Quiere trabajar en Vasco Motor? Envíenos su candidatura.</p><a class="px-btn px-btn--voll" href="mailto:info@vascomotor.com?subject=Enviar+candidatura+por+correo">Enviar candidatura por correo</a><a class="px-btn" href="https://vascomotor.com/trabaja-con-nosotros/" target="_blank" rel="noopener">Ver ofertas</a></div></section>
-<script>
-(function(){var f=document.getElementById('px-kontakt-form');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
-var g=function(n){var x=f.querySelector('[name='+n+']');return x?x.value.trim():''};
-var body=f.getAttribute('data-l-name')+': '+g('name')+'\n'+f.getAttribute('data-l-tel')+': '+g('telefon')+'\n'+f.getAttribute('data-l-mail')+': '+g('email')+'\n\n'+g('anliegen');
-location.href='mailto:'+f.getAttribute('data-mail')+'?subject='+encodeURIComponent(f.getAttribute('data-betreff'))+'&body='+encodeURIComponent(body);});})();
-</script>
-<!-- PX-BAUSTEINE-ENDE -->
 <footer class="foot">
-  <a class="foot__logo" href="#top"><img src="assets/img/logo-original.png" alt="Vasco Motor" width="193" height="113" loading="lazy"></a>
-  <p>Vasco Motor, S.A. · Rectificados de motores desde 1973<br>Parque empresarial Arbuio, Pabellón 30 · 48810 Alonsotegi (Bizkaia)</p>
-  <nav aria-label="Pie">
-    <a href="#servicios">Servicios</a>
-    <a href="#contacto">Contacto</a>
-    <a href="https://vascomotor.com/trabaja-con-nosotros/">Trabaja con nosotros</a>
-    <a href="#">Aviso legal</a>
-    <a href="#">Privacidad</a>
-  </nav>
+  <span class="foot__rod" aria-hidden="true"></span>
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <img src="assets/img/logo-original.png" width="193" height="113" alt="Vasco Motor S.A." loading="lazy">
+      <p>Empresa especializada en el rectificado de motores desde 1973</p>
+    </div>
+    <div>
+      <p class="foot__k">Contacto</p>
+      <p>Parque empresarial Arbuio, Pabellón 30<br>Alonsotegi – 48810 (Bizkaia)<br><a href="tel:+34944438241">94 443 82 41</a> / <a href="tel:+34944436976">94 443 69 76</a><br><a href="mailto:info@vascomotor.com">info@vascomotor.com</a></p>
+    </div>
+    <div>
+      <p class="foot__k">Nuestros servicios</p>
+      <ul>
+        <li><a href="#rectificado">Rectificado de motor</a></li>
+        <li><a href="#diesel">Laboratorio diesel</a></li>
+        <li><a href="#turbos">Laboratorio turbos</a></li>
+        <li><a href="#recambios">Recambios de motor</a></li>
+        <li><a href="#coche-taller">Salidas coche taller</a></li>
+        <li><a href="https://vascomotor.com/trabaja-con-nosotros/" rel="noopener">Trabaja con nosotros</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__legal">
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <span>Demo-Entwurf von PROJEKT EX (projektex.de)</span>
+  </div>
 </footer>
 
-<div class="callbar" aria-hidden="true">
-  <a class="callbar__call" href="tel:+34944436976" tabindex="-1">Llamar 94 443 69 76</a>
-  <a class="callbar__wa" href="https://wa.me/34652778609" tabindex="-1">WhatsApp</a>
+<div class="mbar" aria-hidden="true">
+  <a class="btn btn--rojo" href="tel:+34944438241" tabindex="-1">Llamar</a>
+  <a class="btn btn--line" href="#consulta" tabindex="-1">Consulta</a>
 </div>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/main.js?v=3"></script>
 </body>
 </html>

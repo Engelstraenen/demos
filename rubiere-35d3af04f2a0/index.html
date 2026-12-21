@@ -1,204 +1,299 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta name="robots" content="noindex,nofollow">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rubière Déménagement – Les Gentlemen du Déménagement · Saint-Étienne</title>
-  <meta name="description" content="Rubière, les Gentlemen du Déménagement. Agences à Saint-Étienne, Saint-Chamond, Roanne et Feurs. Devis de déménagement gratuit et sans engagement.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rubière Déménagement – Les Gentlemen du Déménagement · Saint-Etienne (Démo)</title>
+  <meta name="description" content="Rubière Déménagement, entreprise de déménagement. Nos agences sur Saint-Etienne, Saint-Chamond, Roanne et Feurs. Demandez votre devis de déménagement gratuitement et sans engagement.">
+  <meta name="theme-color" content="#282858">
   <link rel="preload" href="assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/echt-lkw-strasse.jpg" as="image" media="(min-width: 901px)">
-  <link rel="preload" href="assets/img/echt-lkw-stadt.jpg" as="image" media="(max-width: 900px)">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/hero-desktop-poster.webp" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero-mobil-poster.webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css?v=1">
+  <link rel="icon" href="data:,">
 </head>
 <body>
+<a class="skip" href="#etage">Aller au contenu</a>
 
-<a class="skip" href="#contenu">Aller au contenu</a>
-
-<header class="head" id="haut">
-  <div class="head__in">
-    <a class="head__logo" href="#haut" aria-label="Rubière Déménagement – accueil">
-      <img data-px-logo="original" src="assets/img/logo-original.png" alt="Rubière Déménagement" width="2111" height="525">
+<!-- ===== Kopfzeile ===== -->
+<header class="head" id="top">
+  <div class="head__pill">
+    <a class="head__logo" href="#top" aria-label="Rubière Déménagement – retour en haut">
+      <img data-px-logo="original" src="assets/img/logo-original.png" width="2111" height="525" alt="Rubière – Les Gentlemen du Déménagement">
     </a>
-    <nav class="nav" id="nav" aria-label="Navigation principale">
-      <a href="#savoir-faire">Savoir-faire</a>
-      <a href="#flotte">La flotte</a>
-      <a href="#agences">Agences</a>
-      <a href="#contact">Contact</a>
+    <nav class="head__nav" aria-label="Navigation principale">
+      <a href="#etage">À l'étage</a>
+      <a href="#descente">La descente</a>
+      <a href="#agences">Nos agences</a>
+      <a href="tel:+33477371950" class="head__tel">04 77 37 19 50</a>
+      <a href="#devis" class="btn btn--rouge btn--sm">Demandez votre devis</a>
     </nav>
-    <a class="head__call" href="tel:+33477371950"><span class="head__call-label">Saint-Étienne</span> 04 77 37 19 50</a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+    <button class="head__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
       <span></span><span></span>
     </button>
   </div>
 </header>
 
-<main id="contenu">
+<div class="menu" id="menu" hidden>
+  <nav class="menu__nav" aria-label="Menu mobile">
+    <a href="#etage"><span class="mono">02</span>À l'étage</a>
+    <a href="#descente"><span class="mono">03</span>La descente</a>
+    <a href="#gentlemen"><span class="mono">04</span>Les Gentlemen</a>
+    <a href="#route"><span class="mono">05</span>Sur la route</a>
+    <a href="#agences"><span class="mono">06</span>Nos agences</a>
+    <a href="#devis"><span class="mono">07</span>Votre devis</a>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--rouge" href="#devis">Demandez votre devis</a>
+    <a class="btn btn--line" href="tel:+33477371950">Appelez-nous au <span class="nw">04 77 37 19 50</span></a>
+  </div>
+</div>
 
-  <!-- 1 · Bühne -->
-  <section class="hero" aria-labelledby="hero-titre">
-    <div class="hero__media">
+<main>
+<!-- ===== K1 Le départ ===== -->
+<section class="hero" id="depart" aria-label="Le départ">
+  <div class="hero__media">
+    <picture>
+      <source media="(max-width: 767px)" srcset="assets/img/hero-mobil-poster.webp" type="image/webp">
+      <source media="(max-width: 767px)" srcset="assets/img/hero-mobil-poster.jpg">
+      <source srcset="assets/img/hero-desktop-poster.webp" type="image/webp">
+      <img class="hero__poster" src="assets/img/hero-desktop-poster.jpg" alt="Deux camions Rubière aux couleurs des Gentlemen du Déménagement" fetchpriority="high" width="1920" height="1080">
+    </picture>
+    <video class="hero__video" muted playsinline loop autoplay preload="auto" aria-hidden="true"
+      data-src-desktop="assets/video/hero-desktop.mp4" data-src-mobile="assets/video/hero-mobil.mp4"
+      data-poster-desktop="assets/img/hero-desktop-poster.jpg" data-poster-mobile="assets/img/hero-mobil-poster.jpg"></video>
+    <div class="hero__shade"></div>
+  </div>
+
+  <svg class="ruban ruban--hero" aria-hidden="true"><path class="ruban__path" pathLength="1" d=""/></svg>
+
+  <div class="hero__inner">
+    <p class="mono hero__label"><span class="count">01 / 07</span> Entreprise de déménagement</p>
+    <h1 class="hero__title">
+      <span class="line"><span>Besoin de</span></span>
+      <span class="line"><span>déménager</span></span>
+    </h1>
+    <p class="hero__sub">Demandez votre devis de déménagement gratuitement et sans engagement</p>
+    <div class="hero__cta">
+      <a class="btn btn--rouge" href="#devis">Demandez votre devis</a>
+      <a class="btn btn--glass" href="tel:+33477371950">Appelez-nous au 04 77 37 19 50</a>
+    </div>
+  </div>
+
+  <p class="mono hero__agences">Nos agences sur Saint-Etienne, Saint-Chamond, Roanne et Feurs</p>
+  <button class="hero__play" type="button" aria-label="Mettre la vidéo en pause" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-pause"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></g><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg>
+  </button>
+  <div class="hero__wipe" aria-hidden="true"></div>
+</section>
+
+<!-- ===== K2 À l'étage ===== -->
+<section class="track track--etage" id="etage" aria-labelledby="t-etage">
+  <div class="stage stage--etage">
+    <svg class="ruban ruban--etage" aria-hidden="true">
+      <path class="ruban__path r-main" pathLength="1" d=""/>
+      <path class="ruban__path r-branch" pathLength="1" d=""/>
+      <path class="ruban__path r-tie1" pathLength="1" d=""/>
+      <path class="ruban__path r-tie2" pathLength="1" d=""/>
+    </svg>
+    <div class="etage__text">
+      <p class="mono"><span class="count">02 / 07</span> À l'étage</p>
+      <h2 class="h2" id="t-etage">
+        <span class="line"><span>Déménagez</span></span>
+        <span class="line"><span>en toute</span></span>
+        <span class="line"><span>sérénité</span></span>
+      </h2>
+      <p class="lead">Faites confiance à l'entreprise <strong>RUBIERE</strong>.</p>
+    </div>
+    <figure class="etage__frame">
+      <div class="etage__door">
+        <img src="assets/img/echt-verpacken.jpg" width="1600" height="1284" alt="Un déménageur Rubière protège un lustre dans un cadre de transport" decoding="async">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== K3 La descente (Wow) ===== -->
+<section class="track track--descente" id="descente" aria-labelledby="t-descente">
+  <div class="stage stage--descente">
+    <div class="descente__cam">
+      <div class="descente__frame">
+        <img src="assets/img/echt-lkw-strasse.jpg" width="2500" height="1875" alt="Monte-charge déployé le long d'une façade, camion Rubière garé devant" decoding="async">
+        <svg class="descente__lines" viewBox="0 0 900 675" preserveAspectRatio="none" aria-hidden="true">
+          <path class="rail rail--l" pathLength="1" d="M547 58 L632 398"/>
+          <path class="rail rail--r" pathLength="1" d="M575 58 L673 398"/>
+          <path class="rail rail--m" pathLength="1" d="M632 398 Q652 404 673 398 L940 398"/>
+        </svg>
+      </div>
+    </div>
+    <div class="descente__veil" aria-hidden="true"></div>
+    <p class="mono descente__label"><span class="count">03 / 07</span> La descente</p>
+    <ol class="descente__stations" aria-label="Étapes">
+      <li class="is-on">L'étage</li>
+      <li>La façade</li>
+      <li>Le camion</li>
+    </ol>
+    <div class="descente__text">
+      <h2 class="h2" id="t-descente">
+        <span class="line"><span>De l'étage</span></span>
+        <span class="line"><span>au camion.</span></span>
+      </h2>
+      <a class="btn btn--rouge" href="#devis" data-prefill="Je souhaite être rappelé." data-mode="rappel">Être rappelé</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== K4 Les Gentlemen ===== -->
+<section class="track track--gentlemen" id="gentlemen" aria-labelledby="t-gentlemen">
+  <div class="stage stage--gentlemen">
+    <p class="mono gent__label"><span class="count">04 / 07</span> Les Gentlemen</p>
+    <h2 class="gent__words" id="t-gentlemen" aria-label="Les Gentlemen du Déménagement">
+      <span class="gent__row"><span class="w">Les</span> <span class="w">Gentlemen</span></span>
+      <span class="gent__row"><span class="w w--rouge">du</span> <span class="w">Déménagement</span></span>
+    </h2>
+    <svg class="ruban ruban--gent" aria-hidden="true"><path class="ruban__path" pathLength="1" d=""/></svg>
+    <div class="gent__band">
+      <img src="assets/img/echt-lkw-wohnhaus.jpg" width="2000" height="1500" alt="Camion Rubière « Les Gentlemen du Déménagement » devant une résidence, monte-charge déployé" decoding="async">
+      <div class="gent__night" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== K5 Sur la route ===== -->
+<section class="route" id="route" aria-labelledby="t-route">
+  <svg class="route__road" aria-hidden="true"><path class="road__solid" pathLength="1" d=""/><path class="road__dash" d=""/></svg>
+  <div class="route__head">
+    <p class="mono"><span class="count">05 / 07</span> Sur la route</p>
+    <h2 class="h2" id="t-route">
+      <span class="line"><span>Tout prend</span></span>
+      <span class="line"><span>la route.</span></span>
+    </h2>
+  </div>
+  <figure class="route__img route__img--a">
+    <div class="route__clip">
       <picture>
-        <source media="(max-width: 900px)" srcset="assets/img/echt-lkw-stadt.jpg" width="2500" height="1875">
-        <img src="assets/img/echt-lkw-strasse.jpg" alt="Camion Rubière et monte-meubles devant un immeuble à Saint-Étienne" width="2500" height="1875" fetchpriority="high">
+        <source media="(max-width: 767px)" srcset="assets/img/echt-lkw-fernverkehr.jpg">
+        <img src="assets/img/echt-lkw-stadt.jpg" width="2500" height="1875" alt="Camions Rubière prêts au départ" decoding="async">
       </picture>
     </div>
-    <div class="hero__shade" aria-hidden="true"></div>
-    <div class="hero__text">
-      <h1 class="hero__title" id="hero-titre">
-        <span class="line"><span>Les gentlemen</span></span>
-        <span class="line"><span>du déménagement.</span></span>
-      </h1>
-      <p class="hero__lead">Déménagez en toute sérénité – devis gratuit et sans engagement.</p>
-      <div class="hero__cta">
-        <a class="btn btn--red btn--lg" href="tel:+33477371950">Appeler le 04 77 37 19 50</a>
-        <a class="link-arrow" href="#contact">Demander un devis <span aria-hidden="true">→</span></a>
+    <figcaption class="mono">Départ</figcaption>
+  </figure>
+  <figure class="route__img route__img--b">
+    <div class="route__clip">
+      <img src="assets/img/echt-verladen.jpg" width="1200" height="964" alt="Chargement du camion par l'équipe Rubière" decoding="async">
+    </div>
+    <figcaption class="mono">Chargement</figcaption>
+  </figure>
+  <div class="route__cta">
+    <a class="btn btn--rouge" href="#devis">Demandez votre devis</a>
+  </div>
+</section>
+
+<!-- ===== K6 Nos agences ===== -->
+<section class="track track--agences" id="agences" aria-labelledby="t-agences">
+  <div class="stage stage--agences">
+    <div class="ag__intro">
+      <p class="mono"><span class="count">06 / 07</span> Nos agences</p>
+      <h2 class="h2 h2--md" id="t-agences">Nos agences sur Saint-Etienne, Saint-Chamond, Roanne et Feurs</h2>
+      <div class="ag__mode" role="radiogroup" aria-label="Votre demande">
+        <button type="button" role="radio" aria-checked="true" data-mode="devis">Demandez votre devis</button>
+        <button type="button" role="radio" aria-checked="false" data-mode="rappel">Être rappelé</button>
       </div>
+      <p class="ag__hint">Choisissez une agence&nbsp;: votre demande est préparée dans le formulaire.</p>
     </div>
-  </section>
+    <div class="ag__map">
+      <div class="ag__card"><img src="assets/img/logo-original.png" width="2111" height="525" alt="Rubière Déménagement"></div>
+      <svg class="ruban ruban--ag" aria-hidden="true"><path class="ag__track" d=""/><path class="ruban__path" pathLength="1" d=""/></svg>
+      <ol class="ag__stops">
+        <li><button type="button" class="stop" data-agence="Roanne"><span class="stop__dot"></span><span class="stop__name mono">Roanne</span><span class="stop__act" data-for="Roanne">Demander un devis à Roanne</span></button></li>
+        <li><button type="button" class="stop" data-agence="Feurs"><span class="stop__dot"></span><span class="stop__name mono">Feurs</span><span class="stop__act" data-for="Feurs">Demander un devis à Feurs</span></button></li>
+        <li><button type="button" class="stop" data-agence="Saint-Etienne"><span class="stop__dot"></span><span class="stop__name mono">Saint-Etienne</span><span class="stop__act" data-for="Saint-Etienne">Demander un devis à Saint-Etienne</span></button></li>
+        <li><button type="button" class="stop" data-agence="Saint-Chamond"><span class="stop__dot"></span><span class="stop__name mono">Saint-Chamond</span><span class="stop__act" data-for="Saint-Chamond">Demander un devis à Saint-Chamond</span></button></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-  <!-- 2 · Savoir-faire : die Leiter -->
-  <section class="craft" id="savoir-faire" aria-labelledby="craft-titre">
-    <div class="wrap">
-      <header class="craft__head reveal">
-        <h2 id="craft-titre" class="h2">De l’étage<br>jusqu’au camion.</h2>
-        <p class="lede">Faites confiance à l’entreprise Rubière pour votre déménagement.</p>
-      </header>
+<!-- ===== K7 Votre devis ===== -->
+<section class="devis" id="devis" aria-labelledby="t-devis">
+  <svg class="ruban ruban--devis" aria-hidden="true"><path class="ruban__path" pathLength="1" d=""/></svg>
+  <figure class="devis__img">
+    <img src="assets/img/echt-ausmessen.jpg" width="1200" height="964" alt="Mètre ruban et crayon pour préparer un devis" decoding="async">
+  </figure>
+  <div class="devis__body">
+    <p class="mono"><span class="count">07 / 07</span> Votre devis</p>
+    <h2 class="h2" id="t-devis">
+      <span class="line"><span>Demandez</span></span>
+      <span class="line"><span>votre devis</span></span>
+    </h2>
+    <p class="lead devis__sub">gratuitement et sans engagement</p>
 
-      <div class="ladder">
-        <div class="ladder__rail" aria-hidden="true"><span></span></div>
-
-        <article class="rung rung--a reveal">
-          <figure class="rung__img">
-            <img src="assets/img/echt-lkw-wohnhaus.jpg" alt="Monte-meubles Rubière déployé jusqu’aux étages d’une résidence" width="1000" height="750" loading="lazy">
-          </figure>
-          <div class="rung__text">
-            <h3 class="h3">Le monte-meubles</h3>
-            <p>Le mobilier descend le long de la façade, directement jusqu’au camion.</p>
-          </div>
-        </article>
-
-        <article class="rung rung--b reveal">
-          <figure class="rung__img">
-            <img src="assets/img/echt-verpacken.jpg" alt="Déménageur Rubière protégeant un lustre en cristal dans une structure de transport" width="800" height="642" loading="lazy">
-          </figure>
-          <div class="rung__text">
-            <h3 class="h3">Le garde-meubles</h3>
-            <p>Vos meubles peuvent rester en garde-meubles le temps qu’il faut.</p>
-          </div>
-        </article>
-
-        <article class="rung rung--c reveal">
-          <figure class="rung__img">
-            <img src="assets/img/echt-verladen.jpg" alt="Voiture chargée sur rampe dans un camion Rubière" width="600" height="482" loading="lazy">
-          </figure>
-          <div class="rung__text">
-            <h3 class="h3">Le véhicule aussi</h3>
-            <p>Votre voiture voyage dans le camion, avec le reste du déménagement.</p>
-          </div>
-        </article>
+    <form class="card" id="devis-form" action="mailto:contact@rubiere.fr" method="post" enctype="text/plain" novalidate>
+      <span class="card__focus" aria-hidden="true"></span>
+      <div class="field">
+        <label for="f-nom">Nom</label>
+        <input id="f-nom" name="Nom" type="text" autocomplete="name" required>
       </div>
-    </div>
-  </section>
-
-  <!-- 3 · Flotte : Bildstrecke -->
-  <section class="fleet" id="flotte" aria-labelledby="fleet-titre">
-    <figure class="fleet__wide reveal">
-      <img src="assets/img/echt-lkw-fernverkehr.jpg" alt="Camions Rubière aux couleurs des Gentlemen du Déménagement" width="2560" height="1920" loading="lazy">
-    </figure>
-    <div class="wrap fleet__grid">
-      <div class="fleet__text reveal">
-        <h2 id="fleet-titre" class="h2 h2--light">Reconnaissables<br>de loin.</h2>
-        <p>Le gentleman en cartons, le bleu, le rouge : les camions Rubière portent la marque des Gentlemen du Déménagement.</p>
+      <div class="field">
+        <label for="f-tel">Téléphone</label>
+        <input id="f-tel" name="Téléphone" type="tel" autocomplete="tel" inputmode="tel" required>
       </div>
-      <figure class="fleet__side reveal">
-        <img src="assets/img/echt-lkw-stadt.jpg" alt="L’équipe Rubière charge le camion au pied d’un immeuble ancien" width="2500" height="1875" loading="lazy">
-      </figure>
-    </div>
-  </section>
-
-  <!-- 4 · Agences -->
-  <section class="agences" id="agences" aria-labelledby="agences-titre">
-    <div class="wrap">
-      <h2 id="agences-titre" class="h2 reveal">Nos agences.</h2>
-      <ul class="towns">
-        <li class="reveal"><span class="town">Saint-Étienne</span><a href="tel:+33477371950">04 77 37 19 50</a></li>
-        <li class="reveal"><span class="town">Saint-Chamond</span><a href="tel:+33477313352">04 77 31 33 52</a></li>
-        <li class="reveal"><span class="town">Roanne</span></li>
-        <li class="reveal"><span class="town">Feurs</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 5 · Contact -->
-  <section class="contact" id="contact" aria-labelledby="contact-titre">
-    <div class="wrap contact__grid">
-      <div class="contact__intro reveal">
-        <h2 id="contact-titre" class="h2">Demandez<br>votre devis.</h2>
-        <p class="lede">Gratuit et sans engagement. Appelez-nous ou laissez votre demande, nous vous rappelons.</p>
-        <p class="contact__direct">
-          <a class="contact__tel" href="tel:+33477371950">04 77 37 19 50</a>
-          <a class="contact__mail" href="mailto:contact@rubiere.fr">contact@rubiere.fr</a>
-        </p>
+      <div class="field">
+        <label for="f-mail">E-mail</label>
+        <input id="f-mail" name="E-mail" type="email" autocomplete="email" required>
       </div>
+      <div class="field">
+        <label for="f-demande">Votre demande</label>
+        <textarea id="f-demande" name="Votre demande" rows="4" required></textarea>
+      </div>
+      <button class="btn btn--rouge btn--fill" type="submit"><span>Envoyer ma demande</span></button>
+      <p class="card__status" role="status" aria-live="polite"></p>
+    </form>
 
-      <form class="form reveal" id="devis" action="mailto:contact@rubiere.fr" method="post" enctype="text/plain" novalidate>
-        <div class="field">
-          <label for="f-nom">Nom</label>
-          <input id="f-nom" name="Nom" type="text" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="f-tel">Téléphone</label>
-          <input id="f-tel" name="Téléphone" type="tel" autocomplete="tel" required>
-        </div>
-        <div class="field">
-          <label for="f-mail">E-mail</label>
-          <input id="f-mail" name="E-mail" type="email" autocomplete="email">
-        </div>
-        <div class="field">
-          <label for="f-demande">Votre demande</label>
-          <textarea id="f-demande" name="Demande" rows="4" placeholder="Départ, arrivée, date souhaitée…"></textarea>
-        </div>
-        <button class="btn btn--red btn--lg btn--block" type="submit">Envoyer ma demande</button>
-        <p class="form__note" role="status" aria-live="polite">Votre messagerie s’ouvre avec la demande préremplie. Plus rapide : <a href="tel:+33477371950">04 77 37 19 50</a>.</p>
-      </form>
+    <div class="devis__direct">
+      <a class="devis__tel" href="tel:+33477371950"><span class="mono">Appelez-nous au</span> 04 77 37 19 50</a>
+      <a class="devis__mail" href="mailto:contact@rubiere.fr">contact@rubiere.fr</a>
     </div>
-  </section>
-
+  </div>
+</section>
 </main>
 
-<!-- PX-BAUSTEINE-START -->
-<style>
-/* PROJEKT EX Pflichtbausteine */
-.px-block{padding:56px 20px;font:inherit}.px-wrap{max-width:1080px;margin:0 auto}.px-block h2{font-size:clamp(26px,4vw,38px);margin:0 0 18px}
-.px-karte{border:1px solid rgba(127,127,127,.28);border-radius:16px;padding:20px;margin:0 0 14px}
-.px-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;margin:6px 8px 0 0;color:inherit}
-.px-btn--voll{background:#d81818;color:#fff;border-color:#d81818}
-.px-form{display:grid;gap:12px;max-width:640px}.px-form label{font-weight:600;font-size:15px}.px-form input,.px-form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid rgba(127,127,127,.45);border-radius:10px;font:inherit;background:transparent;color:inherit}
-.px-hinweis{font-size:14px;opacity:.85;margin:10px 0 0}.px-klein{font-size:13px;opacity:.75}.px-sterne{font-weight:700;font-size:20px}
-</style>
-<section class="px-block" id="px-bewertungen" data-px="bewertungen"><div class="px-wrap"><h2>Avis</h2><a class="px-btn px-btn--voll" data-px="google-bewertungen" href="https://www.google.com/search?q=Rubi%C3%A8re+D%C3%A9m%C3%A9nagement+Saint-%C3%89tienne+Bewertungen" target="_blank" rel="noopener">Voir les avis sur Google</a></div></section>
-<script>
-(function(){var f=document.getElementById('px-kontakt-form');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
-var g=function(n){var x=f.querySelector('[name='+n+']');return x?x.value.trim():''};
-var body=f.getAttribute('data-l-name')+': '+g('name')+'\n'+f.getAttribute('data-l-tel')+': '+g('telefon')+'\n'+f.getAttribute('data-l-mail')+': '+g('email')+'\n\n'+g('anliegen');
-location.href='mailto:'+f.getAttribute('data-mail')+'?subject='+encodeURIComponent(f.getAttribute('data-betreff'))+'&body='+encodeURIComponent(body);});})();
-</script>
-<!-- PX-BAUSTEINE-ENDE -->
+<!-- ===== K8 Fuß ===== -->
 <footer class="foot">
-  <div class="wrap foot__in">
-    <img class="foot__logo" src="assets/img/logo-original.png" alt="Rubière Déménagement" width="2111" height="525" loading="lazy">
-    <p class="foot__info">Saint-Étienne · Saint-Chamond · Roanne · Feurs<br>
-      <a href="tel:+33477371950">04 77 37 19 50</a> · <a href="mailto:contact@rubiere.fr">contact@rubiere.fr</a></p>
-    <p class="foot__legal">© <span data-year>2026</span> Rubière Déménagement · <a href="#">Mentions légales</a> · <a href="#">Politique de confidentialité</a></p>
+  <div class="foot__thread" aria-hidden="true"></div>
+  <div class="foot__top">
+    <div class="foot__brand">
+      <span class="foot__logo"><img src="assets/img/logo-original.png" width="2111" height="525" alt="Rubière – Les Gentlemen du Déménagement"></span>
+      <p class="mono">Nos agences sur Saint-Etienne, Saint-Chamond, Roanne et Feurs</p>
+    </div>
+    <div class="foot__contact">
+      <a class="foot__tel" href="tel:+33477371950">Appelez-nous au <span class="nw">04 77 37 19 50</span></a>
+      <a href="mailto:contact@rubiere.fr">contact@rubiere.fr</a>
+      <a class="btn btn--line" href="https://www.google.com/search?q=Rubi%C3%A8re+D%C3%A9m%C3%A9nagement+Saint-%C3%89tienne+Bewertungen" target="_blank" rel="noopener">Voir les avis Google</a>
+    </div>
+  </div>
+  <div class="foot__bottom">
+    <nav class="foot__legal" aria-label="Informations légales">
+      <a href="impressum.html">Mentions légales</a>
+      <a href="datenschutz.html">Politique de confidentialité</a>
+      <button type="button" class="foot__cookies" aria-expanded="false" aria-controls="cookie-note">Gestion des cookies</button>
+    </nav>
+    <p id="cookie-note" class="foot__note" hidden>Cet aperçu n'utilise aucun cookie ni outil de suivi.</p>
+    <p class="foot__copy">© 2026 Rubière Déménagement</p>
+    <p class="foot__px">Demo-Entwurf von PROJEKT EX (<a href="https://projektex.de" target="_blank" rel="noopener">projektex.de</a>)</p>
   </div>
 </footer>
 
-<nav class="callbar" aria-label="Contact rapide">
-  <a class="callbar__call" href="tel:+33477371950">Appeler</a>
-  <a class="callbar__quote" href="#contact">Devis gratuit</a>
-</nav>
+<!-- feste Leiste (Handy) -->
+<div class="dock" aria-label="Contact rapide">
+  <a href="tel:+33477371950" class="dock__call">Appeler</a>
+  <a href="#devis" class="dock__devis">Devis gratuit</a>
+</div>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/main.js?v=1"></script>
 </body>
 </html>
