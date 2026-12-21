@@ -64,29 +64,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .line > span { display: inline-block; }
 .lead { font-size: 22px; line-height: 1.45; margin: 0; max-width: 30ch; }
 
-/* ---------- Knöpfe ---------- */
+/* ---------- Knöpfe (Stil A: Architektonisch / Kantig) ---------- */
 .btn {
   --bg: transparent; --fg: currentColor;
-  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6em;
-  min-height: 56px; padding: 0 28px; border-radius: 999px; border: 1.5px solid transparent;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0;
+  min-height: 54px; padding: 0 22px; border-radius: 2px; border: 1.5px solid transparent;
   background: var(--bg); color: var(--fg);
-  font: 700 15px/1.2 var(--sans); letter-spacing: .02em; text-decoration: none; text-align: center;
-  transition: transform .18s var(--ease), background-color .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+  font: 700 13px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; text-align: center;
+  transition: transform .18s var(--ease), background-color .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
   overflow: hidden; isolation: isolate;
 }
 .btn::after {
-  content: ""; position: absolute; left: 24px; right: 24px; bottom: 12px; height: 2px; background: currentColor;
-  transform: scaleX(0); transform-origin: left; transition: transform .18s var(--ease);
+  content: "→"; display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 16px; padding-left: 16px; border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  font-weight: 400; font-size: 15px; line-height: 1;
+  transition: transform .2s var(--ease);
 }
-.btn:hover::after { transform: scaleX(1); }
+.btn:hover::after { transform: translateX(3px); }
+.btn:focus-visible { outline: 2px solid var(--rouge); outline-offset: 3px; }
 .btn:active { transform: translateY(1px); }
 .btn--rouge { --bg: var(--rouge); --fg: #fff; }
-.btn--rouge:hover { --bg: #c01414; }
-.btn--glass { --fg: #fff; border-color: rgb(255 255 255 / .55); background: rgb(var(--marine-rgb) / .28); backdrop-filter: blur(6px); }
-.btn--glass:hover { border-color: #fff; }
+.btn--rouge:hover { --bg: #b3121f; box-shadow: 0 10px 24px -12px rgb(192 20 20 / .7); }
+.btn--glass { --fg: #fff; border-color: rgb(255 255 255 / .55); background: rgb(var(--marine-rgb) / .38); backdrop-filter: blur(6px); }
+.btn--glass:hover { border-color: #fff; background: rgb(var(--marine-rgb) / .62); }
 .btn--line { border-color: currentColor; }
-.btn--sm { min-height: 48px; padding: 0 20px; font-size: 14px; }
-.btn--sm::after { bottom: 10px; left: 20px; right: 20px; }
+.btn--line:hover { background: #fff; color: var(--marine); border-color: #fff; }
+.btn--sm { min-height: 46px; padding: 0 18px; font-size: 12px; letter-spacing: .09em; }
+.btn--sm::after { margin-left: 12px; padding-left: 12px; }
 
 /* ---------- Ruban (SVG) ---------- */
 .ruban { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; }
@@ -105,7 +109,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .head__pill {
   pointer-events: auto; max-width: var(--max); margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  background: #fff; border-radius: 22px; padding: 6px 8px 6px 18px;
+  background: #fff; border-radius: 3px; padding: 6px 8px 6px 18px;
   box-shadow: 0 10px 40px rgb(var(--marine-rgb) / .14), 0 1px 0 rgb(var(--marine-rgb) / .06);
 }
 .head__logo { display: block; flex: none; padding: 4px 0; }
@@ -286,10 +290,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .ag__mode {
   display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; margin: 10px 0 18px;
-  border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgb(var(--marine-rgb) / .14);
+  border-radius: 2px; background: #fff; box-shadow: inset 0 0 0 1px rgb(var(--marine-rgb) / .18);
 }
 .ag__mode button {
-  min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent;
+  min-height: 48px; padding: 0 20px; border: 0; border-radius: 2px; background: transparent;
   font-weight: 700; font-size: 15px; transition: background-color .18s var(--ease), color .18s var(--ease);
 }
 .ag__mode button[aria-checked="true"] { background: var(--marine); color: #fff; }
@@ -407,11 +411,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 860px) {
   :root { --head-h: 74px; }
   .head { padding: 10px 12px 0; }
-  .head__pill { padding: 4px 6px 4px 12px; border-radius: 18px; }
+  .head__pill { padding: 4px 6px 4px 12px; border-radius: 3px; }
   .head__logo img { height: 46px; }
   .head__nav { display: none; }
   .head__burger {
-    display: grid; place-items: center; align-content: center; gap: 6px; width: 52px; height: 52px; border: 0; border-radius: 14px;
+    display: grid; place-items: center; align-content: center; gap: 6px; width: 52px; height: 52px; border: 0; border-radius: 2px;
     background: var(--marine);
   }
   .head__burger span { display: block; width: 22px; height: 2px; background: #fff; transition: transform .25s var(--ease); }
@@ -429,7 +433,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero__title { font-size: clamp(46px, 13.4vw, 54px); }
   .hero__sub { font-size: 17px; margin-bottom: 22px; }
   .hero__cta { flex-direction: column; align-items: stretch; }
-  .hero__cta .btn { width: 100%; }
+  .hero__cta .btn { width: 100%; font-size: 12px; letter-spacing: .06em; padding: 0 16px; }
+  .hero__cta .btn::after { margin-left: 12px; padding-left: 12px; }
   .hero__agences { left: 42px; right: 84px; bottom: 22px; font-size: 11px; letter-spacing: .1em; display: none; }
   .hero__play { right: 16px; bottom: auto; top: calc(var(--head-h) + 16px); width: 48px; height: 48px; }
 
@@ -497,8 +502,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   }
   .dock.is-on { transform: none; }
   .dock a {
-    display: grid; place-items: center; min-height: 52px; border-radius: 999px; text-decoration: none;
-    font-weight: 700; font-size: 16px;
+    display: grid; place-items: center; min-height: 50px; border-radius: 2px; text-decoration: none;
+    font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
   }
   .dock__call { border: 1.5px solid var(--marine); color: var(--marine); }
   .dock__devis { background: var(--rouge); color: #fff; }
