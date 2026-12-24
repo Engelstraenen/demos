@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090d14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>PROJEKT EX · AR-Shooter V1 Taktik-Feld</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <div id="stage" class="stage">
+    <!-- Live Rear Camera + Test Fallback -->
+    <video id="cameraFeed" autoplay playsinline muted></video>
+    <div id="camFallbackBg" class="cam-fallback-bg"></div>
+
+    <!-- Three.js 3D Layer & AR Target Layer -->
+    <div id="webglLayer"></div>
+    <div id="shieldOverlay"></div>
+    <div id="playersLayer"></div>
+    <div id="empWave"></div>
+    <div id="hitVignette"></div>
+
+    <!-- Center Crosshair & Hitmarker -->
+    <svg id="crosshair" class="crosshair" viewBox="0 0 30 30" aria-hidden="true">
+      <circle cx="15" cy="15" r="7.5" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.3"/>
+      <line x1="15" y1="2" x2="15" y2="7.5" stroke="#fff" stroke-width="1.4"/>
+      <line x1="15" y1="22.5" x2="15" y2="28" stroke="#fff" stroke-width="1.4"/>
+      <line x1="2" y1="15" x2="7.5" y2="15" stroke="#fff" stroke-width="1.4"/>
+      <line x1="22.5" y1="15" x2="28" y2="15" stroke="#fff" stroke-width="1.4"/>
+      <circle cx="15" cy="15" r="1.5" fill="#38bdf8"/>
+    </svg>
+    <div id="hitmarker" class="hitmarker">✕</div>
+    <div id="killfeed"></div>
+    <div id="toast"></div>
+    <div id="respawnBanner" class="hidden">ELIMINIERT · EINSATZBEREIT IN <span id="respawnCount">5</span>s (DROHNEN-ANSICHT)</div>
+
+    <!-- Clean FPV Drone Spectator HUD (Zero Dark Bar) -->
+    <div id="droneOverlay">
+      <div class="drone-frame"></div>
+      <div class="drone-top-bar">
+        <span class="drone-rec-dot"></span>
+        <span>DROHNEN-FPV</span>
+        <span id="droneTelemetry">HÖHE 3.4m · AKKU 96% · SIGNAL 98%</span>
+        <span id="droneTargetLabel">ZIEL: LUKAS</span>
+      </div>
+      <div id="droneHorizon" class="drone-horizon">
+        <span class="h-wing"></span>
+        <span class="h-center"></span>
+        <span class="h-wing"></span>
+      </div>
+      <div class="drone-controls">
+        <button id="btnNextSpec" class="drone-ctrl-btn" type="button">NÄCHSTER SPIELER</button>
+        <button id="btnExitDrone" class="drone-ctrl-btn primary" type="button">ZURÜCK ZUR WAFFE</button>
+      </div>
+    </div>
+
+    <!-- Match HUD -->
+    <div id="matchHud" class="hud">
+      <div class="top-bar">
+        <div class="top-group">
+          <button id="btnLobbyBack" class="icon-btn" type="button" title="Zur Lobby">☰</button>
+          <div id="hudCamBadge" class="cam-badge" data-state="test"><span class="cam-dot"></span><span class="cam-label">TESTMODUS (OHNE KAMERA)</span></div>
+          <div class="pill hp-pill">
+            <span id="hpVal">100 HP</span>
+            <span class="hp-mini-bar"><span id="hpBarFill" style="width:100%"></span></span>
+          </div>
+        </div>
+
+        <div class="pill">
+          <span id="roomPill">SOLO-TEST</span>
+          <span>·</span>
+          <span id="timerVal">3:00</span>
+          <span>·</span>
+          <span id="scoreVal">0 : 0</span>
+        </div>
+
+        <div class="top-group">
+          <button id="btnScoreboard" class="icon-btn" type="button" title="Punktestand">★</button>
+          <button id="btnMute" class="icon-btn" type="button" title="Ton an/aus">🔊</button>
+          <button id="btnFullscreen" class="icon-btn" type="button" title="Vollbild">⛶</button>
+          <div class="pill pill-brand">PROJEKT EX</div>
+        </div>
+      </div>
+
+      <!-- Left Tactical Gadgets -->
+      <div class="left-cluster">
+        <button id="btnGrenade" class="act-btn" type="button" title="Splittergranate (G)">
+          <span>GRAN</span>
+          <span id="grenBadge" class="act-badge">3</span>
+        </button>
+        <button id="btnShield" class="act-btn" type="button" title="Reflektions-Schutzschild (Q)">
+          <span>SCHILD</span>
+          <span class="shield-mini"><span id="shieldBarFill" style="width:100%"></span></span>
+        </button>
+        <button id="btnDecoy" class="act-btn" type="button" title="Köder-Signal (C)">
+          <span>KÖDER</span>
+          <span id="decoyBadge" class="act-sub">BEREIT</span>
+        </button>
+        <button id="btnDrone" class="act-btn" type="button" title="Zuschauer-Drohne (V)">
+          <span>DROHNE</span>
+          <span class="act-sub">FPV</span>
+        </button>
+        <button id="btnJammer" class="act-btn" type="button" title="Radar-Störsender (E)">
+          <span>JAMMER</span>
+          <span id="jammerBadge" class="act-sub">BEREIT</span>
+        </button>
+      </div>
+
+      <!-- Bottom Center Weapon Switcher -->
+      <div class="weapon-dock" role="group" aria-label="Waffenauswahl">
+        <button class="wp-chip active" data-idx="0" type="button">M4A1</button>
+        <button class="wp-chip" data-idx="1" type="button">M870</button>
+        <button class="wp-chip" data-idx="2" type="button">G17</button>
+        <button class="wp-chip" data-idx="3" type="button">AK-47</button>
+      </div>
+
+      <!-- Right Ergonomic Controls: Vertical Ammo Bar + Round Reload + ADS + Fire -->
+      <div class="right-cluster">
+        <div class="right-aux">
+          <button id="btnAds" class="round-ctrl-btn" type="button" title="Zielen (ADS)">◎</button>
+          <button id="btnReload" class="round-ctrl-btn" type="button" title="Nachladen (R)">↻</button>
+        </div>
+        <div class="ammo-gauge-wrap">
+          <div class="ammo-bar-vert"><span id="ammoBarFill" style="height:100%"></span></div>
+          <div id="ammoText" class="ammo-num">30/90</div>
+        </div>
+        <button id="btnFire" class="fire-btn" type="button">FEUER</button>
+      </div>
+    </div>
+
+    <!-- Lobby Overlay -->
+    <div id="lobbyOverlay" class="modal-backdrop">
+      <div class="lobby-card">
+        <div class="lobby-head">
+          <div>
+            <div class="lobby-brand">PROJEKT EX · AR-SHOOTER V1</div>
+            <div class="lobby-title">Taktik-Feld · Live-Kamera Arena</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div id="lobbyCamBadge" class="cam-badge" data-state="test"><span class="cam-dot"></span><span class="cam-label">TESTMODUS (OHNE KAMERA)</span></div>
+            <button id="btnRetryCam" class="mini-btn" type="button">Kamera prüfen</button>
+          </div>
+        </div>
+
+        <!-- Left Column: Player & Match Settings -->
+        <div>
+          <label class="field-label" for="inputName">Spielername</label>
+          <input id="inputName" class="text-input" type="text" maxlength="16" value="Eugen" placeholder="Dein Name" style="margin-bottom:8px;">
+
+          <span class="field-label">Spielmodus</span>
+          <div class="seg-row" id="modeGroup">
+            <button class="seg-btn active" data-mode="ffa" type="button">Jeder gegen jeden</button>
+            <button class="seg-btn" data-mode="2v2" type="button">2 vs 2</button>
+          </div>
+
+          <span class="field-label">Rundenzeit</span>
+          <div class="seg-row" id="timeGroup">
+            <button class="seg-btn active" data-sec="180" type="button">3 Min</button>
+            <button class="seg-btn" data-sec="300" type="button">5 Min</button>
+            <button class="seg-btn" data-sec="0" type="button">Offen</button>
+          </div>
+
+          <span class="field-label">Spieler im Raum</span>
+          <div id="lobbyPlayerList" class="player-list">
+            <div class="player-row"><strong>Eugen (Du)</strong><span class="ready-tag">BEREIT</span></div>
+            <div class="player-row"><strong>Lukas · 4,8m</strong><span class="ready-tag">BOT</span></div>
+            <div class="player-row"><strong>Mira · 6,2m</strong><span class="ready-tag">BOT</span></div>
+            <div class="player-row"><strong>Tobi · 7,5m</strong><span class="ready-tag">BOT</span></div>
+          </div>
+
+          <div class="safety-note">
+            <strong>Sicherheitshinweis:</strong> Bitte nur in einer freien, sicheren Umgebung spielen und jederzeit auf echte Personen, Verkehr und Hindernisse achten.
+          </div>
+        </div>
+
+        <!-- Right Column: Solo-Test & Multiplayer Room Code -->
+        <div style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <button id="btnStartSolo" class="cta-btn" type="button">SOLO-TEST STARTEN (ÜBUNGSGEGNER)</button>
+
+            <div class="room-box">
+              <span class="field-label">Mehrspieler per Raum-Code (WebRTC)</span>
+              <div class="room-row">
+                <span id="roomCodeDisplay" class="room-code-display">PX4821</span>
+                <button id="btnCreateRoom" class="mini-btn" type="button">Raum erstellen</button>
+                <button id="btnCopyLink" class="mini-btn" type="button">Link kopieren</button>
+              </div>
+              <div class="room-row">
+                <input id="inputJoinCode" class="text-input" type="text" maxlength="6" placeholder="Raum-Code eingeben (z. B. PX4821)">
+                <button id="btnJoinRoom" class="mini-btn" type="button">Beitreten</button>
+              </div>
+              <div id="netStatus" class="net-status">Bereit für Solo-Test oder Mehrspieler-Raum</div>
+            </div>
+          </div>
+
+          <button id="btnStartMulti" class="cta-btn secondary" type="button" style="margin-top:8px;">MEHRSPIELER-MATCH STARTEN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Scoreboard Overlay -->
+    <div id="scoreboardOverlay" class="modal-backdrop hidden">
+      <div class="score-card">
+        <div class="score-title">Punktestand · Taktik-Feld</div>
+        <div class="score-sub">PROJEKT EX · Live-Auswertung</div>
+        <table class="score-table">
+          <thead><tr><th>#</th><th>Spieler</th><th>Team</th><th>Elim.</th><th>Tode</th></tr></thead>
+          <tbody id="scoreboardBody"></tbody>
+        </table>
+        <div class="score-actions">
+          <button id="btnCloseScore" class="cta-btn secondary" type="button">WEITERSPIELEN</button>
+          <button id="btnEndRoundNow" class="cta-btn" type="button">RUNDE AUSWERTEN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Round-End Summary Overlay -->
+    <div id="roundEndOverlay" class="modal-backdrop hidden">
+      <div class="score-card">
+        <div id="roundWinnerTitle" class="score-title">RUNDE BEENDET</div>
+        <div id="roundStatsSummary" class="score-sub"></div>
+        <table class="score-table">
+          <thead><tr><th>#</th><th>Spieler</th><th>Team</th><th>Elim.</th><th>Tode</th></tr></thead>
+          <tbody id="roundEndBody"></tbody>
+        </table>
+        <div class="score-actions">
+          <button id="btnRematch" class="cta-btn" type="button">REVANCHE</button>
+          <button id="btnRoundLobby" class="cta-btn secondary" type="button">ZUR LOBBY</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="portrait-hint">Querformat für beste AR-Steuerung empfohlen</div>
+  </div>
+
+  <!-- Local PeerJS bundle (only connects when creating/joining a multiplayer room) -->
+  <script src="./vendor/peerjs.min.js"></script>
+  <script type="module">
+    import { TaktikFeldGame } from './js/game.js';
+    import { RoomNetwork } from './js/network.js';
+
+    const dom = {
+      stage: document.getElementById('stage'),
+      video: document.getElementById('cameraFeed'),
+      fallbackBg: document.getElementById('camFallbackBg'),
+      webglLayer: document.getElementById('webglLayer'),
+      playersLayer: document.getElementById('playersLayer'),
+      shieldOverlay: document.getElementById('shieldOverlay'),
+      empWave: document.getElementById('empWave'),
+      hitVignette: document.getElementById('hitVignette'),
+      crosshair: document.getElementById('crosshair'),
+      hitmarker: document.getElementById('hitmarker'),
+      killfeed: document.getElementById('killfeed'),
+      toast: document.getElementById('toast'),
+      respawnBanner: document.getElementById('respawnBanner'),
+      respawnCount: document.getElementById('respawnCount'),
+      droneOverlay: document.getElementById('droneOverlay'),
+      droneTelemetry: document.getElementById('droneTelemetry'),
+      droneTargetLabel: document.getElementById('droneTargetLabel'),
+      droneHorizon: document.getElementById('droneHorizon'),
+      matchHud: document.getElementById('matchHud'),
+      lobbyOverlay: document.getElementById('lobbyOverlay'),
+      scoreboardOverlay: document.getElementById('scoreboardOverlay'),
+      scoreboardBody: document.getElementById('scoreboardBody'),
+      roundEndOverlay: document.getElementById('roundEndOverlay'),
+      roundWinnerTitle: document.getElementById('roundWinnerTitle'),
+      roundStatsSummary: document.getElementById('roundStatsSummary'),
+      roundEndBody: document.getElementById('roundEndBody'),
+      camBadges: [document.getElementById('lobbyCamBadge'), document.getElementById('hudCamBadge')],
+      hpVal: document.getElementById('hpVal'),
+      hpBarFill: document.getElementById('hpBarFill'),
+      roomPill: document.getElementById('roomPill'),
+      timerVal: document.getElementById('timerVal'),
+      scoreVal: document.getElementById('scoreVal'),
+      ammoText: document.getElementById('ammoText'),
+      ammoBarFill: document.getElementById('ammoBarFill'),
+      grenBadge: document.getElementById('grenBadge'),
+      shieldBarFill: document.getElementById('shieldBarFill'),
+      jammerBadge: document.getElementById('jammerBadge'),
+      decoyBadge: document.getElementById('decoyBadge'),
+      btnAds: document.getElementById('btnAds'),
+      btnShield: document.getElementById('btnShield'),
+      btnDrone: document.getElementById('btnDrone'),
+      netStatus: document.getElementById('netStatus'),
+      lobbyPlayerList: document.getElementById('lobbyPlayerList')
+    };
+
+    const game = new TaktikFeldGame(dom);
+    window.__taktikFeld = game;
+
+    // Lobby state controls
+    let selectedMode = 'ffa';
+    let selectedRoundSec = 180;
+    let activeRoomCode = RoomNetwork.generateCode();
+    const roomCodeDisplay = document.getElementById('roomCodeDisplay');
+    const inputJoinCode = document.getElementById('inputJoinCode');
+    const inputName = document.getElementById('inputName');
+    roomCodeDisplay.textContent = activeRoomCode;
+
+    // Check URL ?room=XXXX
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramRoom = RoomNetwork.normalizeCode(urlParams.get('room'));
+    if (paramRoom.length >= 4) {
+      inputJoinCode.value = paramRoom;
+      activeRoomCode = paramRoom;
+      roomCodeDisplay.textContent = paramRoom;
+    }
+
+    document.querySelectorAll('#modeGroup .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#modeGroup .seg-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedMode = btn.dataset.mode;
+      });
+    });
+
+    document.querySelectorAll('#timeGroup .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#timeGroup .seg-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedRoundSec = Number(btn.dataset.sec);
+      });
+    });
+
+    document.getElementById('btnRetryCam').addEventListener('click', () => game.startCamera());
+
+    document.getElementById('btnCreateRoom').addEventListener('click', () => {
+      activeRoomCode = RoomNetwork.generateCode();
+      roomCodeDisplay.textContent = activeRoomCode;
+      game.network.createRoom({
+        name: inputName.value,
+        roomCode: activeRoomCode,
+        mode: selectedMode,
+        roundSeconds: selectedRoundSec
+      });
+    });
+
+    document.getElementById('btnCopyLink').addEventListener('click', async () => {
+      const shareUrl = `${window.location.origin}${window.location.pathname}?room=${activeRoomCode}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        game._toast(`Einladungslink kopiert (${activeRoomCode})`);
+      } catch (_) {
+        game._toast(`Raum-Code: ${activeRoomCode}`);
+      }
+    });
+
+    document.getElementById('btnJoinRoom').addEventListener('click', () => {
+      const code = RoomNetwork.normalizeCode(inputJoinCode.value);
+      if (code.length < 4) {
+        game._toast('Bitte gültigen Raum-Code (4–6 Zeichen) eingeben');
+        return;
+      }
+      activeRoomCode = code;
+      roomCodeDisplay.textContent = code;
+      game.network.joinRoom({ name: inputName.value, roomCode: code });
+    });
+
+    document.getElementById('btnStartSolo').addEventListener('click', () => {
+      game.network.setupSolo({
+        name: inputName.value,
+        mode: selectedMode,
+        roundSeconds: selectedRoundSec
+      });
+      game.startMatch({
+        playerName: inputName.value,
+        sessionType: 'solo',
+        gameMode: selectedMode,
+        roundDuration: selectedRoundSec
+      });
+    });
+
+    document.getElementById('btnStartMulti').addEventListener('click', () => {
+      if (!game.network.roomCode || game.network.roomCode === 'SOLO') {
+        game.network.createRoom({
+          name: inputName.value,
+          roomCode: activeRoomCode,
+          mode: selectedMode,
+          roundSeconds: selectedRoundSec
+        });
+      }
+      game.startMatch({
+        playerName: inputName.value,
+        sessionType: 'multi',
+        gameMode: selectedMode,
+        roundDuration: selectedRoundSec
+      });
+    });
+
+    // Match HUD bindings
+    document.getElementById('btnLobbyBack').addEventListener('click', () => game.returnToLobby());
+    document.getElementById('btnScoreboard').addEventListener('click', () => game.toggleScoreboard());
+    document.getElementById('btnCloseScore').addEventListener('click', () => game.toggleScoreboard(false));
+    document.getElementById('btnEndRoundNow').addEventListener('click', () => {
+      game.toggleScoreboard(false);
+      game.finishRound();
+    });
+    document.getElementById('btnRematch').addEventListener('click', () => {
+      game.startMatch({
+        playerName: inputName.value,
+        sessionType: game.sessionType,
+        gameMode: selectedMode,
+        roundDuration: selectedRoundSec
+      });
+    });
+    document.getElementById('btnRoundLobby').addEventListener('click', () => game.returnToLobby());
+
+    const btnMute = document.getElementById('btnMute');
+    btnMute.addEventListener('click', () => {
+      const muted = game.sound.toggleMute();
+      btnMute.textContent = muted ? '🔇' : '🔊';
+      game._toast(muted ? 'Ton stummgeschaltet' : 'Ton aktiviert');
+    });
+
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    // Fire button supports both single tap and hold for full-auto
+    const btnFire = document.getElementById('btnFire');
+    btnFire.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      game.isFiringHeld = true;
+      game.fireWeapon();
+    });
+    btnFire.addEventListener('pointerup', () => { game.isFiringHeld = false; });
+    btnFire.addEventListener('pointerleave', () => { game.isFiringHeld = false; });
+    btnFire.addEventListener('click', () => { game.fireWeapon(); });
+
+    document.getElementById('btnReload').addEventListener('click', () => game.reloadWeapon());
+    document.getElementById('btnAds').addEventListener('click', () => game.toggleADS());
+    document.getElementById('btnGrenade').addEventListener('click', () => game.throwGrenade());
+    document.getElementById('btnShield').addEventListener('click', () => game.toggleShield());
+    document.getElementById('btnJammer').addEventListener('click', () => game.triggerJammer());
+    document.getElementById('btnDecoy').addEventListener('click', () => game.deployDecoy());
+    document.getElementById('btnDrone').addEventListener('click', () => game.toggleDroneSpectate());
+    document.getElementById('btnExitDrone').addEventListener('click', () => game.setDroneSpectate(false));
+    document.getElementById('btnNextSpec').addEventListener('click', () => game.cycleSpectateTarget());
+
+    document.querySelectorAll('.wp-chip').forEach((chip) => {
+      chip.addEventListener('click', () => game.selectWeapon(Number(chip.dataset.idx)));
+    });
+
+    // Register Service Worker for installable PWA (HTTPS / localhost only)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
