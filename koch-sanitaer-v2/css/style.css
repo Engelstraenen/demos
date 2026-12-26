@@ -52,7 +52,8 @@ h2{margin:0 0 10px;font-size:clamp(34px,4.4vw,60px);line-height:.98;letter-spaci
 .film{height:270vh;background:#f3ead8}
 .film__pin{position:sticky;top:78px;min-height:calc(100vh - 78px);display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;padding:20px 4vw}
 .film__stage{background:#fffaf1;border:1px solid var(--line);height:min(74vh,700px);display:flex;align-items:center;justify-content:center}
-.film__stage canvas{width:100%;height:100%;object-fit:contain}
+.film__stage{aspect-ratio:16/9;height:auto;max-height:min(72vh,680px);width:100%}
+.film__stage canvas{width:100%;height:100%;object-fit:cover}
 .film ol{list-style:none;padding:0}
 .film li{padding:8px 0;border-bottom:1px dashed var(--line);color:#6a6256}
 .film li.on{color:var(--blue);font-weight:800}
@@ -60,7 +61,7 @@ h2{margin:0 0 10px;font-size:clamp(34px,4.4vw,60px);line-height:.98;letter-spaci
 .bar i{display:block;height:100%;width:0;background:var(--sun)}
 .note{font-size:13px;color:var(--muted)}
 .reel__box{position:relative;overflow:hidden;background:#1c2a44}
-.reel video{width:100%;max-height:72vh;object-fit:cover}
+.reel video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:none}
 .reel__play{position:absolute;left:22px;bottom:22px}
 .betrieb__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
 .betrieb figure{margin:0}
@@ -96,7 +97,7 @@ h2{margin:0 0 10px;font-size:clamp(34px,4.4vw,60px);line-height:.98;letter-spaci
   .hero__main{min-height:240px;height:280px}
   .hero__side{height:240px}
   .film{height:230vh}
-  .film__stage{height:42vh}
+  .film__stage{height:auto;aspect-ratio:16/9;max-height:46vh}
   .mobar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--blue)}
   .mobar a{color:#fff;text-align:center;text-decoration:none;padding:16px 6px;font-weight:800}
 }

@@ -63,7 +63,8 @@ h2{margin:0;font-size:clamp(32px,4vw,56px);line-height:.98;letter-spacing:-.035e
 .film{height:280vh;position:relative;background:#e7eef3}
 .film__pin{position:sticky;top:72px;height:calc(100vh - 72px);display:grid;grid-template-columns:.72fr 1.28fr;gap:20px;padding:24px 4vw;align-items:center}
 .film__stage{background:#f7fbfd;border:1px solid var(--line);min-height:0;height:min(72vh,680px);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.film__stage canvas{width:100%;height:100%;object-fit:contain}
+.film__stage{aspect-ratio:16/9;height:auto;max-height:min(72vh,680px);width:100%}
+.film__stage canvas{width:100%;height:100%;object-fit:cover}
 .film__st{list-style:none;padding:0;margin:22px 0}
 .film__st li{padding:8px 0 8px 16px;border-left:2px solid var(--line);color:var(--muted)}
 .film__st li.on{border-color:var(--blue);color:var(--ink);font-weight:650}
@@ -71,7 +72,7 @@ h2{margin:0;font-size:clamp(32px,4vw,56px);line-height:.98;letter-spacing:-.035e
 .film__bar i{display:block;height:100%;width:0;background:var(--blue)}
 .note{font-size:13px;color:var(--muted)}
 .reel__box{position:relative;background:#0e1c28;overflow:hidden}
-.reel video{width:100%;max-height:72vh;object-fit:cover}
+.reel video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:none}
 .reel__play{position:absolute;right:22px;bottom:22px;width:84px;height:84px;border:1px solid #fff;background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(10px);font:inherit;cursor:pointer;transition:transform .25s, background .25s}
 .reel__play:hover{transform:scale(1.06);background:rgba(255,255,255,.28)}
 .reel__play.is-playing{opacity:.0;pointer-events:none}
@@ -115,7 +116,7 @@ h2{margin:0;font-size:clamp(32px,4vw,56px);line-height:.98;letter-spacing:-.035e
   .photos figure{height:280px}
   .film{height:220vh}
   .film__pin{top:64px;height:auto;min-height:calc(100vh - 64px);align-content:start}
-  .film__stage{height:46vh}
+  .film__stage{height:auto;aspect-ratio:16/9;max-height:46vh}
   .mobar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:35;background:#fff;border-top:1px solid var(--line)}
   .mobar a{text-align:center;padding:14px 8px;text-decoration:none;font-weight:650;color:var(--blue)}
   .mobar a+a{border-left:1px solid var(--line)}
