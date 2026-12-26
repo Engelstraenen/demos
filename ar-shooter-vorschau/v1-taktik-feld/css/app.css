@@ -472,3 +472,120 @@ button { cursor: pointer; }
   .lobby-card { grid-template-columns: 1fr; max-height: calc(100dvh - 48px); }
   .portrait-hint { display: inline-flex; }
 }
+
+/* ===== Größere Touch-Buttons für Daumen-Bedienung (Eugen, 26.12.2026) ===== */
+:root {
+  --btn-fire: clamp(84px, 23.5vh, 94px);
+  --btn-aux: clamp(54px, 15vh, 60px);
+  --btn-act: clamp(60px, 16.5vh, 66px);
+  --btn-top: clamp(44px, 11.8vh, 46px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+/* Obere Leiste */
+.top-bar {
+  top: calc(6px + var(--safe-t));
+  left: calc(10px + var(--safe-l));
+  right: calc(10px + var(--safe-r));
+}
+.top-group { gap: 8px; }
+.icon-btn { width: var(--btn-top); height: var(--btn-top); font-size: 19px; }
+.pill, .cam-badge { min-height: 30px; }
+
+/* Gimmick-Buttons links */
+.left-cluster {
+  left: calc(10px + var(--safe-l));
+  bottom: calc(8px + var(--safe-b));
+  grid-template-columns: repeat(3, var(--btn-act));
+  gap: 8px;
+}
+.act-btn { width: var(--btn-act); height: var(--btn-act); font-size: 11.5px; gap: 3px; }
+.act-sub { font-size: 9.5px; }
+.act-badge { min-width: 21px; height: 21px; font-size: 11px; top: -4px; right: -4px; }
+.shield-mini { width: 38px; height: 4px; }
+
+/* Waffenleiste unten Mitte */
+.weapon-dock {
+  bottom: calc(8px + var(--safe-b));
+  gap: 4px; padding: 4px;
+}
+.wp-chip {
+  min-height: 48px; min-width: 58px; padding: 0 14px;
+  font-size: 13.5px; display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* Rechte Waffenbedienung */
+.right-cluster {
+  right: calc(10px + var(--safe-r));
+  bottom: calc(8px + var(--safe-b));
+  gap: 10px;
+  align-items: flex-end;
+}
+.right-aux { gap: 10px; }
+.round-ctrl-btn { width: var(--btn-aux); height: var(--btn-aux); font-size: 24px; }
+.fire-btn { width: var(--btn-fire); height: var(--btn-fire); font-size: 14px; }
+.ammo-gauge-wrap {
+  position: absolute;
+  right: calc((var(--btn-fire) - 44px) / 2);
+  bottom: calc(var(--btn-fire) + 8px);
+  gap: 3px;
+}
+.ammo-bar-vert { width: 12px; height: clamp(56px, 17vh, 72px); }
+.ammo-num { font-size: 11px; padding: 3px 8px; }
+
+/* Drohnen-FPV */
+.drone-controls { bottom: calc(12px + var(--safe-b)); gap: 12px; }
+.drone-ctrl-btn {
+  min-height: 52px; padding: 0 24px; font-size: 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.drone-top-bar { top: calc(var(--btn-top) + 16px + var(--safe-t)); }
+
+/* Lobby & Scoreboard */
+.cta-btn { min-height: 50px; font-size: 14px; padding: 0 14px; }
+.seg-btn { min-height: 44px; font-size: 13px; }
+.mini-btn { min-height: 44px; padding: 0 12px; font-size: 12px; }
+.text-input { min-height: 44px; font-size: 13px; }
+.score-actions .cta-btn { min-height: 50px; }
+
+/* Schmale Handys (z. B. 667×375): Marken-Pille ausblenden, sie war bereits abgeschnitten */
+@media (max-width: 760px) and (orientation: landscape) {
+  .pill-brand { display: none; }
+  .wp-chip { min-width: 54px; padding: 0 11px; }
+}
+
+/* Nachkorrektur: schmale Querformat-Handys */
+@media (max-width: 760px) and (orientation: landscape) {
+  .hp-mini-bar { display: none; }
+  .top-group { gap: 6px; }
+  .top-bar { gap: 4px; }
+  .cam-badge { padding-left: 8px; padding-right: 8px; }
+  .drone-ctrl-btn { white-space: nowrap; padding: 0 18px; }
+}
+/* Lobby: größere Buttons, Inhalt bleibt scrollbar und der Mehrspieler-Start erreichbar */
+.lobby-card { padding-bottom: 12px; }
+#btnStartMulti { margin-top: 8px !important; }
+
+@media (max-width: 760px) and (orientation: landscape) {
+  .left-cluster { grid-template-columns: repeat(2, var(--btn-act)); }
+}
+
+.lobby-safety { grid-column: 1 / -1; }
+
+/* Kurze Querformat-Handys: Lobby kompakter, damit alle großen Buttons ohne Scrollen sichtbar bleiben */
+@media (orientation: landscape) and (max-height: 380px) {
+  .lobby-card { padding-top: 6px; padding-bottom: 8px; gap: 6px 12px; }
+  .lobby-head { padding-bottom: 4px; }
+  .lobby-title { font-size: 14px; }
+  .lobby-safety { padding-top: 3px; padding-bottom: 3px; }
+  .seg-row { margin-bottom: 4px; }
+  .field-label { margin-bottom: 2px; }
+  .room-box { margin-top: 6px; padding: 6px 8px; }
+  .room-row { margin-top: 4px; }
+  #inputName { margin-bottom: 4px !important; }
+  .player-list { margin-bottom: 0; }
+}
+.stage.drone-mode #toast { top: calc(var(--btn-top) + 52px + var(--safe-t)); }
