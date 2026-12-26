@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Hydraulik-Service Rhein-Ruhr GmbH | Instandsetzung braucht Sicherheit!</title>
+  <meta name="description" content="Hydraulikpumpen, Ventile bis 420 bar &amp; Großzylinder bis 13 m Länge in Oberhausen. 100 % Prüfstand mit Gewährleistung &amp; 24-Stunden-Notrufservice an 365 Tagen." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- STICKY TOPBAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-link" href="#top" aria-label="Hydraulik-Service Rhein-Ruhr GmbH Startseite">
+        <img src="assets/logo.png" alt="Hydraulik-Service Rhein-Ruhr GmbH Logo" />
+      </a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#pruefstand-3d">3D-Prüfstand</a>
+        <a href="#showreel">Showreel</a>
+        <a href="#leistungen">Leistungen</a>
+        <a href="#prozess">8-Stufen-Prozess</a>
+        <a href="#karriere">Karriere <span class="nav-jobs-count">6</span></a>
+      </nav>
+      <a class="btn-chamfer nav-cta" href="tel:+4920885004112">24h-Notruf · 0208 85004-112</a>
+    </div>
+  </header>
+
+  <!-- HERO (ABOVE THE FOLD: SWISS ENGINEERING + LIVE BLENDER PBR-3D ORBIT) -->
+  <main id="top">
+    <section class="hero bg-grid">
+      <div class="hero-red-edge"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-status">
+            <span class="live-dot"></span>
+            24-STUNDEN-NOTRUFSERVICE · 365 TAGE · OBERHAUSEN
+          </div>
+          <h1>INSTANDSETZUNG<br />BRAUCHT <span class="red">SICHERHEIT.</span></h1>
+          <p class="hero-lead">
+            Wir setzen <strong>Hydraulikpumpen, Ventile bis 420 bar und Großzylinder bis 13 m Länge</strong> aller Hersteller instand — wirtschaftlicher und schneller als jede Neubeschaffung, mit <strong>100 % Prüfstandsnachweis</strong> und voller Gewährleistung.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-chamfer" href="tel:+4920885004112">24h-Notruf: 0208 - 85 00 4-112</a>
+            <a class="btn-bracket" href="#kontakt">Komponente anfragen</a>
+          </div>
+          <div class="hero-kpis">
+            <div class="hero-kpi">
+              <strong>40<span>+</span></strong>
+              <small>Jahre HSRR</small>
+            </div>
+            <div class="hero-kpi">
+              <strong>420<span> bar</span></strong>
+              <small>Ventil-Prüfstand</small>
+            </div>
+            <div class="hero-kpi">
+              <strong>77<span> Std.</span></strong>
+              <small>12t-Zylinder-Rekord</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE DREHENDES BLENDER-CYCLES-PBR-3D IM HERO -->
+        <div class="hero-3d-frame">
+          <div class="hero-3d-topbar">
+            <span>PV-420 / NG52 PROPORTIONALBLOCK</span>
+            <span class="tag-red">● BLENDER CYCLES PBR · 360°</span>
+          </div>
+          <div class="hero-3d-media">
+            <video autoplay loop muted playsinline preload="auto" poster="assets/3d/frame_00.webp" aria-label="360-Grad 3D-Ansicht Hochdruck-Hydraulik-Ventilblock">
+              <source src="assets/3d/valve-orbit.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="hero-3d-caption">
+            <span>MAX. 420 BAR · 100 % PRÜFSTAND OBERHAUSEN</span>
+            <a href="#pruefstand-3d">Interaktiv drehen ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKTION 01: INTERAKTIVES 360°-PRÜFSTAND-SHOWCASE (BLENDER CYCLES PBR-3D) -->
+    <section id="pruefstand-3d" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">01 // INTERAKTIVES 360°-PRÜFSTAND-SHOWCASE</div>
+            <h2 class="sec-title">Präzision bis 420 bar — aus jedem Winkel prüfen.</h2>
+          </div>
+          <p class="sec-desc">
+            Ziehen Sie den Hochdruck-Proportionalventilblock per Finger oder Maus um 360° oder wählen Sie einen der 4 technischen Prüfwinkel.
+          </p>
+        </div>
+
+        <div class="showcase-shell">
+          <div id="turntable-box" class="turntable-box">
+            <div class="turntable-stage">
+              <img id="turntable-img" src="assets/3d/frame_00.webp" alt="Interaktive 360-Grad 3D-Ansicht HSRR 420-Bar Proportionalventilblock" />
+              <div class="turntable-hud-top">
+                <div class="hud-chip">360° PRÜFWINKEL: <span id="turntable-deg">000°</span></div>
+                <div class="hud-chip">CYCLES PBR · 36 FRAMES</div>
+              </div>
+            </div>
+            <div class="turntable-controls">
+              <div class="drag-hint">↔ Ziehen zum Drehen (Touch &amp; Maus)</div>
+              <div class="turntable-btns">
+                <button id="btn-step-prev" type="button" class="mini-btn" aria-label="Links drehen">◀ −10°</button>
+                <button id="btn-auto-orbit" type="button" class="mini-btn active">Auto-Orbit: AN</button>
+                <button id="btn-step-next" type="button" class="mini-btn" aria-label="Rechts drehen">+10° ▶</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-sidebar">
+            <div class="angle-tabs" role="tablist" aria-label="Technische Prüfwinkel">
+              <button type="button" class="hw-key angle-tab active" data-angle="0">
+                <span class="key-code"><span class="key-led"></span> WINKEL 01 · 0°</span>
+                <span class="key-title">Front &amp; 420-Bar-Manometer</span>
+              </button>
+              <button type="button" class="hw-key angle-tab" data-angle="1">
+                <span class="key-code"><span class="key-led"></span> WINKEL 02 · 90°</span>
+                <span class="key-title">Verchromter Steuerkolben</span>
+              </button>
+              <button type="button" class="hw-key angle-tab" data-angle="2">
+                <span class="key-code"><span class="key-led"></span> WINKEL 03 · 180°</span>
+                <span class="key-title">Rückseite &amp; Hochdruckflansche</span>
+              </button>
+              <button type="button" class="hw-key angle-tab" data-angle="3">
+                <span class="key-code"><span class="key-led"></span> WINKEL 04 · 270°</span>
+                <span class="key-title">Magnetspule &amp; DIN-Stecker</span>
+              </button>
+            </div>
+
+            <div class="spec-readout">
+              <div class="spec-readout-label">AKTIVER PRÜFBERICHT</div>
+              <h3 id="spec-title">01 // Front &amp; 420-Bar-SAE-Hochdruckanschlüsse</h3>
+              <p id="spec-text">Präzisionsgefräster Stahl-Ventilblock (PV-420 / NG 52) mit 4 Messing-Hochdruckverschraubungen, EPDM-O-Ring-Abdichtung und analogem 0–420-Bar-Prüfstandsmanometer (DIN EN 837-1).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKTION 02: ECHTES HYPERFRAMES-CLI-MOTION-SHOWREEL -->
+    <section id="showreel" class="section bg-grid">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">02 // MOTION-SHOWREEL · LEISTUNGSPROFIL</div>
+            <h2 class="sec-title">HSRR Oberhausen in 14 Sekunden.</h2>
+          </div>
+          <p class="sec-desc">
+            Kennzahlen, 8-Stufen-Prüfstandsprozess und 24/7-Notrufservice als animiertes Engineering-Showreel — direkt kapitelweise ansteuerbar.
+          </p>
+        </div>
+
+        <div class="reel-shell">
+          <div class="reel-video-wrap">
+            <video id="hf-video" autoplay loop muted playsinline preload="auto" poster="assets/reel-poster.webp" aria-label="HSRR Motion-Showreel">
+              <source src="assets/hsrr-showreel.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="reel-bar">
+            <div class="reel-meta">
+              <strong>HSRR ENGINEERING-SHOWREEL</strong> · 1920×1080 · 14 SEKUNDEN · 4 KAPITEL
+            </div>
+            <div class="turntable-btns">
+              <button id="btn-hf-play" type="button" class="btn-carbon">Pause</button>
+              <button id="btn-hf-restart" type="button" class="btn-carbon">Neu starten ↺</button>
+            </div>
+          </div>
+          <div class="reel-chapters">
+            <button type="button" class="hw-key chapter-btn active" data-time="0">
+              <span class="key-code"><span class="key-led"></span> 0:00 – 0:03</span>
+              <span class="key-title">01 Leitsatz &amp; Sicherheit</span>
+            </button>
+            <button type="button" class="hw-key chapter-btn" data-time="3.6">
+              <span class="key-code"><span class="key-led"></span> 0:03 – 0:07</span>
+              <span class="key-title">02 Kennzahlen (420 bar / 13 m)</span>
+            </button>
+            <button type="button" class="hw-key chapter-btn" data-time="7.1">
+              <span class="key-code"><span class="key-led"></span> 0:07 – 0:10</span>
+              <span class="key-title">03 8-Stufen-Prüfstand</span>
+            </button>
+            <button type="button" class="hw-key chapter-btn" data-time="10.6">
+              <span class="key-code"><span class="key-led"></span> 0:10 – 0:14</span>
+              <span class="key-title">04 24/7-Notrufservice</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKTION 03: KERNLEISTUNGEN & ECHTE PRÜFFELD-FOTOGRAFIE -->
+    <section id="leistungen" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">03 // KERNLEISTUNGEN · ALLE HERSTELLER</div>
+            <h2 class="sec-title">Gesamte Aktionskette unter einem Dach.</h2>
+          </div>
+          <p class="sec-desc">
+            Von der Schadensanalyse bis zum Prüfprotokoll: Eigene Werkstätten, Großdrehmaschinen und Hochdruckprüfstände in Oberhausen.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-photo">
+              <img src="assets/photos/pumpen_1.webp" alt="HSRR Prüffeld und Pumpeninstandsetzung in Oberhausen" loading="lazy" />
+              <span class="service-num">01 // PUMPEN &amp; MOTOREN</span>
+            </div>
+            <div class="service-body">
+              <h3>Pumpeninstandsetzung</h3>
+              <p>Instandsetzung von Hydraulikpumpen und -motoren jeglicher Bauart und Marke mit Gewährleistung — inklusive Schwerlast-Axialkolbeneinheiten.</p>
+              <ul class="service-specs">
+                <li>Axial- &amp; Radialkolbenpumpen (z. B. A4VSO1000, A2V1000)</li>
+                <li>Zahnrad- &amp; Flügelzellenpumpen/-motoren</li>
+                <li>100 % Leistungsprüfung am hauseigenen Prüfstand</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-photo">
+              <img src="assets/photos/ventile_1.webp" alt="HSRR Fachkräfte bei der Ventilinstandsetzung" loading="lazy" />
+              <span class="service-num">02 // BIS 420 BAR</span>
+            </div>
+            <div class="service-body">
+              <h3>Ventilinstandsetzung</h3>
+              <p>Präzise Aufarbeitung, Einstellung und Echtlast-Prüfung für Wege-, Proportional-, Servo- und Druckventile mit dokumentiertem Prüfprotokoll.</p>
+              <ul class="service-specs">
+                <li>Standard- &amp; Wegeventile bis NG 52 und 420 bar</li>
+                <li>Proportional- &amp; Servoventile bis NG 32 und 315 bar</li>
+                <li>Druckbegrenzungs-, Schock- &amp; Magnetventile</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-photo">
+              <img src="assets/photos/zylinder_1.webp" alt="Instandgesetzte Groß-Hydraulikzylinder bei HSRR" loading="lazy" />
+              <span class="service-num">03 // BIS 13 M &amp; 10 T</span>
+            </div>
+            <div class="service-body">
+              <h3>Zylinderinstandsetzung</h3>
+              <p>Differential-, Plunger-, Gleichgang-, Teleskop- und Pressenzylinder für Schmiede, Stahlwerk, Walzwerk und Pressenservice.</p>
+              <ul class="service-specs">
+                <li>Bearbeitungsdurchmesser bis 1.000 mm</li>
+                <li>Bearbeitungslänge bis 13 m · Stückgewicht bis 10 t</li>
+                <li>Referenz: 12t Stößelzylinder in 77 Std. instandgesetzt</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="gallery-duo">
+          <div class="gallery-panel">
+            <img src="assets/photos/zylinder_2.webp" alt="Großzylinder-Fertigungshalle bei HSRR Oberhausen" loading="lazy" />
+            <div class="gallery-cap">
+              <span>EIGENE GROSSBEARBEITUNG · OBERHAUSEN</span>
+              <strong>BIS 13 M LÄNGE</strong>
+            </div>
+          </div>
+          <div class="gallery-panel">
+            <img src="assets/photos/ventile_2.webp" alt="Techniker am Proportionalventil-Prüfstand bei HSRR" loading="lazy" />
+            <div class="gallery-cap">
+              <span>PRÜFSTAND &amp; DIAGNOSTIK</span>
+              <strong>100 % GEPRÜFT</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="partner-strip">
+          <span>NEUTEILE &amp; SYSTEMPARTNER</span>
+          <div class="partner-names">
+            <div><b>//</b> BOSCH-REXROTH</div>
+            <div><b>//</b> HOERBIGER</div>
+            <div><b>//</b> PARKER ORIGA</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKTION 04: 8-STUFEN-INSTANDSETZUNGSPROZESS -->
+    <section id="prozess" class="section bg-grid">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">04 // TRANSPARENTER ABLAUF</div>
+            <h2 class="sec-title">Unser 8-Stufen-Instandsetzungsprozess.</h2>
+          </div>
+          <p class="sec-desc">
+            Bei uns schauen Sie hinter die Kulissen: Jeder Schritt ist dokumentiert — auf Wunsch begutachten Sie Ihre Komponente live im Haus.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="proc-step">
+            <div class="proc-num">01</div>
+            <h4>Wareneingang &amp; EDV</h4>
+            <p>Sofortige Identifizierung und lückenlose EDV-Erfassung Ihrer Komponente.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">02</div>
+            <h4>Demontage &amp; Reinigung</h4>
+            <p>Fachgerechte Zerlegung und industrielle Tiefenreinigung aller Baugruppen.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">03</div>
+            <h4>Schadensanalyse</h4>
+            <p>Präzise Befundung aller Verschleiß- und Fehlerursachen durch Spezialisten.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">04</div>
+            <h4>Kalkulation &amp; Angebot</h4>
+            <p>Wirtschaftliche Instandhaltungsstrategie und transparenter Kostenvoranschlag.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">05</div>
+            <h4>Neuteile &amp; Lager</h4>
+            <p>Schnelle Beschaffung benötigter Original-Neuteile, Dichtungen und Lager.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">06</div>
+            <h4>Regenerierung</h4>
+            <p>Präzisionsbearbeitung und Regenerierung wiederverwendbarer Altteile im Haus.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">07</div>
+            <h4>Fachmontage</h4>
+            <p>Sorgfältige Montage nach Herstellervorgaben und dokumentierten Anweisungen.</p>
+          </div>
+          <div class="proc-step highlight">
+            <div class="proc-num">08</div>
+            <h4>100 % Prüfstand</h4>
+            <p>Vollständige Funktions- und Druckprüfung unter Echtlast mit voller Gewährleistung.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKTION 05: KARRIERE & 60-SEKUNDEN-EXPRESS-BEWERBUNG -->
+    <section id="karriere" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">05 // JOBS &amp; KARRIERE IN OBERHAUSEN</div>
+            <h2 class="sec-title">Wir verstärken unser Team — 6 offene Stellen.</h2>
+          </div>
+          <p class="sec-desc">
+            Kein anonymer Konzern, sondern echte Industriehydraulik auf Augenhöhe. Wählen Sie Ihre Stelle und senden Sie in 60 Sekunden Ihren Rückrufwunsch.
+          </p>
+        </div>
+
+        <div class="career-grid">
+          <div>
+            <div class="career-photo">
+              <img src="assets/photos/karriere_1.webp" alt="HSRR Team bei der Montage einer verchromten Großkolbenstange" loading="lazy" />
+            </div>
+            <div class="jobs-list" role="list">
+              <button type="button" class="job-card selected" data-role="Industriemechaniker / Mechatroniker / Monteur (m/w/d)">
+                <strong>Industriemechaniker / Mechatroniker / Monteur (m/w/d)</strong>
+                <small>Vollzeit · Oberhausen · Sofort</small>
+              </button>
+              <button type="button" class="job-card" data-role="Dreher/in (m/w/d)">
+                <strong>Dreher/in (m/w/d)</strong>
+                <small>Vollzeit · Großbearbeitung · Oberhausen</small>
+              </button>
+              <button type="button" class="job-card" data-role="Lackierer (m/w/d)">
+                <strong>Lackierer (m/w/d)</strong>
+                <small>Vollzeit · Industrielackierung · Oberhausen</small>
+              </button>
+              <button type="button" class="job-card" data-role="Fachkraft für Lagerlogistik (m/w/d)">
+                <strong>Fachkraft für Lagerlogistik (m/w/d)</strong>
+                <small>Vollzeit · Ersatzteillager · Oberhausen</small>
+              </button>
+              <button type="button" class="job-card" data-role="Sachbearbeiter Auftragsabwicklung (m/w/d)">
+                <strong>Sachbearbeiter Auftragsabwicklung (m/w/d)</strong>
+                <small>Vollzeit · Büro &amp; Disposition · Oberhausen</small>
+              </button>
+              <button type="button" class="job-card" data-role="Helfer / Allrounder (m/w/d)">
+                <strong>Helfer / Allrounder (m/w/d)</strong>
+                <small>Vollzeit · Werkstatt · Oberhausen</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="express-box">
+            <h3>60-Sekunden-Express-Bewerbung</h3>
+            <p class="sub">Ohne Anschreiben-Hürde direkt an Frau Janine Herberger-Wolters (<strong>jobs@hsrr.de</strong>).</p>
+            <form id="express-apply-form">
+              <div class="form-group">
+                <label for="apply-role">Gewünschte Position</label>
+                <select id="apply-role" name="role">
+                  <option>Industriemechaniker / Mechatroniker / Monteur (m/w/d)</option>
+                  <option>Dreher/in (m/w/d)</option>
+                  <option>Lackierer (m/w/d)</option>
+                  <option>Fachkraft für Lagerlogistik (m/w/d)</option>
+                  <option>Sachbearbeiter Auftragsabwicklung (m/w/d)</option>
+                  <option>Helfer / Allrounder (m/w/d)</option>
+                  <option>Initiativbewerbung</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="apply-name">Ihr Name</label>
+                <input id="apply-name" type="text" required placeholder="Max Mustermann" />
+              </div>
+              <div class="form-group">
+                <label for="apply-phone">Telefon oder E-Mail für schnellen Rückruf</label>
+                <input id="apply-phone" type="text" required placeholder="0171 / ... oder name@beispiel.de" />
+              </div>
+              <button type="submit" class="btn-chamfer" style="width:100%;">Express-Bewerbung absenden</button>
+              <div id="apply-feedback" class="form-feedback"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKTION 06: 24/7 NOTRUF & DIREKTANFRAGE -->
+    <section id="kontakt" class="emergency-band">
+      <div class="container emergency-grid">
+        <div>
+          <div class="sec-kicker" style="color:#ff3b47;">06 // 24-STUNDEN-NOTRUFSERVICE · 365 TAGE</div>
+          <h2 class="sec-title" style="color:#ffffff;">Stillstand? Wir kümmern uns sofort darum.</h2>
+          <a class="em-phone" href="tel:+4920885004112">+49 (0) 208 - 85 00 4-112</a>
+          <p style="color:#c8cdd6; max-width:540px; margin:0 0 26px;">
+            Zentrale Oberhausen: <strong style="color:#fff;">+49 (0) 208 - 85 00 4-0</strong> · E-Mail: <strong style="color:#fff;">info@hsrr.de</strong>.<br />
+            Schildern Sie uns das Problem — unsere Hydraulik-Spezialisten treten den Beweis an.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:14px;">
+            <a class="btn-chamfer" href="tel:+4920885004112">Notfall direkt melden</a>
+            <a class="btn-carbon" href="mailto:info@hsrr.de">E-Mail an info@hsrr.de</a>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <h3>Komponente oder Stillstand melden</h3>
+          <form id="inquiry-form">
+            <div class="form-group">
+              <label for="inq-comp" style="color:#c8cdd6;">Bauteil / Hersteller (z. B. Pumpe A4VSO, Ventil, Zylinder)</label>
+              <input id="inq-comp" type="text" required placeholder="z. B. Axialkolbenpumpe / Pressenzylinder" />
+            </div>
+            <div class="form-group">
+              <label for="inq-contact" style="color:#c8cdd6;">Ihr Name &amp; Rückrufnummer</label>
+              <input id="inq-contact" type="text" required placeholder="Firma · Ansprechpartner · Telefon" />
+            </div>
+            <div class="form-group">
+              <label for="inq-msg" style="color:#c8cdd6;">Kurze Problembeschreibung</label>
+              <textarea id="inq-msg" rows="3" placeholder="Druckverlust, Leckage, Stillstand, gewünschter Termin..."></textarea>
+            </div>
+            <button type="submit" class="btn-chamfer" style="width:100%;">Unverbindlich anfragen</button>
+            <div id="inquiry-feedback" class="form-feedback"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER & VERIFIZIERTES IMPRESSUM -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Hydraulik-Service Rhein-Ruhr GmbH</h4>
+          <p>Zum Eisenhammer 14–16a<br />46049 Oberhausen</p>
+          <p>Telefon: +49 (0) 208 - 85 00 4-0<br />24h-Notruf: +49 (0) 208 - 85 00 4-112<br />E-Mail: info@hsrr.de</p>
+        </div>
+        <div>
+          <h4>Impressum (§ 5 TMG)</h4>
+          <p>Geschäftsführer: Janine Herberger-Wolters, Thomas Wolters</p>
+          <p>Amtsgericht Duisburg · HRB 12764<br />USt-IdNr.: DE 121001243</p>
+        </div>
+        <div>
+          <h4>Leistungsbereiche</h4>
+          <p>Hydraulikpumpen &amp; -motoren<br />Hydraulikventile bis 420 bar<br />Hydraulikzylinder bis 13 m / 10 t<br />24/7-Pressen- &amp; Notrufservice</p>
+        </div>
+      </div>
+      <div class="footer-demo-note">
+        <span>PROJEKT EX · Modernisierungs-Vorschau (noindex, nofollow) — alle Angaben direkt aus hsrr.de</span>
+        <span>„Instandsetzung braucht Sicherheit!“</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
