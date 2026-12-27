@@ -1,0 +1,1020 @@
+/* FRE-BE Fensterbau GmbH — Flaggschiff v2 (Warm Architectural Gallery) */
+@import url("./assets/fonts/fonts.css");
+
+:root {
+  --alabaster: #F5F0E8;
+  --alabaster-pure: #FAF7F2;
+  --sandstone: #EAE2D4;
+  --sandstone-deep: #DDD3C2;
+  --espresso: #1B1815;
+  --espresso-soft: #28231E;
+  --ink-muted: #5F574F;
+  --copper: #C84B18;
+  --copper-hover: #A83B0F;
+  --copper-light: #E26934;
+  --emerald: #2B5B4C;
+  --line-light: rgba(27, 24, 21, 0.13);
+  --line-dark: rgba(245, 240, 232, 0.15);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--alabaster); color: var(--espresso); }
+body {
+  font-family: var(--font-sans);
+  background: var(--alabaster);
+  color: var(--espresso);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+.container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Shrinking Architectural Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(245, 240, 232, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line-light);
+  transition: padding 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  padding: 16px 0;
+}
+.site-header.scrolled {
+  padding: 10px 0;
+  box-shadow: 0 8px 28px rgba(27, 24, 21, 0.06);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-emblem {
+  width: 38px;
+  height: 38px;
+  background: var(--espresso);
+  color: var(--alabaster);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border-bottom: 3px solid var(--copper);
+}
+.brand-text strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.brand-text span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.main-nav a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--espresso);
+  position: relative;
+  padding: 4px 0;
+}
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--copper);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--ease-out);
+}
+.main-nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* =========================================================================
+   HIGH-END NON-PILL BUTTON VARIETY (4 DISTINCT ARCHITECTURAL FAMILIES)
+   ========================================================================= */
+/* 1. Chamfered Copper-Sweep Magnetic Button */
+.btn-copper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 28px;
+  background: var(--copper);
+  color: var(--alabaster-pure);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  overflow: hidden;
+  transition: transform 0.22s var(--ease-out), background 0.25s ease;
+}
+.btn-copper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--espresso);
+  transform: translateX(-102%);
+  transition: transform 0.38s var(--ease-out);
+  z-index: 0;
+}
+.btn-copper span, .btn-copper svg { position: relative; z-index: 1; }
+.btn-copper:hover { transform: translateY(-2px); }
+.btn-copper:hover::before { transform: translateX(0); }
+.btn-copper:active { transform: translateY(0) scale(0.98); }
+
+/* 2. Liquid-Glass Architectural Frame Button (NO flat pill!) */
+.btn-glass {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(27, 24, 21, 0.24);
+  color: var(--espresso);
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.22s var(--ease-out), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-glass::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--copper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s var(--ease-out);
+}
+.btn-glass:hover {
+  transform: translateY(-2px);
+  border-color: var(--espresso);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 24px rgba(27, 24, 21, 0.08);
+}
+.btn-glass:hover::after { transform: scaleX(1); }
+.btn-glass:active { transform: scale(0.98); }
+
+/* 3. Tactile 3D Espresso Block Button */
+.btn-tactile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  background: var(--espresso);
+  color: var(--alabaster-pure);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-bottom: 3px solid var(--copper);
+  box-shadow: 0 4px 0 rgba(27, 24, 21, 0.16);
+  transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out), background 0.2s ease;
+}
+.btn-tactile:hover {
+  background: var(--copper);
+  border-bottom-color: var(--espresso);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(27, 24, 21, 0.2);
+}
+.btn-tactile:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(27, 24, 21, 0.2);
+}
+
+/* 4. Kinetic Split Editorial Link Button */
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 0;
+  border-bottom: 1.5px solid var(--copper);
+  transition: gap 0.25s var(--ease-out), color 0.2s ease;
+}
+.btn-editorial:hover { gap: 18px; color: var(--copper); }
+
+/* =========================================================================
+   HERO: ASYMMETRIC 52/48 ARCHITECTURAL GALLERY + LIVE CYCLES 3D ABOVE FOLD
+   ========================================================================= */
+.hero {
+  position: relative;
+  padding: 56px 0 68px;
+  background:
+    radial-gradient(circle at 82% 24%, rgba(200, 75, 24, 0.07), transparent 46%),
+    linear-gradient(180deg, var(--alabaster) 0%, #EFE8DC 100%);
+  border-bottom: 1px solid var(--line-light);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: 52px;
+  align-items: center;
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 20px;
+}
+.kicker::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: var(--copper);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 5.4vw, 76px);
+  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 22px;
+}
+.hero h1 em {
+  color: var(--copper);
+  font-style: italic;
+  font-weight: 500;
+}
+.hero-lead {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  max-width: 540px;
+  margin-bottom: 30px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-light);
+}
+.metric-item strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--espresso);
+}
+.metric-item span {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Live 3D Hero Stage */
+.hero-3d-card {
+  position: relative;
+  background: var(--alabaster-pure);
+  border: 1px solid var(--line-light);
+  box-shadow: 0 28px 60px rgba(27, 24, 21, 0.11);
+  overflow: hidden;
+}
+.hero-3d-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  background: var(--espresso);
+  color: var(--alabaster);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.live-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--copper-light);
+  animation: pulseDot 2s infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.hero-3d-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #DFD9CF;
+  overflow: hidden;
+}
+.hero-3d-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-3d-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--alabaster-pure);
+  border-top: 1px solid var(--line-light);
+}
+.spec-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.spec-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--sandstone);
+  color: var(--espresso);
+}
+.spec-chip.emerald {
+  background: rgba(43, 91, 76, 0.12);
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+/* =========================================================================
+   SECTION 01: INTERACTIVE 360° CYCLES PBR SHOWCASE
+   ========================================================================= */
+.section {
+  padding: 88px 0;
+}
+.section-sand {
+  background: var(--sandstone);
+  border-bottom: 1px solid var(--line-light);
+}
+.section-dark {
+  background: var(--espresso);
+  color: var(--alabaster);
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.04;
+  font-weight: 600;
+}
+.section-sub {
+  max-width: 520px;
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+.section-dark .section-sub { color: rgba(245, 240, 232, 0.72); }
+
+.workbench-3d {
+  display: grid;
+  grid-template-columns: 1.38fr 0.62fr;
+  gap: 28px;
+  align-items: stretch;
+}
+.turntable-stage {
+  position: relative;
+  background: #E2DBD0;
+  border: 1px solid rgba(27, 24, 21, 0.16);
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+  aspect-ratio: 16 / 9;
+}
+.turntable-stage:active { cursor: grabbing; }
+.turntable-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.turntable-hud-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.hud-badge {
+  background: rgba(27, 24, 21, 0.84);
+  color: var(--alabaster);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  backdrop-filter: blur(8px);
+}
+.turntable-hud-bottom {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.orbit-toggle {
+  pointer-events: auto;
+  background: var(--alabaster-pure);
+  color: var(--espresso);
+  border: 1px solid rgba(27, 24, 21, 0.22);
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.2s, color 0.2s;
+}
+.orbit-toggle.active {
+  background: var(--copper);
+  color: var(--alabaster-pure);
+  border-color: var(--copper);
+}
+
+.workbench-panel {
+  background: var(--alabaster-pure);
+  border: 1px solid var(--line-light);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.angle-tabs {
+  display: grid;
+  gap: 10px;
+}
+.angle-tab {
+  text-align: left;
+  padding: 14px 16px;
+  border: 1px solid var(--line-light);
+  background: var(--alabaster);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s var(--ease-out);
+}
+.angle-tab:hover {
+  border-color: var(--espresso);
+  transform: translateX(3px);
+}
+.angle-tab.active {
+  background: var(--espresso);
+  color: var(--alabaster);
+  border-color: var(--espresso);
+  border-left: 4px solid var(--copper);
+}
+.angle-tab-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--copper);
+  text-transform: uppercase;
+}
+.angle-tab.active .angle-tab-num { color: var(--copper-light); }
+.angle-tab-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.angle-detail {
+  padding-top: 16px;
+  border-top: 1px solid var(--line-light);
+}
+.angle-detail h3 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.angle-detail p {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* =========================================================================
+   SECTION 02: HYPERFRAMES MOTION SHOWREEL (CINEMA STAGE)
+   ========================================================================= */
+.reel-frame {
+  border: 1px solid var(--line-dark);
+  background: #12100E;
+  overflow: hidden;
+  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.42);
+}
+.reel-video-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #12100E;
+}
+.reel-video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.reel-controls {
+  padding: 18px 22px;
+  background: var(--espresso-soft);
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.reel-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.reel-btn {
+  padding: 8px 16px;
+  background: rgba(245, 240, 232, 0.08);
+  border: 1px solid var(--line-dark);
+  color: var(--alabaster);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.2s, border-color 0.2s;
+}
+.reel-btn:hover { background: var(--copper); border-color: var(--copper); }
+.reel-progress-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(245, 240, 232, 0.14);
+  cursor: pointer;
+  position: relative;
+}
+.reel-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--copper-light);
+}
+.reel-time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(245, 240, 232, 0.72);
+  min-width: 84px;
+  text-align: right;
+}
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.chapter-btn {
+  text-align: left;
+  padding: 12px 14px;
+  background: rgba(245, 240, 232, 0.04);
+  border: 1px solid var(--line-dark);
+  color: rgba(245, 240, 232, 0.8);
+  transition: border-color 0.2s, background 0.2s;
+}
+.chapter-btn:hover { border-color: rgba(245, 240, 232, 0.45); }
+.chapter-btn.active {
+  background: rgba(200, 75, 24, 0.22);
+  border-color: var(--copper-light);
+  color: var(--alabaster);
+}
+.chapter-btn span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--copper-light);
+  margin-bottom: 3px;
+}
+.chapter-btn strong { font-size: 13px; font-weight: 600; }
+
+/* =========================================================================
+   SECTION 03: ARCHITECTURE PRODUCT BENTO
+   ========================================================================= */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 22px;
+}
+.bento-card {
+  background: var(--alabaster-pure);
+  border: 1px solid var(--line-light);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.bento-span-7 { grid-column: span 7; }
+.bento-span-5 { grid-column: span 5; }
+.bento-span-6 { grid-column: span 6; }
+.bento-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--sandstone);
+}
+.bento-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+.bento-card:hover .bento-img img { transform: scale(1.03); }
+.bento-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(27, 24, 21, 0.82);
+  color: var(--alabaster);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+}
+.bento-body {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.bento-body h3 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.1;
+}
+.bento-body p {
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+.bento-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.bento-list span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 10px;
+  border: 1px solid var(--line-light);
+  background: var(--alabaster);
+}
+
+/* =========================================================================
+   SECTION 04: VEKA SPECTRAL & FEINSTRUKTUR COLOR STUDIO
+   ========================================================================= */
+.color-studio {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+.swatch-preview {
+  padding: 36px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--alabaster);
+  border: 1px solid var(--line-light);
+  transition: background 0.35s var(--ease-out), color 0.35s ease;
+}
+.swatch-preview.light-swatch { color: var(--espresso); }
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.swatch-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--alabaster-pure);
+  border: 1px solid var(--line-light);
+  text-align: left;
+  transition: border-color 0.2s, transform 0.2s var(--ease-out);
+}
+.swatch-btn:hover { border-color: var(--espresso); transform: translateY(-2px); }
+.swatch-btn.active { border-color: var(--copper); box-shadow: inset 3px 0 0 var(--copper); }
+.swatch-chip {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+}
+.swatch-btn strong { display: block; font-size: 14px; }
+.swatch-btn small { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+
+/* =========================================================================
+   SECTION 05: 5 STEPS + AUTHENTIC 1993 TEAM & STORY
+   ========================================================================= */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 56px;
+}
+.step-box {
+  background: var(--alabaster-pure);
+  border: 1px solid var(--line-light);
+  border-top: 3px solid var(--copper);
+  padding: 22px 18px;
+}
+.step-box .num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--copper);
+  margin-bottom: 10px;
+}
+.step-box h4 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.step-box p { font-size: 13.5px; color: var(--ink-muted); }
+
+.story-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: center;
+  background: var(--alabaster-pure);
+  border: 1px solid var(--line-light);
+  padding: 36px;
+}
+.story-photo {
+  overflow: hidden;
+  border: 1px solid var(--line-light);
+}
+.story-photo img { width: 100%; height: auto; }
+.story-caption {
+  padding: 10px 14px;
+  background: var(--sandstone);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* =========================================================================
+   SECTION 06: KARRIERE & EXPRESS-BEWERBUNG (2 REAL OPEN ROLES)
+   ========================================================================= */
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.job-card {
+  background: rgba(245, 240, 232, 0.05);
+  border: 1px solid var(--line-dark);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.job-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  background: rgba(200, 75, 24, 0.24);
+  color: var(--copper-light);
+}
+.job-card h3 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--alabaster);
+}
+.job-card p { font-size: 15px; color: rgba(245, 240, 232, 0.76); }
+.job-perks {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(245, 240, 232, 0.85);
+}
+.job-perks li::before {
+  content: "— ";
+  color: var(--copper-light);
+}
+
+/* =========================================================================
+   SECTION 07: CONTACT / AUFMASS FORM & IMPRESSUM FOOTER
+   ========================================================================= */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 44px;
+  align-items: start;
+}
+.contact-card {
+  background: var(--espresso);
+  color: var(--alabaster);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.contact-card a.big-tel {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--copper-light);
+}
+.form-box {
+  background: var(--alabaster-pure);
+  border: 1px solid var(--line-light);
+  padding: 36px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+.field label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.field input, .field select, .field textarea {
+  padding: 13px 14px;
+  border: 1px solid rgba(27, 24, 21, 0.22);
+  background: var(--alabaster);
+  font: inherit;
+  font-size: 15px;
+  color: var(--espresso);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--copper);
+}
+.form-status {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--emerald);
+  font-weight: 600;
+  min-height: 22px;
+}
+
+.site-footer {
+  background: #141210;
+  color: rgba(245, 240, 232, 0.72);
+  padding: 48px 0 36px;
+  font-size: 13px;
+  border-top: 3px solid var(--copper);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line-dark);
+  margin-bottom: 20px;
+}
+.footer-grid h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--alabaster);
+  margin-bottom: 12px;
+}
+
+/* Modal for Express-Bewerbung */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 24, 21, 0.72);
+  backdrop-filter: blur(6px);
+  display: none;
+  place-items: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal-backdrop.open { display: grid; }
+.modal-box {
+  background: var(--alabaster-pure);
+  color: var(--espresso);
+  max-width: 540px;
+  width: 100%;
+  padding: 32px;
+  border-top: 4px solid var(--copper);
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-light);
+}
+
+/* =========================================================================
+   RESPONSIVE MOBILE (390x844 iOS SAFARI READY!)
+   ========================================================================= */
+@media (max-width: 1024px) {
+  .hero-grid, .workbench-3d, .color-studio, .story-split, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .bento-span-7, .bento-span-5, .bento-span-6 { grid-column: span 12; }
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .chapter-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .container { padding: 0 18px; }
+  .main-nav { display: none; }
+  .hero { padding: 28px 0 44px; }
+  .hero-grid { gap: 28px; }
+  .hero h1 { font-size: 42px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions a, .hero-actions button { width: 100%; }
+  .hero-metrics { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .metric-item strong { font-size: 16px; }
+  .section { padding: 56px 0; }
+  .jobs-grid, .steps-grid, .swatch-grid, .form-grid { grid-template-columns: 1fr; }
+  .story-split, .form-box, .contact-card, .workbench-panel { padding: 22px; }
+  .chapter-grid { grid-template-columns: 1fr 1fr; }
+  .reel-bar-row { flex-wrap: wrap; }
+}
