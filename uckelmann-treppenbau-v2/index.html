@@ -158,9 +158,10 @@
     .brand-text strong {
       display: block;
       font-family: var(--serif);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 600;
       line-height: 1.05;
+      white-space: nowrap;
       letter-spacing: 0.01em;
     }
     .brand-text span {
@@ -172,11 +173,12 @@
       color: var(--oak);
       margin-top: 2px;
     }
-    nav { display: flex; align-items: center; gap: 26px; }
+    nav { display: flex; align-items: center; gap: 22px; }
     nav a {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--ink-muted);
+      white-space: nowrap;
       position: relative;
       padding: 4px 0;
       transition: color 0.2s ease;
@@ -217,6 +219,7 @@
       color: var(--ink);
       padding: 10px 14px;
       border: 1px solid var(--line-strong);
+      white-space: nowrap;
       background: var(--surface);
       transition: border-color 0.2s ease, color 0.2s ease;
     }
@@ -895,6 +898,9 @@
       .container { padding: 0 18px; }
       .topbar { display: none; }
       .header-cta .phone-link { display: none; }
+      .brand-text strong { font-size: 17px; }
+      .brand-text span { font-size: 9.5px; letter-spacing: 0.1em; }
+      .nav-inner .btn-primary { padding: 10px 14px; font-size: 12.5px; }
       .hero { padding: 26px 0 44px; }
       .qs-tabs, .services-grid, .jobs-grid, .steps-grid, .reel-chapters, .form-row { grid-template-columns: 1fr; }
       .hero-fact-bar { grid-template-columns: 1fr; }
