@@ -599,4 +599,35 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   gap: 14px;
 }
 .reel-btn {
-  padding: 8px 16px;
+  padding: 8px 16px;@media (max-width: 1024px) {
+  .hero-grid, .workbench-3d, .color-studio, .story-split, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .bento-span-7, .bento-span-5, .bento-span-6 { grid-column: span 12; }
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .chapter-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .container { padding: 0 18px; }
+  .header-inner { gap: 10px; }
+  .main-nav { display: none; }
+  .site-header .btn-tactile { white-space: nowrap; font-size: 11.5px; padding: 10px 12px; }
+  .brand-text strong { font-size: 13px; }
+  .brand-text span { font-size: 10px; }
+  .hero { padding: 24px 0 40px; }
+  .hero-grid { gap: 24px; }
+  .hero h1 { font-size: 40px; margin-bottom: 14px; }
+  .hero-lead { font-size: 15px; margin-bottom: 18px; }
+  .hero-actions { flex-direction: column; margin-bottom: 20px; }
+  .hero-actions a, .hero-actions button { width: 100%; }
+  .hero-metrics { grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 16px; }
+  .metric-item strong { font-size: 15px; }
+  .section { padding: 52px 0; }
+  .hud-badge, .orbit-toggle { font-size: 9.5px; padding: 5px 8px; }
+  .jobs-grid, .steps-grid, .swatch-grid, .form-grid { grid-template-columns: 1fr; }
+  .story-split, .form-box, .contact-card, .workbench-panel { padding: 20px; }
+  .chapter-grid { grid-template-columns: 1fr 1fr; }
+  .reel-bar-row { flex-wrap: wrap; }
+}
