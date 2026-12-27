@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Uckelmann Treppenbau GmbH &amp; Co. KG — Maßtreppen für Eigenheime &amp; Luxusyachten seit 1910</title>
-  <meta name="description" content="Uckelmann Treppenbau in Ascheberg: Seit 1910 fertigen wir exklusive Massivholztreppen, Luxusyacht-Treppenhäuser und maßgefertigten Innenausbau im Materialmix aus Holz, Edelstahl, Glas und Leder.">
+  <title>Uckelmann Treppenbau — Maßtreppen seit 1910</title>
+  <meta name="description" content="Uckelmann Treppenbau in Ascheberg: Maßgefertigte Treppen für Eigenheime und Luxusyachten im Materialmix aus Holz, Edelstahl, Glas und Leder.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,13 +21,12 @@
       --oak-dark: #7B4D24;
       --oak-tint: #F7EFE6;
       --marine: #354D63;
-      --marine-tint: #EDF2F6;
       --line: rgba(26, 24, 22, 0.12);
       --line-strong: rgba(26, 24, 22, 0.24);
       --serif: 'Cormorant Garamond', Georgia, serif;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', monospace;
-      --max: 1240px;
+      --max: 1280px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,7 +35,7 @@
       font-family: var(--sans);
       color: var(--ink);
       background: var(--bg);
-      line-height: 1.6;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -45,31 +44,30 @@
 
     .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 28px; }
 
-    /* Non-Pill Architectural Buttons with Kinetic Hover & Click Feedback */
+    /* Non-Pill Architectural Buttons */
     .btn {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 14px 24px;
+      gap: 9px;
+      padding: 13px 22px;
       font-family: var(--sans);
       font-size: 14px;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
       border-radius: 2px;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
-      overflow: hidden;
       white-space: nowrap;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .btn:active { transform: translateY(1px) scale(0.985); }
     .btn-primary {
       background: var(--ink);
       color: #FFFFFF;
       border-color: var(--ink);
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+      clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
     }
     .btn-primary:hover {
       background: var(--oak);
@@ -77,14 +75,13 @@
       box-shadow: 0 10px 24px rgba(156, 102, 53, 0.24);
       transform: translateY(-1px);
     }
-    .btn-primary .arrow { transition: transform 0.22s ease; }
+    .btn-primary .arrow { transition: transform 0.2s ease; }
     .btn-primary:hover .arrow { transform: translateX(4px); }
 
     .btn-outline {
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--line-strong);
-      box-shadow: inset 0 0 0 0 var(--ink);
     }
     .btn-outline:hover {
       border-color: var(--ink);
@@ -102,35 +99,14 @@
       background: var(--oak-dark);
       border-color: var(--oak-dark);
       transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(123, 77, 36, 0.25);
     }
 
-    /* Top Utility Strip */
-    .topbar {
-      background: var(--surface-warm);
-      border-bottom: 1px solid var(--line);
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .topbar-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .topbar-dot { width: 6px; height: 6px; background: var(--oak); display: inline-block; margin-right: 6px; vertical-align: middle; }
-    .topbar-right { display: flex; align-items: center; gap: 18px; font-weight: 600; color: var(--ink); }
-    .topbar-right a:hover { color: var(--oak); }
-
-    /* Sticky Header */
+    /* Minimal Single-Line Sticky Header */
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(250, 250, 247, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
@@ -138,17 +114,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
+      height: 70px;
       gap: 20px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
+      flex-shrink: 0;
     }
     .brand-mark {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       border: 1.5px solid var(--ink);
       display: grid;
       place-items: center;
@@ -158,263 +135,163 @@
     .brand-text strong {
       display: block;
       font-family: var(--serif);
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 600;
-      line-height: 1.05;
+      line-height: 1;
       white-space: nowrap;
-      letter-spacing: 0.01em;
     }
     .brand-text span {
       display: block;
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 10px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--oak);
-      margin-top: 2px;
+      margin-top: 3px;
+      white-space: nowrap;
     }
-    nav { display: flex; align-items: center; gap: 22px; }
+    nav { display: flex; align-items: center; gap: 26px; }
     nav a {
       font-size: 13.5px;
       font-weight: 500;
       color: var(--ink-muted);
       white-space: nowrap;
-      position: relative;
-      padding: 4px 0;
-      transition: color 0.2s ease;
-    }
-    nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      height: 1.5px;
-      background: var(--oak);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.22s ease;
+      transition: color 0.18s ease;
     }
     nav a:hover { color: var(--ink); }
-    nav a:hover::after { transform: scaleX(1); }
     .job-count {
       display: inline-block;
-      margin-left: 5px;
+      margin-left: 4px;
       padding: 1px 6px;
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 600;
       background: var(--oak-tint);
       color: var(--oak-dark);
-      border: 1px solid rgba(156, 102, 53, 0.3);
     }
-    .header-cta { display: flex; align-items: center; gap: 12px; }
+    .header-cta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .phone-link {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       font-family: var(--mono);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink);
       padding: 10px 14px;
       border: 1px solid var(--line-strong);
-      white-space: nowrap;
       background: var(--surface);
+      white-space: nowrap;
       transition: border-color 0.2s ease, color 0.2s ease;
     }
     .phone-link:hover { border-color: var(--oak); color: var(--oak); }
 
-    /* HERO — Bright Daylight Editorial Split + Interactive Project Quick-Selector */
+    /* MAIN HERO: Giant Full-Bleed Bright Architectural Photo + Minimal Editorial Dock */
     .hero {
-      padding: 44px 0 64px;
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 70px);
+      min-height: 580px;
+      max-height: 830px;
+      overflow: hidden;
+      background: #EFECE6;
       border-bottom: 1px solid var(--line);
-      background: linear-gradient(180deg, #FAFAF7 0%, #F5F2EC 100%);
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
-      gap: 44px;
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      /* ZERO dark overlay — full bright sunlit staircase! */
+    }
+    .hero-overlay-container {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 42px;
+      gap: 24px;
+    }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(26, 24, 22, 0.14);
+      border-left: 3px solid var(--oak);
+      padding: 28px 32px;
+      max-width: 520px;
+      box-shadow: 0 20px 50px rgba(26, 24, 22, 0.10);
+    }
+    .hero-card h1 {
+      font-family: var(--serif);
+      font-size: clamp(38px, 4.4vw, 56px);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .hero-card p {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+    .hero-actions {
+      display: flex;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
+    .hero-photo-note {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(26, 24, 22, 0.12);
+      padding: 7px 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Section Defaults — Airy & Visual */
+    section { padding: 78px 0; }
     .kicker {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--oak);
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
-    .kicker::before {
-      content: "";
-      width: 28px;
-      height: 1.5px;
-      background: var(--oak);
-    }
-    .hero h1 {
-      font-family: var(--serif);
-      font-size: clamp(42px, 5vw, 64px);
-      font-weight: 500;
-      line-height: 1.03;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      margin-bottom: 18px;
-    }
-    .hero h1 em {
-      font-style: italic;
-      color: var(--oak-dark);
-    }
-    .hero-lead {
-      font-size: 16.5px;
-      line-height: 1.62;
-      color: var(--ink-muted);
-      max-width: 540px;
-      margin-bottom: 26px;
-    }
-
-    /* Interactive Quick-Selector Bar right in Hero */
-    .quick-selector {
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      padding: 18px;
-      margin-bottom: 22px;
-      box-shadow: 0 12px 32px rgba(26, 24, 22, 0.05);
-    }
-    .qs-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--ink-soft);
-      margin-bottom: 12px;
-    }
-    .qs-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .qs-tab {
-      text-align: left;
-      padding: 11px 12px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      cursor: pointer;
-      transition: all 0.18s ease;
-      font-family: var(--sans);
-    }
-    .qs-tab strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
-    .qs-tab span { display: block; font-size: 11.5px; color: var(--ink-soft); line-height: 1.3; }
-    .qs-tab:hover { border-color: var(--oak); background: var(--oak-tint); }
-    .qs-tab.active {
-      background: var(--ink);
-      border-color: var(--ink);
-    }
-    .qs-tab.active strong { color: #FFFFFF; }
-    .qs-tab.active span { color: rgba(255, 255, 255, 0.78); }
-    .qs-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .qs-actions .btn-primary { flex: 1; min-width: 220px; }
-
-    .hero-proof {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px 26px;
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-    .hero-proof span { display: inline-flex; align-items: center; gap: 7px; }
-    .hero-proof svg { color: var(--oak); flex-shrink: 0; }
-
-    /* Bright, Unobstructed Hero Photo Frame */
-    .hero-visual { position: relative; }
-    .hero-photo-frame {
-      position: relative;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      padding: 10px;
-      box-shadow: 0 24px 60px rgba(26, 24, 22, 0.09);
-    }
-    .hero-photo-frame img {
-      width: 100%;
-      aspect-ratio: 16 / 10.6;
-      object-fit: cover;
-      /* Zero dark overlay — crystal clear sunlit staircase! */
-    }
-    .photo-caption-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 6px 2px;
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-    .photo-caption-strip strong { color: var(--ink); font-weight: 600; }
-    .hero-fact-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--line);
-      border: 1px solid var(--line);
-      border-top: none;
-      margin-top: 14px;
-    }
-    .hero-fact {
-      background: var(--surface);
-      padding: 14px 16px;
-    }
-    .hero-fact strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 26px;
-      font-weight: 600;
-      line-height: 1.05;
-      color: var(--ink);
-    }
-    .hero-fact span {
-      display: block;
-      font-size: 12px;
-      color: var(--ink-soft);
-      margin-top: 3px;
-    }
-
-    /* Section Defaults */
-    section { padding: 84px 0; }
+    .kicker::before { content: ""; width: 22px; height: 1.5px; background: var(--oak); }
     .section-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 28px;
-      margin-bottom: 42px;
+      gap: 24px;
+      margin-bottom: 36px;
       flex-wrap: wrap;
     }
     .section-head h2 {
       font-family: var(--serif);
-      font-size: clamp(34px, 3.8vw, 48px);
+      font-size: clamp(32px, 3.6vw, 46px);
       font-weight: 500;
-      line-height: 1.08;
+      line-height: 1.06;
       color: var(--ink);
-      max-width: 680px;
     }
     .section-head p {
-      font-size: 15.5px;
+      font-size: 15px;
       color: var(--ink-muted);
-      max-width: 440px;
+      max-width: 400px;
     }
 
-    /* Section 2: Die 2 Welten & 4 Geschäftsfelder */
+    /* Section 2: Visual Services Grid (Big Images, Short Copy) */
     .services-section { background: var(--surface); border-bottom: 1px solid var(--line); }
     .services-grid {
       display: grid;
@@ -426,17 +303,16 @@
       border: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
     .service-card:hover {
       border-color: var(--oak);
-      transform: translateY(-3px);
-      box-shadow: 0 18px 40px rgba(26, 24, 22, 0.07);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(26, 24, 22, 0.06);
     }
     .service-media {
       position: relative;
       overflow: hidden;
-      border-bottom: 1px solid var(--line);
       aspect-ratio: 16 / 10;
       background: var(--surface-warm);
     }
@@ -444,14 +320,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.5s ease;
     }
     .service-card:hover .service-media img { transform: scale(1.03); }
     .media-note {
       position: absolute;
       left: 14px;
       bottom: 12px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.93);
       color: var(--ink);
       font-family: var(--mono);
       font-size: 11px;
@@ -460,83 +336,44 @@
       border-left: 3px solid var(--oak);
     }
     .service-body {
-      padding: 26px 28px 28px;
+      padding: 22px 24px 24px;
       display: flex;
       flex-direction: column;
       flex: 1;
-    }
-    .service-tag {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--marine);
-      margin-bottom: 8px;
+      gap: 8px;
     }
     .service-body h3 {
       font-family: var(--serif);
-      font-size: 29px;
+      font-size: 28px;
       font-weight: 500;
-      line-height: 1.12;
-      margin-bottom: 10px;
+      line-height: 1.1;
     }
-    .service-body p {
-      font-size: 14.5px;
-      color: var(--ink-muted);
-      margin-bottom: 16px;
-    }
-    .service-list {
-      list-style: none;
-      margin-bottom: 22px;
-      display: grid;
-      gap: 7px;
-      font-size: 13.5px;
-      color: var(--ink);
-    }
-    .service-list li {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .service-list li::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      background: var(--oak);
-      flex-shrink: 0;
-    }
-    .service-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .service-body p { font-size: 14.5px; color: var(--ink-muted); }
     .service-link {
+      margin-top: 8px;
+      align-self: flex-start;
       font-size: 13.5px;
       font-weight: 700;
       color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       background: none;
       border: none;
       cursor: pointer;
-      padding: 6px 0;
-      transition: color 0.2s ease;
+      padding: 4px 0;
+      transition: color 0.18s ease;
     }
     .service-link:hover { color: var(--oak); }
 
-    /* Section 3: Bright Blender Cycles PBR 3D Customer Explainer */
-    .showcase-3d {
-      background: var(--surface-warm);
-      border-bottom: 1px solid var(--line);
-    }
+    /* Section 3: 360° Blender Cycles PBR Model */
+    .showcase-3d { background: var(--surface-warm); border-bottom: 1px solid var(--line); }
     .grid-3d {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-      gap: 36px;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 32px;
       align-items: center;
     }
     .stage-3d {
       background: #F4F1EB;
       border: 1px solid var(--line-strong);
-      position: relative;
       user-select: none;
       -webkit-user-select: none;
       box-shadow: 0 20px 50px rgba(26, 24, 22, 0.07);
@@ -545,7 +382,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 18px;
+      padding: 12px 18px;
       background: var(--surface);
       border-bottom: 1px solid var(--line);
       font-size: 12px;
@@ -558,7 +395,6 @@
       gap: 8px;
       font-family: var(--mono);
       font-weight: 600;
-      color: var(--ink);
     }
     .stage-badge i { width: 8px; height: 8px; background: var(--oak); display: inline-block; }
     .stage-viewport {
@@ -570,12 +406,7 @@
       background: #ECE8E0;
     }
     .stage-viewport:active { cursor: grabbing; }
-    .stage-viewport img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-    }
+    .stage-viewport img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
     .drag-hint {
       position: absolute;
       right: 14px;
@@ -586,40 +417,20 @@
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 600;
-      color: var(--ink);
     }
     .stage-controls {
-      padding: 16px 18px;
+      padding: 14px 18px;
       background: var(--surface);
       border-top: 1px solid var(--line);
       display: grid;
-      gap: 12px;
+      gap: 10px;
     }
-    .slider-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .slider-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--oak);
-      cursor: pointer;
-    }
-    .deg-readout {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink);
-      min-width: 50px;
-      text-align: right;
-    }
-    .angle-btns {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .slider-row { display: flex; align-items: center; gap: 14px; }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--oak); cursor: pointer; }
+    .deg-readout { font-family: var(--mono); font-size: 12px; font-weight: 600; min-width: 44px; text-align: right; }
+    .angle-btns { display: flex; gap: 8px; flex-wrap: wrap; }
     .angle-btn {
-      padding: 8px 12px;
+      padding: 7px 12px;
       font-family: var(--sans);
       font-size: 12.5px;
       font-weight: 600;
@@ -627,152 +438,100 @@
       color: var(--ink-muted);
       border: 1px solid var(--line-strong);
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
     .angle-btn:hover { border-color: var(--oak); color: var(--ink); }
     .angle-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
 
-    .explain-3d { display: grid; gap: 18px; }
+    .explain-3d { display: grid; gap: 14px; }
     .explain-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-left: 3px solid var(--oak);
-      padding: 20px 22px;
+      padding: 18px 20px;
     }
     .explain-card.marine { border-left-color: var(--marine); }
-    .explain-card strong {
-      display: block;
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: var(--ink);
-    }
-    .explain-card p { font-size: 14px; color: var(--ink-muted); line-height: 1.55; }
+    .explain-card strong { display: block; font-size: 15.5px; font-weight: 700; margin-bottom: 4px; }
+    .explain-card p { font-size: 14px; color: var(--ink-muted); }
 
-    /* Section 4: HyperFrames Bright Architectural Showreel */
-    .reel-section {
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-    }
+    /* Section 4: HyperFrames Showreel */
+    .reel-section { background: var(--surface); border-bottom: 1px solid var(--line); }
     .reel-frame {
       border: 1px solid var(--line-strong);
       background: var(--bg);
-      padding: 14px;
-      box-shadow: 0 22px 54px rgba(26, 24, 22, 0.08);
+      padding: 12px;
+      box-shadow: 0 20px 50px rgba(26, 24, 22, 0.07);
     }
     .reel-video-wrap {
-      position: relative;
       aspect-ratio: 16 / 9;
       background: #F8F6F1;
       overflow: hidden;
       border: 1px solid var(--line);
     }
-    .reel-video-wrap video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .reel-video-wrap video { width: 100%; height: 100%; object-fit: cover; }
     .reel-chapters {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .chapter-btn {
       text-align: left;
-      padding: 12px 14px;
+      padding: 11px 14px;
       background: var(--surface);
       border: 1px solid var(--line);
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
       font-family: var(--sans);
     }
-    .chapter-btn span {
-      display: block;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--oak);
-      margin-bottom: 3px;
-    }
+    .chapter-btn span { display: block; font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--oak); margin-bottom: 2px; }
     .chapter-btn strong { font-size: 13.5px; color: var(--ink); }
     .chapter-btn:hover { border-color: var(--oak); background: var(--oak-tint); }
     .chapter-btn.active { border-color: var(--ink); background: var(--ink); }
     .chapter-btn.active span { color: #E2B88C; }
     .chapter-btn.active strong { color: #FFFFFF; }
 
-    /* Section 5: 4-Schritte-Ablauf + Tradition & Team */
+    /* Section 5: Compact Process + Heritage */
     .process-section { background: var(--bg); border-bottom: 1px solid var(--line); }
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-      margin-bottom: 54px;
+      gap: 16px;
+      margin-bottom: 42px;
     }
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 24px 22px;
-    }
-    .step-num {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--oak);
-      margin-bottom: 12px;
-      display: inline-block;
-      padding-bottom: 4px;
-      border-bottom: 2px solid var(--oak);
-    }
-    .step-card h3 { font-family: var(--serif); font-size: 25px; font-weight: 500; margin-bottom: 8px; }
-    .step-card p { font-size: 14px; color: var(--ink-muted); }
+    .step-card { background: var(--surface); border: 1px solid var(--line); padding: 20px; }
+    .step-num { font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--oak); display: block; margin-bottom: 8px; }
+    .step-card h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; margin-bottom: 6px; }
+    .step-card p { font-size: 13.5px; color: var(--ink-muted); }
 
-    .heritage-box {
+    .heritage-strip {
       background: var(--surface);
       border: 1px solid var(--line-strong);
+      padding: 28px 32px;
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
-      padding: 36px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
       align-items: center;
     }
-    .heritage-box h3 { font-family: var(--serif); font-size: 34px; font-weight: 500; line-height: 1.12; margin-bottom: 14px; }
-    .heritage-box p { font-size: 15px; color: var(--ink-muted); margin-bottom: 12px; }
-    .team-list {
-      display: grid;
-      gap: 10px;
-      border-left: 1px solid var(--line);
-      padding-left: 28px;
-    }
-    .team-item {
-      padding: 10px 14px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-    }
-    .team-item strong { display: block; font-size: 14.5px; color: var(--ink); }
-    .team-item span { font-size: 12.5px; color: var(--ink-soft); }
+    .heritage-strip h3 { font-family: var(--serif); font-size: 30px; font-weight: 500; margin-bottom: 8px; }
+    .heritage-strip p { font-size: 14.5px; color: var(--ink-muted); }
+    .team-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .team-chip { padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); }
+    .team-chip strong { display: block; font-size: 13.5px; }
+    .team-chip span { font-size: 12px; color: var(--ink-soft); }
 
-    /* Section 6: Karriere (2 echte offene Stellen + Kurzbewerbung) */
+    /* Section 6: Karriere (2 echte offene Stellen) */
     .jobs-section { background: var(--surface); border-bottom: 1px solid var(--line); }
-    .jobs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
+    .jobs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
     .job-card {
       background: var(--bg);
       border: 1px solid var(--line-strong);
-      padding: 30px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
+      gap: 12px;
     }
-    .job-meta {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    .job-meta { display: flex; gap: 8px; flex-wrap: wrap; }
     .job-chip {
       font-family: var(--mono);
       font-size: 11px;
@@ -783,94 +542,77 @@
       color: var(--ink-muted);
     }
     .job-chip.highlight { background: var(--oak-tint); border-color: rgba(156,102,53,0.35); color: var(--oak-dark); }
-    .job-card h3 { font-family: var(--serif); font-size: 31px; font-weight: 500; line-height: 1.12; margin-bottom: 10px; }
-    .job-card > p { font-size: 14.5px; color: var(--ink-muted); margin-bottom: 16px; }
-    .job-benefits { list-style: none; display: grid; gap: 7px; font-size: 13.5px; margin-bottom: 24px; }
-    .job-benefits li { display: flex; gap: 9px; align-items: baseline; }
-    .job-benefits li::before { content: "✓"; color: var(--oak); font-weight: 700; }
+    .job-card h3 { font-family: var(--serif); font-size: 29px; font-weight: 500; line-height: 1.1; }
+    .job-card p { font-size: 14px; color: var(--ink-muted); }
     .job-card .btn { margin-top: auto; align-self: flex-start; }
 
-    /* Section 7: Direkt-Anfrage & Termin */
+    /* Section 7: Direkt-Anfrage with Compact Project-Type Picker */
     .contact-section { background: var(--surface-warm); }
     .contact-grid {
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 40px;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 36px;
       align-items: start;
     }
-    .contact-info-card {
+    .contact-info-card, .inquiry-form {
       background: var(--surface);
       border: 1px solid var(--line-strong);
-      padding: 32px;
-      display: grid;
-      gap: 20px;
+      padding: 30px;
     }
-    .contact-info-card h3 { font-family: var(--serif); font-size: 32px; font-weight: 500; }
-    .c-row { padding-top: 14px; border-top: 1px solid var(--line); }
-    .c-row small { display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); margin-bottom: 4px; }
-    .c-row strong, .c-row a { font-size: 16px; font-weight: 600; color: var(--ink); }
+    .contact-info-card { display: grid; gap: 16px; }
+    .contact-info-card h3, .form-title { font-family: var(--serif); font-size: 30px; font-weight: 500; }
+    .c-row { padding-top: 12px; border-top: 1px solid var(--line); }
+    .c-row small { display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); margin-bottom: 3px; }
+    .c-row strong, .c-row a { font-size: 15.5px; font-weight: 600; }
     .c-row a:hover { color: var(--oak); }
 
-    .inquiry-form {
-      background: var(--surface);
+    .quick-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 18px; }
+    .qp-btn {
+      padding: 10px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg);
+      color: var(--ink);
       border: 1px solid var(--line-strong);
-      padding: 34px;
-      box-shadow: 0 20px 50px rgba(26, 24, 22, 0.06);
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
-    .form-title { font-family: var(--serif); font-size: 30px; font-weight: 500; margin-bottom: 6px; }
-    .form-sub { font-size: 14px; color: var(--ink-muted); margin-bottom: 22px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .qp-btn:hover { border-color: var(--oak); }
+    .qp-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
     .field input, .field select, .field textarea {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       font-family: var(--sans);
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--ink);
       background: var(--bg);
       border: 1px solid var(--line-strong);
       border-radius: 2px;
-      transition: border-color 0.18s ease, background 0.18s ease;
     }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none;
-      border-color: var(--oak);
-      background: #FFFFFF;
-    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--oak); background: #FFFFFF; }
     .form-feedback {
       display: none;
       margin-top: 14px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       background: var(--oak-tint);
       border-left: 3px solid var(--oak);
       font-size: 14px;
-      color: var(--ink);
     }
 
-    /* Footer */
     footer {
       background: var(--ink);
       color: rgba(255, 255, 255, 0.78);
-      padding: 46px 0 90px;
-      font-size: 13.5px;
+      padding: 40px 0 84px;
+      font-size: 13px;
     }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-    .footer-brand strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 24px;
-      color: #FFFFFF;
-      font-weight: 500;
-      margin-bottom: 6px;
-    }
-    .footer-legal { font-size: 12.5px; color: rgba(255, 255, 255, 0.6); max-width: 520px; line-height: 1.55; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+    .footer-brand strong { display: block; font-family: var(--serif); font-size: 22px; color: #FFFFFF; font-weight: 500; margin-bottom: 4px; }
+    .footer-legal { font-size: 12px; color: rgba(255, 255, 255, 0.6); max-width: 520px; line-height: 1.5; }
 
     /* Sticky Mobile Bar */
     .mobile-bar {
@@ -890,22 +632,23 @@
 
     @media (max-width: 1020px) {
       nav { display: none; }
-      .hero-grid, .grid-3d, .heritage-box, .contact-grid { grid-template-columns: 1fr; }
+      .grid-3d, .heritage-strip, .contact-grid { grid-template-columns: 1fr; }
       .steps-grid { grid-template-columns: repeat(2, 1fr); }
-      .team-list { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 22px; }
     }
     @media (max-width: 720px) {
-      .container { padding: 0 18px; }
-      .topbar { display: none; }
+      .container { padding: 0 16px; }
       .header-cta .phone-link { display: none; }
       .brand-text strong { font-size: 17px; }
-      .brand-text span { font-size: 9.5px; letter-spacing: 0.1em; }
-      .nav-inner .btn-primary { padding: 10px 14px; font-size: 12.5px; }
-      .hero { padding: 26px 0 44px; }
-      .qs-tabs, .services-grid, .jobs-grid, .steps-grid, .reel-chapters, .form-row { grid-template-columns: 1fr; }
-      .hero-fact-bar { grid-template-columns: 1fr; }
-      section { padding: 56px 0; }
-      .inquiry-form, .contact-info-card, .heritage-box { padding: 22px; }
+      .brand-text span { font-size: 9px; letter-spacing: 0.1em; }
+      .nav-inner .btn-primary { padding: 10px 13px; font-size: 12.5px; }
+      .hero { height: calc(100svh - 70px); min-height: 540px; }
+      .hero-overlay-container { padding-bottom: 84px; flex-direction: column; justify-content: flex-end; align-items: stretch; }
+      .hero-card { padding: 20px; max-width: 100%; }
+      .hero-photo-note { display: none; }
+      .hero-actions .btn { flex: 1; padding: 12px 14px; font-size: 13.5px; }
+      section { padding: 54px 0; }
+      .services-grid, .jobs-grid, .steps-grid, .reel-chapters, .form-row, .team-chips, .quick-pills { grid-template-columns: 1fr; }
+      .contact-info-card, .inquiry-form, .heritage-strip { padding: 20px; }
       .mobile-bar { display: flex; }
       footer { padding-bottom: 92px; }
     }
@@ -913,140 +656,61 @@
 </head>
 <body>
 
-  <!-- Top Utility Strip -->
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-left">
-        <span><span class="topbar-dot"></span>Mühlenflut 4, 59387 Ascheberg (Münsterland)</span>
-        <span>Mo.–Do. 07:00–16:00 · Fr. 07:00–12:00</span>
-      </div>
-      <div class="topbar-right">
-        <a href="tel:+492593433">Tel. 0 25 93 / 433</a>
-        <a href="mailto:info@uckelmann-treppenbau.de">info@uckelmann-treppenbau.de</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sticky Header -->
+  <!-- Clean Single-Line Sticky Header -->
   <header>
     <div class="container nav-inner">
       <a href="#" class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M3 19h5v-4h5v-4h5V7h3"/>
             <path d="M3 21h18" stroke="#9C6635"/>
           </svg>
         </span>
         <span class="brand-text">
           <strong>Uckelmann Treppenbau</strong>
-          <span>Meisterbetrieb seit 1910</span>
+          <span>Ascheberg · Seit 1910</span>
         </span>
       </a>
 
       <nav aria-label="Hauptnavigation">
-        <a href="#leistungen">Treppen &amp; Yachtbau</a>
-        <a href="#konstruktion-3d">3D-Konstruktion</a>
+        <a href="#leistungen">Leistungen</a>
+        <a href="#konstruktion-3d">3D-Modell</a>
         <a href="#showreel">Einblick</a>
-        <a href="#ablauf">Ablauf</a>
         <a href="#karriere">Karriere <span class="job-count">2</span></a>
       </nav>
 
       <div class="header-cta">
-        <a href="tel:+492593433" class="phone-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          0 25 93 / 433
-        </a>
-        <a href="#anfrage" class="btn btn-primary">Beratung anfragen <span class="arrow">→</span></a>
+        <a href="tel:+492593433" class="phone-link">0 25 93 / 433</a>
+        <a href="#anfrage" class="btn btn-primary">Anfragen <span class="arrow">→</span></a>
       </div>
     </div>
   </header>
 
-  <!-- HERO: Bright Daylight Editorial Split + Quick-Selector -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="kicker">Ascheberg · Seit 1910 · Eigenheim &amp; Megayacht</div>
-        <h1>Maßtreppen für <em>Eigenheime</em> &amp; Luxusyachten.</h1>
-        <p class="hero-lead">
-          Ob klassische Massivholztreppe oder internationale Megayacht-Anlage im Materialmix aus Holz, Edelstahl, Glas und Leder: Wir begleiten Ihr Projekt von der 3D-Planung im eigenen AV-Büro bis zum millimetergenauen Einbau vor Ort.
-        </p>
-
-        <!-- Direct Interactive Quick-Selector Bar -->
-        <div class="quick-selector">
-          <div class="qs-label">
-            <span>Was planen Sie?</span>
-            <span style="color:var(--oak); font-family:var(--mono);">1 Klick → Direkt-Anfrage</span>
-          </div>
-          <div class="qs-tabs" role="tablist" aria-label="Projektart wählen">
-            <button type="button" class="qs-tab active" data-project="Eigenheim-Treppe nach Maß">
-              <strong>Eigenheim-Treppe</strong>
-              <span>Massivholz, Kragarm, Glas</span>
-            </button>
-            <button type="button" class="qs-tab" data-project="Luxusyacht- & Objekt-Treppenhaus">
-              <strong>Yacht- &amp; Objektbau</strong>
-              <span>Internationale Montage</span>
-            </button>
-            <button type="button" class="qs-tab" data-project="Exklusiver Innenausbau & Maßmöbel">
-              <strong>Innenausbau</strong>
-              <span>Maßmöbel &amp; Materialmix</span>
-            </button>
-          </div>
-          <div class="qs-actions">
-            <button type="button" id="hero-start-btn" class="btn btn-primary">
-              <span id="hero-cta-label">Eigenheim-Treppe anfragen</span>
-              <span class="arrow">→</span>
-            </button>
-            <a href="tel:+492593433" class="btn btn-outline">Direkt anrufen</a>
-          </div>
-        </div>
-
-        <div class="hero-proof">
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-            Eigene 3D-CAD-Planung (AV-Büro)
-          </span>
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-            Beratung nach Termin auch flexibel
-          </span>
+  <!-- MAIN HERO: Full-Bleed Bright Sunlit Staircase Photo + Minimal Editorial Dock -->
+  <section class="hero" aria-label="Startbereich">
+    <img class="hero-bg" src="assets/img/hero-treppe.webp" alt="Ausführungsbeispiel: Freitragende Massivholztreppe in Eiche mit rahmenlosem VSG-Glasgeländer im Tageslicht">
+    <div class="container hero-overlay-container">
+      <div class="hero-card">
+        <h1>Maßtreppen seit 1910.</h1>
+        <p>Eigenheime &amp; Megayachten · Manufaktur aus Ascheberg</p>
+        <div class="hero-actions">
+          <a href="#anfrage" class="btn btn-primary">Treppe anfragen <span class="arrow">→</span></a>
+          <a href="tel:+492593433" class="btn btn-outline">0 25 93 / 433</a>
         </div>
       </div>
-
-      <div class="hero-visual">
-        <div class="hero-photo-frame">
-          <img src="assets/img/hero-treppe.webp" alt="Ausführungsbeispiel: Freitragende Massivholztreppe in Eiche mit rahmenlosem VSG-Glasgeländer">
-          <div class="photo-caption-strip">
-            <strong>Kragarmtreppe · Eiche Natur &amp; VSG-Glas</strong>
-            <span>Ausführungsbeispiel</span>
-          </div>
-        </div>
-        <div class="hero-fact-bar">
-          <div class="hero-fact">
-            <strong>Seit 1910</strong>
-            <span>Über 115 Jahre in Ascheberg</span>
-          </div>
-          <div class="hero-fact">
-            <strong>18–20</strong>
-            <span>Erfahrene Fachkräfte</span>
-          </div>
-          <div class="hero-fact">
-            <strong>Weltweit</strong>
-            <span>Eigenheim &amp; Megayachten</span>
-          </div>
-        </div>
-      </div>
+      <div class="hero-photo-note">Ausführungsbeispiel · Eiche &amp; VSG-Glas</div>
     </div>
   </section>
 
-  <!-- SECTION 2: Die 4 Geschäftsfelder -->
+  <!-- SECTION 2: 4 Leistungsfelder — Große Bilder, knapper Text -->
   <section id="leistungen" class="services-section">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="kicker">Geschäftsfelder &amp; Leistungen</div>
-          <h2>Zwei anspruchsvolle Welten, eine Meisterwerkstatt.</h2>
+          <div class="kicker">Geschäftsfelder</div>
+          <h2>Eigenheim, Luxusyacht &amp; Innenausbau.</h2>
         </div>
-        <p>Von der zeitlosen Massivholztreppe im Münsterland bis zum weltweit montierten Treppenhaus auf Luxus- und Megayachten.</p>
+        <p>Planung im eigenen AV-Büro, Fertigung in Ascheberg und weltweite Montage aus einer Hand.</p>
       </div>
 
       <div class="services-grid">
@@ -1056,17 +720,9 @@
             <span class="media-note">Ausführungsbeispiel · Eigenheim</span>
           </div>
           <div class="service-body">
-            <div class="service-tag">01 · Privatkunden &amp; Architekten</div>
-            <h3>Eigenheim- &amp; Architekturtreppen</h3>
-            <p>Klassische Massivholztreppen sowie moderne Kragarm-, Faltwerk- und Bolzenkonstruktionen — exakt auf Grundriss, Lichtführung und Wohnstil abgestimmt.</p>
-            <ul class="service-list">
-              <li>Freitragende Treppen, Wangentreppen &amp; Spindeltreppen</li>
-              <li>Individueller Materialmix: Holz, Edelstahl, Glas, Leder &amp; Stoff</li>
-              <li>Beratung, Aufmaß, Fertigung &amp; Montage aus einer Hand</li>
-            </ul>
-            <div class="service-foot">
-              <button type="button" class="service-link" data-select-project="Eigenheim-Treppe nach Maß">Eigenheim-Projekt anfragen →</button>
-            </div>
+            <h3>Eigenheim-Treppen</h3>
+            <p>Massivholz-, Kragarm- und Faltwerktreppen im Materialmix aus Holz, Edelstahl, Glas und Leder.</p>
+            <button type="button" class="service-link" data-select-project="Eigenheim-Treppe nach Maß">Eigenheim anfragen →</button>
           </div>
         </article>
 
@@ -1076,17 +732,9 @@
             <span class="media-note">Ausführungsbeispiel · Luxus- &amp; Megayacht</span>
           </div>
           <div class="service-body">
-            <div class="service-tag">02 · Internationale Spezialisierung</div>
-            <h3>Treppen- &amp; Innenausbau für Luxusyachten</h3>
-            <p>Unsere besondere Spezialität: Wir konstruieren, fertigen und montieren hochkomplexe Treppenhäuser für internationale Luxus- und Megayachten.</p>
-            <ul class="service-list">
-              <li>Höchste Maßhaltigkeit für Werften &amp; Yacht-Ausbauer</li>
-              <li>Komplexe Freiformen mit Edelstahl V4A, Glas &amp; Lederhandläufen</li>
-              <li>Weltweite Montageleitung direkt durch unser Ascheberger Team</li>
-            </ul>
-            <div class="service-foot">
-              <button type="button" class="service-link" data-select-project="Luxusyacht- & Objekt-Treppenhaus">Yacht- oder Werftprojekt anfragen →</button>
-            </div>
+            <h3>Luxus- &amp; Megayachten</h3>
+            <p>Unsere internationale Spezialität: komplexe Treppenhäuser für Werften weltweit — inkl. Montage vor Ort.</p>
+            <button type="button" class="service-link" data-select-project="Luxusyacht- & Objekt-Treppenhaus">Yachtprojekt anfragen →</button>
           </div>
         </article>
 
@@ -1096,62 +744,46 @@
             <span class="media-note">Ausführungsbeispiel · Innenausbau</span>
           </div>
           <div class="service-body">
-            <div class="service-tag">03 · Maßmöbel &amp; Raumgestaltung</div>
-            <h3>Exklusiver Innenausbau &amp; Möbelkonstruktion</h3>
-            <p>Wenn Treppe, Wandverkleidung und Einbaumöbel nahtlos ineinander übergehen: Maßgeschneiderter Innenausbau aus demselben Stammholz und Guss.</p>
-            <ul class="service-list">
-              <li>Einbauschränke, Garderoben &amp; Treppen-Unterbauten nach Maß</li>
-              <li>Präzise Oberflächenabstimmung auf Böden und Türen</li>
-              <li>Handwerkliche Einzelanfertigung statt Serienware</li>
-            </ul>
-            <div class="service-foot">
-              <button type="button" class="service-link" data-select-project="Exklusiver Innenausbau & Maßmöbel">Innenausbau anfragen →</button>
-            </div>
+            <h3>Exklusiver Innenausbau</h3>
+            <p>Maßgefertigte Einbaumöbel und Wandverkleidungen, nahtlos abgestimmt auf Ihre Treppe.</p>
+            <button type="button" class="service-link" data-select-project="Exklusiver Innenausbau & Maßmöbel">Innenausbau anfragen →</button>
           </div>
         </article>
 
         <article class="service-card">
           <div class="service-media">
             <img src="assets/img/werkstatt.webp" alt="Ausführungsbeispiel 3D-CAD Planung und Werkstatt">
-            <span class="media-note">Ausführungsbeispiel · AV-Büro &amp; Fertigung</span>
+            <span class="media-note">Ausführungsbeispiel · AV-Büro &amp; Werkstatt</span>
           </div>
           <div class="service-body">
-            <div class="service-tag">04 · Ingenieur- &amp; Meisterkompetenz</div>
-            <h3>3D-Planung am Computer &amp; eigene Fertigung</h3>
-            <p>Unser eigenes Planungs- und AV-Büro visualisiert Ihre Treppe vorab dreidimensional — für volle Kostensicherheit, Statik-Klarheit und perfekte Passform.</p>
-            <ul class="service-list">
-              <li>3D-CAD-Konstruktion mit direkter Werkstatt-Anbindung</li>
-              <li>Feste Ansprechpartner in Planung &amp; Arbeitsvorbereitung</li>
-              <li>Saubere, termintreue Montage vor Ort</li>
-            </ul>
-            <div class="service-foot">
-              <button type="button" class="service-link" data-select-project="Beratungstermin & 3D-Planung">Planungstermin vereinbaren →</button>
-            </div>
+            <h3>3D-Planung &amp; Fertigung</h3>
+            <p>Millimetergenaue 3D-CAD-Konstruktion direkt gekoppelt mit unserer 18–20-köpfigen Meisterwerkstatt.</p>
+            <button type="button" class="service-link" data-select-project="Beratungstermin & 3D-Planung">Planungstermin anfragen →</button>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 3: Interaktives Blender-Cycles-PBR 360°-Konstruktionsmodell -->
+  <!-- SECTION 3: Interaktives Blender-Cycles-PBR 360°-Schnittmodell -->
   <section id="konstruktion-3d" class="showcase-3d">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="kicker">360°-Konstruktions-Erklärer</div>
-          <h2>So entsteht eine freitragende Maßtreppe im Detail.</h2>
+          <div class="kicker">360°-Schnittmodell</div>
+          <h2>Präzision bis in den Wandanker.</h2>
         </div>
-        <p>Drehen Sie das Schnittmodell per Maus, Finger oder Regler — und sehen Sie, wie Massivholz, Stahl-Wandanker, Glas und Leder zusammenspielen.</p>
+        <p>Drehen Sie das Modell per Maus, Finger oder Regler.</p>
       </div>
 
       <div class="grid-3d">
         <div class="stage-3d">
           <div class="stage-header">
             <span class="stage-badge"><i></i>360° Schnittmodell · Eiche / V4A / VSG-Glas</span>
-            <span style="font-family:var(--mono); color:var(--ink-soft);">24 Ansichten · Interaktiv</span>
+            <span style="font-family:var(--mono); color:var(--ink-soft);">24 Ansichten</span>
           </div>
           <div class="stage-viewport" id="turntable-viewport" aria-label="Interaktives 360-Grad-Treppenmodell">
-            <img id="turntable-img" src="assets/3d/frame_00.webp" alt="360-Grad Schnittmodell einer freitragenden Massivholztreppe mit Stahl-Wandanker, Glasgeländer und Lederhandlauf">
+            <img id="turntable-img" src="assets/3d/frame_00.webp" alt="360-Grad Schnittmodell einer freitragenden Massivholztreppe">
             <div class="drag-hint">← Ziehen zum Drehen →</div>
           </div>
           <div class="stage-controls">
@@ -1170,36 +802,33 @@
 
         <div class="explain-3d">
           <div class="explain-card">
-            <strong>1. Massivholz-Trittstufen mit Bronze-Einlage</strong>
-            <p>Ausgewählte europäische Eiche (68 mm Stärke), sauber gefast und natürlich geölt — für spürbare Wertigkeit bei jedem Schritt und jahrzehntelange Formstabilität.</p>
+            <strong>Massivholz-Eiche (68 mm)</strong>
+            <p>Handverlesene Trittstufen mit bündiger Bronze-Einlage — formstabil und natürlich geölt.</p>
           </div>
           <div class="explain-card marine">
-            <strong>2. Verdeckte Stahl-Wandwange &amp; Trittschalldämmung</strong>
-            <p>Doppelte V4A-Tragbolzen mit elastischer Schallentkopplung übertragen Lasten sicher in den Wandträger — ohne Knarren und ohne sichtbare Stützen im Raum.</p>
+            <strong>Stahl-Wandwange &amp; Trittschalldämmung</strong>
+            <p>Doppelte V4A-Tragbolzen mit elastischer Schallentkopplung für knarrfreie Statik.</p>
           </div>
           <div class="explain-card">
-            <strong>3. Rahmenloses VSG-Glas &amp; handgenähter Lederhandlauf</strong>
-            <p>Gedrehte Edelstahl-Punkthalter tragen das Verbundsicherheitsglas; der warme Lederhandlauf verbindet Haptik und Sicherheit wie im Yachtbau.</p>
+            <strong>VSG-Glas &amp; Lederhandlauf</strong>
+            <p>Gedrehte Edelstahl-Punkthalter und handgenähter Lederhandlauf auf Yachtbau-Niveau.</p>
           </div>
-          <div style="padding-top:6px;">
-            <button type="button" class="btn btn-oak" data-select-project="Beratungstermin & 3D-Planung" style="width:100%;">
-              Eigene Treppe in 3D planen lassen →
-            </button>
-          </div>
+          <button type="button" class="btn btn-oak" data-select-project="Beratungstermin & 3D-Planung" style="width:100%;">
+            Eigene Treppe in 3D planen →
+          </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 4: Echtes HyperFrames-CLI Showreel -->
+  <!-- SECTION 4: HyperFrames Showreel -->
   <section id="showreel" class="reel-section">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="kicker">Atelier-Einblick in 12 Sekunden</div>
-          <h2>Von der 3D-Zeichnung bis zur fertigen Treppe.</h2>
+          <div class="kicker">Einblick in 12 Sekunden</div>
+          <h2>Von der 3D-Zeichnung bis zur Montage.</h2>
         </div>
-        <p>Springen Sie direkt in die vier Stationen unserer Arbeit — Tradition seit 1910, AV-Planung, Materialmix und internationale Projekte.</p>
       </div>
 
       <div class="reel-frame">
@@ -1217,75 +846,45 @@
           </button>
           <button type="button" class="chapter-btn" data-time="6.2">
             <span>00:06 · KAPITEL 03</span>
-            <strong>Holz, Stahl, Glas &amp; Leder</strong>
+            <strong>Materialmix</strong>
           </button>
           <button type="button" class="chapter-btn" data-time="9.2">
             <span>00:09 · KAPITEL 04</span>
-            <strong>Eigenheim &amp; Megayacht</strong>
+            <strong>Eigenheim &amp; Yacht</strong>
           </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 5: Ablauf & Tradition/Team -->
+  <!-- SECTION 5: 4 Schritte + Tradition -->
   <section id="ablauf" class="process-section">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="kicker">Klarer Projektablauf</div>
-          <h2>In 4 Schritten zu Ihrer Maßtreppe.</h2>
+          <div class="kicker">Ablauf &amp; Manufaktur</div>
+          <h2>In 4 Schritten zu Ihrer Treppe.</h2>
         </div>
-        <p>Keine unklaren Schnittstellen: Beratung, 3D-Konstruktion, Fertigung und Montage bleiben komplett in unserer Hand.</p>
       </div>
 
       <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-num">SCHRITT 01</span>
-          <h3>Persönliche Beratung</h3>
-          <p>Wir besprechen Ihren Grundriss, Ihre Wünsche und mögliche Konstruktionen — telefonisch, per Mail oder nach Termin in Ascheberg.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">SCHRITT 02</span>
-          <h3>Material &amp; 3D-Planung</h3>
-          <p>Unser AV-Büro erstellt die exakte 3D-Konstruktion am Computer und stimmt Holzart, Edelstahl, Glas und Leder mit Ihnen ab.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">SCHRITT 03</span>
-          <h3>Fertigung in Ascheberg</h3>
-          <p>Unsere 18–20 Fachkräfte fertigen jede Stufe, Wange und Verbindung millimetergenau in unserer eigenen Tischlerei.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">SCHRITT 04</span>
-          <h3>Präzise Montage vor Ort</h3>
-          <p>Unser erfahrenes Montageteam baut Ihre Treppe sauber, pünktlich und passgenau ein — im Eigenheim wie auf internationalen Yachten.</p>
-        </div>
+        <div class="step-card"><span class="step-num">01</span><h3>Beratung</h3><p>Grundriss, Stil &amp; Möglichkeiten im direkten Gespräch.</p></div>
+        <div class="step-card"><span class="step-num">02</span><h3>3D-Planung</h3><p>Exakte CAD-Visualisierung &amp; Materialauswahl im AV-Büro.</p></div>
+        <div class="step-card"><span class="step-num">03</span><h3>Fertigung</h3><p>Präzisionsbau in unserer Ascheberger Tischlerei.</p></div>
+        <div class="step-card"><span class="step-num">04</span><h3>Montage</h3><p>Sauberer Einbau vor Ort — regional &amp; weltweit.</p></div>
       </div>
 
-      <div class="heritage-box">
+      <div class="heritage-strip">
         <div>
-          <div class="kicker">Über 115 Jahre Meisterhandwerk</div>
-          <h3>Tradition seit 1910 — heute in neuer Generation.</h3>
-          <p>Am 26. Oktober 1910 gründete Tischlermeister Josef Uckelmann den Betrieb in Ascheberg. Über Franz Uckelmann (ab 1952) und Tischlermeister Robert Beckmann (ab 1990) wuchs die Werkstatt zu einer gefragten Adresse für anspruchsvollen Treppenbau.</p>
-          <p>Seit dem 1. Januar 2026 führt <strong>Laura Fleckmann</strong> (Ingenieurin und Tischlergesellin) das Unternehmen gemeinsam mit einem eingespielten Team — mit Handwerkskunst und Mut zur Innovation.</p>
+          <div class="kicker">Seit 26. Oktober 1910</div>
+          <h3>Über 115 Jahre Meisterhandwerk in Ascheberg.</h3>
+          <p>Gegründet von Josef Uckelmann, heute seit Januar 2026 geführt von Ingenieurin und Tischlergesellin <strong>Laura Fleckmann</strong> mit 18–20 erfahrenen Fachkräften.</p>
         </div>
-        <div class="team-list">
-          <div class="team-item">
-            <strong>Laura Fleckmann</strong>
-            <span>Geschäftsführerin · Ingenieurin &amp; Tischlergesellin</span>
-          </div>
-          <div class="team-item">
-            <strong>Robert Beckmann</strong>
-            <span>Prokurist &amp; Tischlermeister</span>
-          </div>
-          <div class="team-item">
-            <strong>Martina Beckmann</strong>
-            <span>Assistenz der Geschäftsführung</span>
-          </div>
-          <div class="team-item">
-            <strong>Andreas Hartmann &amp; Florian Schlüter</strong>
-            <span>Planung &amp; AV-Büro</span>
-          </div>
+        <div class="team-chips">
+          <div class="team-chip"><strong>Laura Fleckmann</strong><span>Geschäftsführerin</span></div>
+          <div class="team-chip"><strong>Robert Beckmann</strong><span>Prokurist &amp; Meister</span></div>
+          <div class="team-chip"><strong>Martina Beckmann</strong><span>Assistenz der GF</span></div>
+          <div class="team-chip"><strong>A. Hartmann &amp; F. Schlüter</strong><span>Planung &amp; AV-Büro</span></div>
         </div>
       </div>
     </div>
@@ -1296,27 +895,20 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="kicker">Karriere in Ascheberg · 2 offene Stellen</div>
+          <div class="kicker">Karriere · 2 offene Stellen</div>
           <h2>Handwerk, das um die Welt geht.</h2>
         </div>
-        <p>Werde Teil unseres 18–20-köpfigen Teams in Ascheberg — mit Vergütung über Tarif und außergewöhnlichen Projekten vom Eigenheim bis zur Megayacht.</p>
+        <p>Über Tarif bezahlt, familiäres Team in Ascheberg und außergewöhnliche Projekte.</p>
       </div>
 
       <div class="jobs-grid">
         <article class="job-card">
           <div class="job-meta">
-            <span class="job-chip highlight">Ab sofort · Vollzeit</span>
+            <span class="job-chip highlight">Vollzeit · Über Tarif</span>
             <span class="job-chip">Werkstatt &amp; Montage</span>
-            <span class="job-chip">Über Tarif</span>
           </div>
           <h3>Tischler / Holztechniker (m/w/d)</h3>
-          <p>Für unsere Werkstatt in Ascheberg sowie spannende internationale Montagen auf Luxus- und Megayachten suchen wir erfahrene Tischler:innen oder Holztechniker:innen.</p>
-          <ul class="job-benefits">
-            <li>Leistungsgerechte Vergütung über dem üblichen Tarif</li>
-            <li>Möglichkeit auf die Montage- oder Projektleitung</li>
-            <li>Abwechslungsreiche internationale Yacht- &amp; Eigenheimprojekte</li>
-            <li>Weiterbildungen &amp; familiäres, wertschätzendes Team</li>
-          </ul>
+          <p>Werkstatt in Ascheberg &amp; internationale Yachtmontagen, Perspektive auf Montage-/Projektleitung und Weiterbildungen.</p>
           <button type="button" class="btn btn-primary" data-select-job="Bewerbung: Tischler / Holztechniker (m/w/d)">
             In 60 Sek. bewerben <span class="arrow">→</span>
           </button>
@@ -1325,59 +917,53 @@
         <article class="job-card">
           <div class="job-meta">
             <span class="job-chip highlight">Ausbildung · 3 Jahre</span>
-            <span class="job-chip">Ascheberg / Lüdinghausen</span>
-            <span class="job-chip">Deutschlandticket</span>
+            <span class="job-chip">Über Tarif + Deutschlandticket</span>
           </div>
           <h3>Auszubildende Tischler (m/w/d)</h3>
-          <p>Starte deine 3-jährige Ausbildung in einem Traditionsbetrieb, in dem du echte Maßarbeit für Eigenheime und internationale Luxusyachten lernst.</p>
-          <ul class="job-benefits">
-            <li>Vergütung über Tarif + Urlaubs- &amp; Weihnachtsgeld</li>
-            <li>Deutschlandticket, Arbeitskleidung &amp; digitales Berichtsheft</li>
-            <li>Möglichkeit auf ein Auslandspraktikum &amp; sehr gute Übernahmechancen</li>
-            <li>Strukturierter Ausbildungsplan (Berufskolleg Lüdinghausen)</li>
-          </ul>
+          <p>Urlaubs- &amp; Weihnachtsgeld, digitales Berichtsheft, Auslandspraktikum und sehr gute Übernahmechancen.</p>
           <button type="button" class="btn btn-primary" data-select-job="Bewerbung: Auszubildende Tischler (m/w/d)">
-            Ausbildungsplatz anfragen <span class="arrow">→</span>
+            Ausbildung anfragen <span class="arrow">→</span>
           </button>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 7: Direkt-Anfrage & Kontakt -->
+  <!-- SECTION 7: Direkt-Anfrage -->
   <section id="anfrage" class="contact-section">
     <div class="container">
       <div class="contact-grid">
         <div class="contact-info-card">
           <div>
-            <div class="kicker">Direkter Kontakt</div>
-            <h3>Sprechen Sie direkt mit unserem Team.</h3>
+            <div class="kicker">Kontakt</div>
+            <h3>Direkt in Ascheberg.</h3>
           </div>
-          <p style="font-size:14.5px; color:var(--ink-muted);">
-            Für Beratungsgespräche vereinbaren wir gerne telefonisch oder per E-Mail einen persönlichen Termin — nach Absprache auch außerhalb der regulären Geschäftszeiten.
-          </p>
           <div class="c-row">
             <small>Telefon</small>
             <a href="tel:+492593433">0 25 93 / 433</a>
           </div>
           <div class="c-row">
-            <small>E-Mail (Projekte &amp; Bewerbungen)</small>
+            <small>E-Mail</small>
             <a href="mailto:info@uckelmann-treppenbau.de">info@uckelmann-treppenbau.de</a><br>
-            <span style="font-size:13px; color:var(--ink-soft);">Bewerbungen direkt an: fleckmann@uckelmann-treppenbau.de</span>
+            <span style="font-size:12.5px; color:var(--ink-soft);">Bewerbung: fleckmann@uckelmann-treppenbau.de</span>
           </div>
           <div class="c-row">
-            <small>Standort &amp; Geschäftszeiten</small>
+            <small>Standort &amp; Zeiten</small>
             <strong>Mühlenflut 4, 59387 Ascheberg</strong><br>
-            <span style="font-size:13.5px; color:var(--ink-muted);">Mo.–Do. 07:00–16:00 Uhr · Fr. 07:00–12:00 Uhr</span>
+            <span style="font-size:13px; color:var(--ink-muted);">Mo.–Do. 07:00–16:00 · Fr. 07:00–12:00</span>
           </div>
         </div>
 
         <form class="inquiry-form" id="inquiry-form">
-          <div class="form-title">Unverbindliche Projekt- oder Bewerbungsanfrage</div>
-          <p class="form-sub">Wählen Sie Ihr Anliegen — wir melden uns persönlich für eine erste fachmännische Einschätzung oder Terminabsprache.</p>
+          <div class="form-title">Projekt oder Termin anfragen</div>
+          <div class="quick-pills" role="group" aria-label="Projektart schnell wählen">
+            <button type="button" class="qp-btn active" data-qp="Eigenheim-Treppe nach Maß">Eigenheim-Treppe</button>
+            <button type="button" class="qp-btn" data-qp="Luxusyacht- & Objekt-Treppenhaus">Yacht- &amp; Objektbau</button>
+            <button type="button" class="qp-btn" data-qp="Exklusiver Innenausbau & Maßmöbel">Innenausbau</button>
+          </div>
 
           <div class="field">
-            <label for="project-type">Worum geht es?</label>
+            <label for="project-type">Anliegen</label>
             <select id="project-type" name="projectType">
               <option value="Eigenheim-Treppe nach Maß">Eigenheim-Treppe nach Maß</option>
               <option value="Luxusyacht- & Objekt-Treppenhaus">Luxusyacht- &amp; Objekt-Treppenhaus</option>
@@ -1390,42 +976,29 @@
 
           <div class="form-row">
             <div class="field" style="margin-bottom:0;">
-              <label for="name">Ihr Name *</label>
+              <label for="name">Name *</label>
               <input type="text" id="name" name="name" placeholder="Vor- und Nachname" required>
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label for="phone">Telefon / Rückrufnummer *</label>
-              <input type="tel" id="phone" name="phone" placeholder="z. B. 02593 ..." required>
+              <label for="phone">Telefon *</label>
+              <input type="tel" id="phone" name="phone" placeholder="Rückrufnummer" required>
             </div>
           </div>
 
-          <div class="form-row" style="margin-top:14px;">
-            <div class="field" style="margin-bottom:0;">
-              <label for="email">E-Mail-Adresse</label>
-              <input type="email" id="email" name="email" placeholder="name@beispiel.de">
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="city">Ort / Bauvorhaben</label>
-              <input type="text" id="city" name="city" placeholder="z. B. Münster, Ascheberg, Werft ...">
-            </div>
+          <div class="field" style="margin-top:12px;">
+            <label for="message">Kurze Info (optional)</label>
+            <textarea id="message" name="message" rows="2" placeholder="Ort, Treppenwunsch oder kurzer Hinweis ..."></textarea>
           </div>
 
-          <div class="field" style="margin-top:14px;">
-            <label for="message">Kurze Beschreibung (optional)</label>
-            <textarea id="message" name="message" rows="3" placeholder="Treppenform, Materialwunsch, geplanter Zeitraum oder kurzer Hinweis zu Ihrer Bewerbung ..."></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width:100%; padding:16px 24px;">
-            Anfrage vorbereiten &amp; absenden <span class="arrow">→</span>
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:15px 22px;">
+            Unverbindlich anfragen <span class="arrow">→</span>
           </button>
-
           <div class="form-feedback" id="form-feedback" role="status"></div>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -1433,61 +1006,46 @@
         <div>Mühlenflut 4 · 59387 Ascheberg · Tel. 0 25 93 / 433 · info@uckelmann-treppenbau.de</div>
       </div>
       <div class="footer-legal">
-        Amtsgericht Coesfeld, HRA 7957 · Persönlich haftende Gesellschafterin: Beckmann Verwaltungs GmbH (HRB 15932), vertreten durch Geschäftsführerin Laura Fleckmann · Handwerkskammer Münster (Betriebs-Nr. 41583517).<br>
-        Unverbindlicher Design- &amp; Modernisierungsentwurf · Gezeigte Raum- &amp; Werkstattfotos sind als Ausführungsbeispiele gekennzeichnet.
+        AG Coesfeld, HRA 7957 · Beckmann Verwaltungs GmbH (HRB 15932), GF Laura Fleckmann · HWK Münster (Nr. 41583517).<br>
+        Unverbindlicher Design-Entwurf · Raum- &amp; Werkstattbilder sind als Ausführungsbeispiele gekennzeichnet.
       </div>
     </div>
   </footer>
 
-  <!-- Sticky Mobile Conversion Bar -->
+  <!-- Sticky Mobile Bar -->
   <div class="mobile-bar" aria-label="Schnellkontakt">
     <a href="tel:+492593433" class="btn btn-outline">Anrufen</a>
     <a href="#anfrage" class="btn btn-primary">Treppe anfragen →</a>
   </div>
 
   <script>
-    // 1. Hero Quick-Selector + Service/Job Pre-Fill
     const projectSelect = document.getElementById('project-type');
-    const heroCtaLabel = document.getElementById('hero-cta-label');
-    const heroStartBtn = document.getElementById('hero-start-btn');
-    let selectedHeroProject = 'Eigenheim-Treppe nach Maß';
+    const qpBtns = document.querySelectorAll('.qp-btn');
 
-    function jumpToInquiry(value) {
-      if (projectSelect) projectSelect.value = value;
+    function syncQuickPills(val) {
+      qpBtns.forEach(b => b.classList.toggle('active', b.dataset.qp === val));
+    }
+    function jumpToInquiry(val) {
+      projectSelect.value = val;
+      syncQuickPills(val);
       document.getElementById('anfrage').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(() => document.getElementById('name')?.focus({ preventScroll: true }), 450);
+      setTimeout(() => document.getElementById('name')?.focus({ preventScroll: true }), 420);
     }
 
-    document.querySelectorAll('.qs-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.qs-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        selectedHeroProject = tab.dataset.project;
-        const shortName = tab.querySelector('strong').textContent;
-        heroCtaLabel.textContent = shortName + ' anfragen';
-      });
-    });
+    qpBtns.forEach(b => b.addEventListener('click', () => {
+      projectSelect.value = b.dataset.qp;
+      syncQuickPills(b.dataset.qp);
+    }));
+    projectSelect.addEventListener('change', () => syncQuickPills(projectSelect.value));
+    document.querySelectorAll('[data-select-project]').forEach(btn => btn.addEventListener('click', () => jumpToInquiry(btn.dataset.selectProject)));
+    document.querySelectorAll('[data-select-job]').forEach(btn => btn.addEventListener('click', () => jumpToInquiry(btn.dataset.selectJob)));
 
-    heroStartBtn.addEventListener('click', () => jumpToInquiry(selectedHeroProject));
-
-    document.querySelectorAll('[data-select-project]').forEach(btn => {
-      btn.addEventListener('click', () => jumpToInquiry(btn.dataset.selectProject));
-    });
-    document.querySelectorAll('[data-select-job]').forEach(btn => {
-      btn.addEventListener('click', () => jumpToInquiry(btn.dataset.selectJob));
-    });
-
-    // 2. 360° Blender Cycles PBR Turntable Controller
+    // 360° Blender Cycles PBR Turntable
     const totalFrames = 24;
     const frameUrls = Array.from({ length: totalFrames }, (_, i) => 'assets/3d/frame_' + String(i).padStart(2, '0') + '.webp');
     frameUrls.forEach(src => { const img = new Image(); img.src = src; });
 
-    let currentFrame = 0;
-    let isDragging = false;
-    let dragStartX = 0;
-    let dragStartFrame = 0;
-    let spinTimer = null;
-
+    let currentFrame = 0, isDragging = false, dragStartX = 0, dragStartFrame = 0, spinTimer = null;
     const ttImg = document.getElementById('turntable-img');
     const ttSlider = document.getElementById('turntable-slider');
     const degReadout = document.getElementById('deg-readout');
@@ -1502,53 +1060,35 @@
       degReadout.textContent = Math.round((currentFrame / totalFrames) * 360) + '°';
       angleBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.frame) === currentFrame));
     }
-
     function stopSpin() {
       if (spinTimer) { clearInterval(spinTimer); spinTimer = null; spinToggle.classList.remove('active'); }
     }
-
     ttSlider.addEventListener('input', e => { stopSpin(); setFrame(Number(e.target.value)); });
-
-    angleBtns.forEach(btn => {
-      btn.addEventListener('click', () => { stopSpin(); setFrame(Number(btn.dataset.frame)); });
-    });
-
+    angleBtns.forEach(btn => btn.addEventListener('click', () => { stopSpin(); setFrame(Number(btn.dataset.frame)); }));
     spinToggle.addEventListener('click', () => {
       if (spinTimer) { stopSpin(); return; }
       spinToggle.classList.add('active');
       spinTimer = setInterval(() => setFrame(currentFrame + 1), 160);
     });
-
     ttViewport.addEventListener('pointerdown', e => {
-      stopSpin();
-      isDragging = true;
-      dragStartX = e.clientX;
-      dragStartFrame = currentFrame;
+      stopSpin(); isDragging = true; dragStartX = e.clientX; dragStartFrame = currentFrame;
       ttViewport.setPointerCapture(e.pointerId);
     });
     ttViewport.addEventListener('pointermove', e => {
       if (!isDragging) return;
-      const dx = e.clientX - dragStartX;
-      const step = Math.round(dx / 18);
-      setFrame(dragStartFrame + step);
+      setFrame(dragStartFrame + Math.round((e.clientX - dragStartX) / 18));
     });
     ttViewport.addEventListener('pointerup', () => { isDragging = false; });
     ttViewport.addEventListener('pointercancel', () => { isDragging = false; });
 
-    // 3. HyperFrames Showreel Chapter Jump
+    // HyperFrames Chapters
     const hfVideo = document.getElementById('hf-video');
     const chapterBtns = document.querySelectorAll('.chapter-btn');
-    chapterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const t = Number(btn.dataset.time);
-        if (hfVideo) {
-          hfVideo.currentTime = t;
-          hfVideo.play().catch(() => {});
-        }
-        chapterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      });
-    });
+    chapterBtns.forEach(btn => btn.addEventListener('click', () => {
+      if (hfVideo) { hfVideo.currentTime = Number(btn.dataset.time); hfVideo.play().catch(() => {}); }
+      chapterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }));
     if (hfVideo) {
       hfVideo.addEventListener('timeupdate', () => {
         const t = hfVideo.currentTime;
@@ -1557,14 +1097,13 @@
       });
     }
 
-    // 4. Inquiry Form Demo Handler
+    // Form Demo Handler
     document.getElementById('inquiry-form').addEventListener('submit', e => {
       e.preventDefault();
       const fb = document.getElementById('form-feedback');
-      const topic = projectSelect.value;
       const name = document.getElementById('name').value.trim();
       fb.style.display = 'block';
-      fb.innerHTML = '<strong>Vielen Dank, ' + (name || 'Interessent') + '!</strong> Ihre unverbindliche Anfrage zu <em>„' + topic + '“</em> wurde für diese Vorschau erfasst. Für eine echte Rückmeldung erreichen Sie Uckelmann Treppenbau direkt unter <strong>0 25 93 / 433</strong> oder <strong>info@uckelmann-treppenbau.de</strong>.';
+      fb.innerHTML = '<strong>Vielen Dank, ' + (name || 'Interessent') + '!</strong> Ihre unverbindliche Anfrage zu <em>„' + projectSelect.value + '“</em> wurde für diese Vorschau vorgemerkt. Direkter Kontakt: <strong>0 25 93 / 433</strong> · <strong>info@uckelmann-treppenbau.de</strong>.';
     });
   </script>
 </body>
