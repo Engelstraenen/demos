@@ -32,6 +32,7 @@
     html { scroll-behavior: smooth; background: var(--white); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
     body { overflow-x: hidden; line-height: 1.6; }
     img, video { display: block; max-width: 100%; }
+    section[id], div[id] { scroll-margin-top: 82px; }
     a { color: inherit; text-decoration: none; }
 
     /* === UTILITY BAR (TRUST & DIRECT CONTACT) === */
@@ -345,6 +346,11 @@
       body { padding-bottom: 72px; }
       .util-bar { display: none; }
       .header-tel { display: none; }
+      .header-inner { padding: 10px 14px; gap: 10px; }
+      .brand-mark { width: 32px; height: 32px; font-size: 17px; }
+      .brand-text strong { font-size: 14px; }
+      .brand-text span { font-size: 10.5px; }
+      .header-cta .btn-primary { padding: 9px 12px; font-size: 12.5px; white-space: nowrap; }
       .service-grid, .steps-grid, .jobs-grid { grid-template-columns: 1fr; }
       .choice-grid { grid-template-columns: 1fr; }
       .mobile-bar { display: grid; }
@@ -384,7 +390,7 @@
       </nav>
       <div class="header-cta">
         <a href="tel:+493413389303" class="header-tel">☎ 0341 33 89 303</a>
-        <a href="#schnell-anfrage" class="btn-primary">Kostenlos beraten lassen</a>
+        <a href="#schnell-anfrage" class="btn-primary">Beratung anfragen</a>
       </div>
     </div>
   </header>
