@@ -173,3 +173,6 @@ textarea{min-height:140px;resize:vertical}
   .btn{width:100%}
   .hero-actions{width:100%}
 }
+
+/* Fix header CTA contrast */
+header a.btn-solid, nav a.btn-solid, a.nav-call { color: #ffffff !important; }
