@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<title>Kontakt & Aufmaß · Öchsler GmbH Kunst- und Bauglaserei</title>
+<meta name="description" content="Entwurf: Kontakt zur Öchsler GmbH in Nersingen.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="sub">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Öchsler GmbH Startseite">
+      <img class="brand-logo" src="assets/img/logo-oechsler.svg" alt="Öchsler GmbH Kunst- und Bauglaserei" width="260" height="48">
+    </a>
+    <nav class="main" id="nav">
+      <a href="leistungen.html">Leistungen</a>
+      <a href="glas-3d.html">Glas in 3D</a>
+      <a href="index.html#reel">Einblicke</a>
+      <a href="karriere.html">Karriere</a>
+      <a href="kontakt.html" aria-current="page">Kontakt</a>
+    </nav>
+    <a class="btn btn-solid" href="tel:+4973085923">07308 5923</a>
+    <button class="burger" aria-label="Menü" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<section class="phero">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="index.html">Startseite</a> · Kontakt</div>
+      <div class="kicker">Kontakt &amp; Aufmaß</div>
+      <h1>Ihre Idee<br><em>aus Glas?</em></h1>
+      <p class="lead">Besprechen Sie mit uns Ihre Idee rund um Glas – telefonisch, per E-Mail oder über das Anfrageformular.</p>
+      <div class="cta"><a class="btn btn-solid" href="tel:+4973085923">Anrufen: 07308 5923 <span class="arr">→</span></a><a class="btn btn-glass" href="#anfrage">Zum Formular</a></div>
+    </div>
+    <figure><img src="assets/img/hero.webp" alt="Sonnendurchflutete Glasfassade eines modernen Glasgebäudes – Ausführungsbeispiel"><figcaption>Ausführungsbeispiel</figcaption></figure>
+  </div>
+</section>
+
+<section class="detail" style="padding-top:60px;padding-bottom:40px">
+  <div class="wrap">
+    <div class="cgrid3" style="margin-top:0">
+      <a class="ccard reveal" href="tel:+4973085923"><span class="lbl">Telefon</span><b>07308 5923</b><span class="s">Mo–Do 08:00–12:00 Uhr oder nach Terminvereinbarung</span></a>
+      <a class="ccard reveal" href="mailto:info@glaserei-oechsler.de"><span class="lbl">E-Mail</span><b style="font-size:24px">info@glaserei-oechsler.de</b><span class="s">Fax: 07308 5935</span></a>
+      <div class="ccard reveal"><span class="lbl">Adresse</span><b>Dorfstraße 14a</b><span class="s">89278 Nersingen · Werkstatt mit Ausstellung</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="anfrage" style="padding-top:30px">
+  <div class="wrap grid">
+    <div class="reveal">
+      <div class="kicker">Direktanfrage</div>
+      <h2>Erzählen Sie uns<br>von Ihrem Projekt.</h2>
+      <div class="cinfo">
+        <div><span class="lbl">Telefon</span><a href="tel:+4973085923">07308 5923</a></div>
+        <div><span class="lbl">Fax</span>07308 5935</div>
+        <div><span class="lbl">E-Mail</span><a href="mailto:info@glaserei-oechsler.de">info@glaserei-oechsler.de</a></div>
+        <div><span class="lbl">Adresse</span>Öchsler GmbH · Kunst- und Bauglaserei<br>Dorfstraße 14a · 89278 Nersingen</div>
+        <div><span class="lbl">Öffnungszeiten</span>Montag bis Donnerstag, 08:00–12:00 Uhr<br>oder nach telefonischer Terminvereinbarung</div>
+        <div><span class="lbl">Rückruf</span>Wunsch nach Rückruf einfach im Formular angeben – oder direkt anrufen.</div>
+      </div>
+    </div>
+    <form class="qf reveal" id="qf" action="kontakt.html" method="post" novalidate>
+      <h3>Glasanfrage senden</h3>
+      <label for="f-thema">Projektart</label>
+      <select id="f-thema" name="Thema"><option>Glasdusche</option><option>Ganzglasanlage / Schiebetür</option><option>Reparaturverglasung / Glasschaden</option><option>Geländer / Vordach</option><option>Glaszuschnitt / Spiegel</option><option>Bleiverglasung</option><option>Sonstiges</option></select>
+      <label for="f-name">Name *</label><input id="f-name" name="Name" autocomplete="name" required>
+      <label for="f-tel">Telefon oder E-Mail *</label><input id="f-tel" name="Kontakt" autocomplete="tel" required>
+      <label for="f-rueck">Wie möchten Sie antworten?</label>
+      <select id="f-rueck" name="Antwort"><option>Bitte um Rückruf</option><option>Antwort per E-Mail</option></select>
+      <label for="f-msg">Kurzbeschreibung</label><textarea id="f-msg" name="Nachricht" placeholder="z. B. Maße, Ort, Wunschtermin"></textarea>
+      <button class="btn btn-solid" type="submit">Anfrage senden <span class="arr">→</span></button>
+      <p class="note">Unverbindlicher Gestaltungsentwurf: Das Formular zeigt hier nur eine Bestätigung. <a href="rechtliches.html#datenschutz">Datenschutz</a></p>
+      <div class="form-ok" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="foot-brand"><img src="assets/img/logo-oechsler.svg" alt="Öchsler GmbH Kunst- und Bauglaserei" width="190" height="35"><span>© Öchsler GmbH · Nersingen</span></span>
+    <nav class="foot-nav" aria-label="Fußzeile"><a href="index.html">Startseite</a><a href="leistungen.html">Leistungen</a><a href="glas-3d.html">Glas in 3D</a><a href="karriere.html">Karriere</a><a href="kontakt.html" aria-current="page">Kontakt</a><a href="rechtliches.html#impressum">Impressum</a><a href="rechtliches.html#datenschutz">Datenschutz</a></nav>
+    <span>Unverbindlicher Gestaltungsentwurf · Bilder: Ausführungsbeispiele</span>
+  </div>
+</footer>
+
+<div class="mbar show">
+  <a class="btn btn-line" href="tel:+4973085923">Anrufen</a>
+  <a class="btn btn-solid" href="kontakt.html">Glas anfragen</a>
+</div>
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('nav').classList.remove('open')})});
+  document.querySelectorAll('form.qf').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var ok=f.querySelector('.form-ok');
+      var req=[].slice.call(f.querySelectorAll('[required]'));
+      var miss=req.filter(function(x){return !x.value.trim()});
+      var esc=function(s){return s.replace(/[<>&]/g,'')};
+      if(miss.length){
+        ok.innerHTML='<b>Fast geschafft.</b>Bitte füllen Sie die markierten Pflichtfelder aus.';
+        req.forEach(function(x){x.style.borderColor=''});
+        miss.forEach(function(x){x.style.borderColor='#1787bf'});
+        ok.classList.add('show');miss[0].focus();return;
+      }
+      var nm=f.querySelector('[name="Name"]');
+      var what=f.getAttribute('data-kind')==='bewerbung'?'Ihre Kurzbewerbung':'Ihre Anfrage';
+      ok.innerHTML='<b>Danke'+(nm&&nm.value.trim()?', '+esc(nm.value.trim()):'')+'!</b>'+what.charAt(0).toUpperCase()+what.slice(1)+' ist in diesem Entwurf nur als Vorschau bestätigt und wird nicht versendet. Direkt erreichen Sie die Öchsler GmbH unter <a href="tel:+4973085923">07308 5923</a> oder <a href="mailto:info@glaserei-oechsler.de">info@glaserei-oechsler.de</a>.';
+      ok.classList.add('show');
+    });
+  });
+})();
+</script>
+</body>
+</html>
