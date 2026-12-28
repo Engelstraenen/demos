@@ -1,236 +1,265 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>HAAS Zimmerei &amp; Bedachungen · Mössingen-Talheim</title>
-<meta name="description" content="Design-Vorschau für HAAS Zimmerei und Bedachungen GmbH in Mössingen-Talheim">
-<link rel="icon" href="assets/img/logo.png">
-<link rel="preload" href="assets/fonts/jakarta-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/jakarta-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="preload" as="image" href="assets/img/hero.webp">
+<title>HAAS Zimmerei und Bedachungen GmbH · Mössingen-Talheim</title>
+<meta name="description" content="Zimmerei, Dachstühle, Aufstockungen, Bedachungen, Carports und Holzfassaden in Mössingen-Talheim.">
+<link rel="preload" as="image" href="assets/img/hero-desktop.webp" media="(min-width: 701px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-mobile.webp" media="(max-width: 700px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
+<script src="assets/js/site.js?v=2" defer></script>
 </head>
 <body>
-<a class="skip" href="#inhalt">Zum Inhalt</a>
-<div class="topstrip"><div class="wrap"><span><span class="dot"></span>Zimmerei &amp; Holzbau in Mössingen-Talheim</span><span class="ts-r"><span class="ts-hide">Mo–Do 8.00–16.30 Uhr · Fr 8.00–15.00 Uhr</span><a href="mailto:haas.zimmerei@t-online.de">haas.zimmerei@t-online.de</a></span></div></div>
-<header class="site-header">
-  <div class="navwrap">
-    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="Logo HAAS Zimmerei &amp; Bedachungen" width="352" height="176"></a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="hauptmenu" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
-    <nav class="nav" id="hauptmenu" aria-label="Hauptmenü">
-      <a href="index.html" aria-current="page">Start</a><a href="leistungen.html">Leistungen</a><a href="holzbau-3d.html">Dachstuhl 3D</a><a href="karriere.html">Karriere</a><a href="kontakt.html">Kontakt</a><a href="rechtliches.html">Rechtliches</a><a class="btn nav-call" href="tel:+4974738559">+49 (0)7473-8559</a>
-    </nav>
-  </div>
+<a class="sprungmarke" href="#inhalt">Zum Inhalt</a>
+<header class="kopf" id="kopf">
+  <a class="marke" href="index.html" aria-label="HAAS Zimmerei und Bedachungen GmbH Startseite">
+    <img src="assets/img/logo.png" alt="HAAS Zimmerei und Bedachungen" width="168" height="84">
+  </a>
+  <nav aria-label="Hauptnavigation">
+    <a href="leistungen.html">Leistungen</a><a href="holzbau-3d.html">Dachstuhl 3D</a><a href="karriere.html">Karriere</a><a href="kontakt.html">Kontakt</a>
+    <a class="nav-cta" href="tel:+4974738559">+49 (0)7473-8559</a>
+  </nav>
+  <button class="menueknopf" id="menue-open" type="button" aria-expanded="false" aria-controls="menue-drawer">Menü</button>
 </header>
+<div class="menue" id="menue-drawer" hidden>
+  <button class="menue-close" id="menue-close" type="button">Schließen</button>
+  <nav aria-label="Mobile Navigation"><a href="index.html" aria-current="page">Startseite</a><a href="leistungen.html">Leistungen</a><a href="holzbau-3d.html">Dachstuhl 3D</a><a href="karriere.html">Karriere</a><a href="kontakt.html">Kontakt</a><a href="rechtliches.html">Rechtliches</a></nav>
+  <div class="menue-foot">
+    <strong>HAAS Zimmerei und Bedachungen GmbH</strong>
+    <span>Schubertstraße 2 · 72116 Mössingen-Talheim</span>
+    <a href="tel:+4974738559">+49 (0)7473-8559</a>
+    <a href="mailto:haas.zimmerei@t-online.de">haas.zimmerei@t-online.de</a>
+  </div>
+</div>
 <main id="inhalt">
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-kicker">
-      <p class="kicker">Zimmerei &amp; Bedachungen</p>
+
+<section class="einstieg">
+  <picture>
+    <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/img/hero-mobile.webp" width="1080" height="1920">
+    <img src="assets/img/hero-desktop.webp" alt="Moderner Sichtholz-Dachstuhl und Holzbau im hellen Tageslicht" width="1920" height="1080" fetchpriority="high">
+  </picture>
+  <div class="einstieg-text">
+    <div class="einstieg-copy">
+      <div class="einstieg-ort">Mössingen-Talheim · Zimmerei &amp; Bedachungen</div>
+      <h1>Holzbau, der trägt.</h1>
+      <p class="einstieg-sub">Dachstühle, Aufstockungen, Bedachungen und Carports aus handwerklicher Ausführung.</p>
     </div>
-    <div class="hero-title">
-      <h1>Holzbau, der Generationen trägt.</h1>
-    </div>
-    <div class="hero-side">
-      <p>Dachstühle, Holzhäuser und Sanierungen aus Mössingen-Talheim.</p>
-      <div class="hero-actions">
-        <a class="btn btn-3d" href="kontakt.html">Projekt anfragen <span class="ar" aria-hidden="true">→</span></a>
-        <a class="btn btn-trace" href="tel:+4974738559">Anrufen: +49 (0)7473-8559<span class="tl" aria-hidden="true"></span><span class="tr" aria-hidden="true"></span></a>
-      </div>
-    </div>
-  </div>
-  <figure class="hero-figure">
-    <picture>
-      <source media="(max-width:560px)" srcset="assets/img/hero-mobile.webp">
-      <img src="assets/img/hero.webp" alt="Neuer Dachstuhl aus hellem Holz mit Sparren und Giebel" width="1600" height="1200" fetchpriority="high">
-    </picture>
-  </figure>
-  <div class="wrap">
-    <div class="hero-meta">
-      <div><strong>1902</strong><span>von Adolf Haas in Talheim gegründet</span></div>
-      <div><strong>120 Jahre</strong><span>Jubiläum im Jahr 2022</span></div>
-      <div><strong>5.</strong><span>Generation im Familienbetrieb</span></div>
-      <div><strong>3 Stellen</strong><span>aktuell ausgeschrieben</span></div>
+    <div class="einstieg-actions">
+      <a class="btn-edge" href="kontakt.html">Projekt anfragen <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn-glass" href="#dachstuhl-3d">Dachaufbau in 3D</a>
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <p class="kicker">Leistungen</p>
-        <h2>Vom Dachstuhl bis zur Sanierung</h2>
-      </div>
-      <p>Planung und Ausführung aus einer Hand, mit über 120 Jahren Erfahrung im Holzbau.</p>
-    </div>
-    <div class="svc-index reveal">
-      <a class="svc-row" href="leistungen.html#holzbau"><span class="num">01</span><h3>Holzbau</h3><p>Dachstühle, Dachgauben, Holzrahmenbau, Fachwerk, Carports und Überdachungen.</p><div class="thumb"><img src="assets/img/rohbau-dachstuhl.webp" alt="Holzrohbau mit aufgestelltem Dachstuhl und HAAS-Banner" loading="lazy"></div></a>
-      <a class="svc-row" href="leistungen.html#ingenieurholzbau"><span class="num">02</span><h3>Ingenieurholzbau</h3><p>Werkhallen, Gewerbebau, landwirtschaftliche Gebäude und Lagerhallen.</p><div class="thumb"><img src="assets/img/balkenlage.webp" alt="Balkenlage eines Holzbaus von oben" loading="lazy"></div></a>
-      <a class="svc-row" href="leistungen.html#sanierung"><span class="num">03</span><h3>Sanierungen</h3><p>Dachsanierungen und Sanierung historischer Gebäude, zum Beispiel Kirchtürme.</p><div class="thumb"><img src="assets/img/fachwerk-sanierung.webp" alt="Freigelegtes Fachwerk während einer Sanierung" loading="lazy"></div></a>
-      <a class="svc-row" href="leistungen.html#dachdeckung"><span class="num">04</span><h3>Dachdeckung</h3><p>Dacheindeckungen jeglicher Art und Flachdachbau.</p><div class="thumb"><img src="assets/img/wohnhaus-solar.webp" alt="Wohnhaus mit gedecktem Dach und Solaranlage" loading="lazy"></div></a>
-      <a class="svc-row" href="leistungen.html#dachbegutachtung"><span class="num">05</span><h3>Dachbegutachtung</h3><p>Dachschau per Drohne, danach bei Bedarf Begehung und Maßnahmenplanung.</p><div class="thumb"><img src="assets/img/turmdach-innen.webp" alt="Blick in ein hölzernes Turmdach" loading="lazy"></div></a>
-      <a class="svc-row" href="leistungen.html#energieberatung"><span class="num">06</span><h3>Energieberatung</h3><p>Energieberatung nach aktueller Norm und Sanierungsvorschläge.</p><div class="thumb"><img src="assets/img/holzrahmen-kran.webp" alt="Holzrahmenbau auf einer Baustelle unter blauem Himmel" loading="lazy"></div></a>
-    </div>
-    <p style="margin-top:32px"><a class="btn btn-kinetic" href="leistungen.html"><span class="kt">Alle Leistungen ansehen</span><span class="kb" aria-hidden="true"><span>→</span></span></a></p>
-  </div>
-</section>
-
-<section class="section alt">
-  <div class="wrap d3">
-    <div class="d3-view">
-        <div class="turn" data-turntable tabindex="0" role="img" aria-label="3D-Modell eines Dachstuhls, zum Drehen ziehen oder Pfeiltasten nutzen">
-          <img src="assets/3d/frame_00.webp" data-start="0" alt="3D-Modell eines Dachstuhls: Sparren, Hängesäule, Kehlbalken, Kopfbänder und Bundbalken mit Holznägeln" width="720" height="540">
-          <div class="hint">Ziehen zum Drehen</div>
-        </div>
-        <div class="turn-controls">
-          <input type="range" min="0" max="15" value="0" aria-label="3D-Ansicht drehen">
-          <output>1 / 16</output>
-        </div>
-      </div>
-    <div class="d3-copy reveal">
-      <p class="kicker">Dachstuhl 3D</p>
-      <h2>Ein Dachstuhl, Bauteil für Bauteil</h2>
-      <p class="lead">Das 3D-Modell zeigt einen Binder mit Sparren, Hängesäule, Kehlbalken, Kopfbändern und Bundbalken. Drehen Sie das Modell mit dem Regler oder per Wischen.</p>
-      <ol class="parts">
-        <li><div><strong>Sparren</strong><span>Tragen die Dachhaut und leiten die Lasten zu Traufe und First.</span></div></li>
-        <li><div><strong>Hängesäule</strong><span>Steht mittig im Binder und verbindet First und Bundbalken.</span></div></li>
-        <li><div><strong>Kehlbalken</strong><span>Waagerechter Balken zwischen den Sparren, der das Gespärre aussteift.</span></div></li>
-        <li><div><strong>Kopfbänder</strong><span>Schräge Streben zwischen Hängesäule und Bundbalken für die Längs- und Quersteifigkeit.</span></div></li>
-        <li><div><strong>Bundbalken</strong><span>Unterer Balken des Binders, auf dem die Sparren aufsitzen.</span></div></li>
-        <li><div><strong>Holznägel</strong><span>Sichern die zimmermannsmäßigen Holzverbindungen.</span></div></li>
-      </ol>
-      <a class="btn btn-kinetic" href="holzbau-3d.html"><span class="kt">Dachstuhl 3D entdecken</span><span class="kb" aria-hidden="true"><span>→</span></span></a>
-    </div>
-  </div>
-</section>
-
-<section class="reel">
-  <div class="wrap">
-    <div class="reel-head reveal">
-      <div>
-        <p class="kicker">Showreel</p>
-        <h2>HAAS in 12 Sekunden</h2>
-      </div>
-      <p>Familienbetrieb seit 1902, heute in der 5. Generation: Holzbau, Bedachungen und Sanierungen.</p>
-    </div>
-    <figure>
-      <video id="reel-index" controls preload="metadata" playsinline poster="assets/video/haas-showreel-poster.jpg">
-        <source src="assets/video/haas-showreel.mp4" type="video/mp4">
-      </video>
-    </figure>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <p class="kicker">Einblicke</p>
-        <h2>Holzrahmenbau und Dachstühle im Bau</h2>
-      </div>
-      <p>Aufnahmen von Baustellen aus dem Betrieb: vom Aufstellen der Holzrahmenwände bis zum fertigen Dachstuhl.</p>
-    </div>
-    <div class="bento reveal">
-      <figure class="b-a"><img src="assets/img/holzrahmen-kran.webp" alt="Holzrahmenbau mit Kran auf der Baustelle" loading="lazy"><figcaption>Holzrahmenbau</figcaption></figure>
-      <figure class="b-b"><img src="assets/img/holzrahmen-wand.webp" alt="Holzrahmenwände mit OSB-Beplankung" loading="lazy"><figcaption>Holzrahmenwände</figcaption></figure>
-      <figure class="b-c"><img src="assets/img/rohbau-dachstuhl.webp" alt="Rohbau mit Dachstuhl" loading="lazy"><figcaption>Dachstuhl im Rohbau</figcaption></figure>
-      <figure class="b-d"><img src="assets/img/balkenlage.webp" alt="Balkenlage aus hellem Holz" loading="lazy"><figcaption>Balkenlage</figcaption></figure>
-      <figure class="b-e"><img src="assets/img/holzdach-innen.webp" alt="Holzdecke mit sichtbaren Balken" loading="lazy"><figcaption>Sichtbare Holzkonstruktion</figcaption></figure>
-      <figure class="b-f"><img src="assets/img/holzverbindung.webp" alt="Holzverbindung mit Stahlblech und Bolzen" loading="lazy"><figcaption>Holzverbindung</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="section alt">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <p class="kicker">Tradition</p>
-        <h2>Seit 1902 in Familienhand</h2>
-      </div>
-      <p>Gegründet von Adolf Haas in Talheim, heute in der 5. Generation von René Haas, Timo Haas und Dennis Haas weitergeführt.</p>
-    </div>
-    <div class="timeline reveal">
-      <div><strong>1902</strong><span>Adolf Haas gründet den Betrieb in Talheim.</span></div>
-      <div><strong>1966</strong><span>Willi Haas übernimmt in der 3. Generation und baut Werkstatt und Abbundhalle in der Schubertstraße.</span></div>
-      <div><strong>1993</strong><span>Norbert Haas legt die Dachdeckermeisterprüfung ab. Der Betrieb heißt seither Haas Zimmerei &amp; Bedachungen GmbH.</span></div>
-      <div><strong>2022</strong><span>120-jähriges Jubiläum. Die 5. Generation ist im Betrieb tätig.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <p class="kicker">Karriere</p>
-        <h2>Wir suchen Verstärkung</h2>
-      </div>
-      <p>Aktuell ausgeschrieben: Ausbildung im Zimmererhandwerk, Zimmerergeselle und Zimmerermeister (m/w/d).</p>
-    </div>
-    <div class="jobs reveal">
-      <div class="job"><span class="num">01</span><h3>Azubi im Zimmererhandwerk (m/w/d)</h3><p>Ausgeschrieben auf der JOBS-Seite von HAAS.</p><a class="btn btn-trace" href="karriere.html#bewerbung">Mehr erfahren<span class="tl" aria-hidden="true"></span><span class="tr" aria-hidden="true"></span></a></div>
-      <div class="job"><span class="num">02</span><h3>Zimmerergeselle (m/w/d)</h3><p>Ausgeschrieben auf der JOBS-Seite von HAAS.</p><a class="btn btn-trace" href="karriere.html#bewerbung">Mehr erfahren<span class="tl" aria-hidden="true"></span><span class="tr" aria-hidden="true"></span></a></div>
-      <div class="job"><span class="num">03</span><h3>Zimmerermeister (m/w/d)</h3><p>Ausgeschrieben auf der JOBS-Seite von HAAS.</p><a class="btn btn-trace" href="karriere.html#bewerbung">Mehr erfahren<span class="tl" aria-hidden="true"></span><span class="tr" aria-hidden="true"></span></a></div>
-    </div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="wrap cta-in">
+<section class="modell-sec innen" id="dachstuhl-3d">
+  <div class="sec-kopf">
     <div>
-      <h2>Planen Sie ein Dach, einen Anbau oder ein Holzhaus?</h2>
-      <p>Rufen Sie uns an oder schreiben Sie uns. Wir melden uns zur Beratung.</p>
+      <div class="kicker">Dachaufbau im Detail</div>
+      <h2 style="margin-top:14px;">Fünf Schichten.<br>Ein Dach.</h2>
     </div>
-    <div class="cta-actions">
-      <a class="btn btn-3d" href="tel:+4974738559">+49 (0)7473-8559</a>
-      <a class="btn btn-trace" href="kontakt.html">Projekt anfragen<span class="tl" aria-hidden="true"></span><span class="tr" aria-hidden="true"></span></a>
+    <p>Ziehen Sie das Dachmodell stufenlos auseinander oder wählen Sie eine Ebene direkt an. Vom gezapften Tragwerk über die Holzfaserdämmung bis zur Tonziegel-Deckung.</p>
+  </div>
+  <div class="modell-grid" data-roof-3d>
+  <div class="modell-stage" data-roof-stage aria-label="Interaktives 3D-Dachaufbau-Modell, zum Öffnen ziehen">
+    <img data-roof-img src="assets/3d/frame_00.webp" alt="3D-Dachaufbau-Schichtmodell: Tragwerk, Holzfaserdämmung, Unterspannbahn, Konter- und Dachlattung, Tonziegel" width="1080" height="760">
+    <div class="modell-badge"><i></i><span data-roof-badge>01 / Geschlossen</span></div>
+    <div class="modell-hint">Ziehen oder Schicht wählen</div>
+  </div>
+  <div class="modell-ctrl">
+    <div class="schicht-tabs" role="group" aria-label="Dachschichten auswählen">
+      <button type="button" class="schicht-btn aktiv" data-roof-tab="geschlossen" aria-pressed="true">
+        <span>01 / Verbund</span>
+        <b>Geschlossen</b>
+      </button>
+      <button type="button" class="schicht-btn" data-roof-tab="dachhaut" aria-pressed="false">
+        <span>02 / Außen</span>
+        <b>Dachhaut</b>
+      </button>
+      <button type="button" class="schicht-btn" data-roof-tab="daemmung" aria-pressed="false">
+        <span>03 / Schutz</span>
+        <b>Dämmung</b>
+      </button>
+      <button type="button" class="schicht-btn" data-roof-tab="tragwerk" aria-pressed="false">
+        <span>04 / Holzbau</span>
+        <b>Tragwerk</b>
+      </button>
     </div>
+    <div class="regler-wrap">
+      <div class="regler-head">
+        <label for="roof-range">Schichten auseinanderziehen</label>
+        <output data-roof-out>0 % geöffnet</output>
+      </div>
+      <input id="roof-range" class="arch-range" data-roof-range type="range" min="0" max="15" step="1" value="0" aria-label="Dachaufbau stufenlos öffnen">
+    </div>
+    <div class="schicht-info">
+      <h3 data-roof-title>Kompletter Dachaufbau im Verbund</h3>
+      <p data-roof-desc>Alle fünf Ebenen greifen bündig ineinander: Tonziegel-Deckung, hinterlüftete Lattung, diffusionsoffene Unterspannbahn, Holzfaserdämmung und gezapfter Pfettendachstuhl.</p>
+    </div>
+  </div>
+</div>
+  <div style="margin-top:32px;">
+    <a class="weiter" href="holzbau-3d.html">Alle Schichten &amp; 12-Sekunden-Showreel ansehen →</a>
+  </div>
+</section>
+
+<section class="raum">
+  <img class="raum-img" src="assets/img/holzverbindung.webp" alt="Handwerkliche Holzverbindung mit Zapfen und Holzdübeln im Tageslicht" width="1400" height="1050" loading="lazy">
+  <div class="raum-text">
+    <div class="kicker">Handwerk &amp; Tragwerk</div>
+    <h2>Saubere Verbindungen statt Kompromisse.</h2>
+    <p>Unter der Leitung von Norbert Haas und Frank-Peter Haas verbindet unser Betrieb klassische Zimmererarbeit mit durchdachtem Dach- und Holzbau — geplant, abgebunden und auf der Baustelle sauber umgesetzt.</p>
+    <div style="margin-top:22px;">
+      <a class="weiter" href="leistungen.html">Alle fünf Leistungsbereiche ansehen →</a>
+    </div>
+  </div>
+</section>
+
+<section class="liste-sec innen">
+  <div class="sec-kopf">
+    <div>
+      <div class="kicker">Leistungen</div>
+      <h2 style="margin-top:14px;">Vom Dachstuhl bis zur Fassade.</h2>
+    </div>
+    <p>Neubau, Umbau und Dachsanierung aus einer Hand — abgestimmt auf Gebäude, Tragwerk und Nutzung.</p>
+  </div>
+  <div>
+    <a class="liste-zeile" href="leistungen.html#zimmerei">
+      <span class="nr">01</span>
+      <b>Zimmerei &amp; Holzbau</b>
+      <span class="desc">Konstruktiver Holzbau, Balkenlagen, sichtbare Tragwerke und präzise Verbindungen.</span>
+      <span class="go">Details →</span>
+    </a>
+    <a class="liste-zeile" href="leistungen.html#dachstuehle">
+      <span class="nr">02</span>
+      <b>Dachstühle &amp; Aufstockungen</b>
+      <span class="desc">Neue Dachstühle, Gauben und Wohnraum-Erweiterungen durch Aufstockung in Holzbauweise.</span>
+      <span class="go">Details →</span>
+    </a>
+    <a class="liste-zeile" href="leistungen.html#bedachungen">
+      <span class="nr">03</span>
+      <b>Bedachungen &amp; Dachsanierung</b>
+      <span class="desc">Neueindeckungen mit Tonziegeln, energetische Dachsanierung, Dämmung und Unterspannbahn.</span>
+      <span class="go">Details →</span>
+    </a>
+    <a class="liste-zeile" href="leistungen.html#carports">
+      <span class="nr">04</span>
+      <b>Carports &amp; Holzkonstruktionen</b>
+      <span class="desc">Maßgefertigte Carports, Überdachungen und langlebige Holzkonstruktionen am Haus.</span>
+      <span class="go">Details →</span>
+    </a>
+    <a class="liste-zeile" href="leistungen.html#innenausbau">
+      <span class="nr">05</span>
+      <b>Innenausbau &amp; Holzfassaden</b>
+      <span class="desc">Dachgeschossausbau, Bekleidungen und witterungsbeständige Holzfassaden.</span>
+      <span class="go">Details →</span>
+    </a>
+  </div>
+</section>
+
+<section class="reel-sec innen">
+  <div class="sec-kopf">
+    <div>
+      <div class="kicker">Einblick in 12 Sekunden</div>
+      <h2 style="margin-top:14px;">Architektur-Showreel.</h2>
+    </div>
+    <p>Sichtholz-Tragwerk, Dachdeckung und Holzfassade im kompakten Überblick — direkt im Browser abspielbar.</p>
+  </div>
+  <div class="reel-frame">
+    <video controls playsinline preload="metadata" poster="assets/img/hero-desktop.webp">
+      <source src="assets/video/haas-showreel.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section class="karriere-sec innen">
+  <div class="sec-kopf">
+    <div>
+      <div class="kicker">Karriere in Mössingen-Talheim</div>
+      <h2 style="margin-top:14px;">Drei offene Stellen im Team.</h2>
+    </div>
+    <p>Wir verstärken unsere Zimmerei und suchen motivierte Verstärkung für Baustelle und Abbund — vom Einstieg bis zur Meisterebene.</p>
+  </div>
+  <div>
+    <div class="stelle-row">
+      <h3>Auszubildender im Zimmererhandwerk (m/w/d)</h3>
+      <p>Fundierte Ausbildung im Holzbau, Dachstuhl-Abbund und auf der Baustelle.</p>
+      <a class="btn-line" href="karriere.html#bewerbung">Bewerben</a>
+    </div>
+    <div class="stelle-row">
+      <h3>Zimmerergeselle (m/w/d)</h3>
+      <p>Eigenständiges Arbeiten an Dachstühlen, Aufstockungen, Bedachungen und Carports.</p>
+      <a class="btn-line" href="karriere.html#bewerbung">Bewerben</a>
+    </div>
+    <div class="stelle-row">
+      <h3>Zimmerermeister (m/w/d)</h3>
+      <p>Baustellenleitung, Arbeitsvorbereitung und fachliche Verantwortung im Team.</p>
+      <a class="btn-line" href="karriere.html#bewerbung">Bewerben</a>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt-sec dunkel innen" id="kontakt">
+  <div class="kontakt-grid">
+    <div>
+      <div class="kicker">Direkter Kontakt</div>
+      <h2 style="margin-top:14px;">Sprechen wir über Ihr Dach.</h2>
+      <p style="margin-top:18px;max-width:44ch;color:rgba(247,245,240,0.82);">Kurze Anfrage senden oder direkt in Mössingen-Talheim anrufen. Wir klären Umfang, Ablauf und Termin persönlich mit Ihnen.</p>
+      <div class="kontakt-meta">
+        <a class="kontakt-tel zahl" href="tel:+4974738559">+49 (0)7473-8559</a>
+        <span>Fax: +49 (0)7473-25259</span>
+        <a href="mailto:haas.zimmerei@t-online.de">haas.zimmerei@t-online.de</a>
+        <span>HAAS Zimmerei und Bedachungen GmbH · Schubertstraße 2 · 72116 Mössingen-Talheim</span>
+        <span class="klein">Geschäftsführung: Norbert Haas &amp; Frank-Peter Haas</span>
+      </div>
+    </div>
+    <form class="form-box" data-demo-form>
+      <div>
+        <span class="wahl-label">Worum geht es?</span>
+        <div class="wahl">
+          <label><input type="radio" name="thema" value="Dachstuhl / Neubau" checked><span>Dachstuhl</span></label>
+          <label><input type="radio" name="thema" value="Dachsanierung"><span>Dachsanierung</span></label>
+          <label><input type="radio" name="thema" value="Aufstockung"><span>Aufstockung</span></label>
+          <label><input type="radio" name="thema" value="Carport / Fassade"><span>Carport &amp; Fassade</span></label>
+        </div>
+      </div>
+      <div class="feld-row">
+        <div class="feld">
+          <label for="idx-name">Ihr Name</label>
+          <input id="idx-name" name="name" type="text" required autocomplete="name" placeholder="Vor- und Nachname">
+        </div>
+        <div class="feld">
+          <label for="idx-tel">Telefon oder E-Mail</label>
+          <input id="idx-tel" name="kontakt" type="text" required placeholder="Rückrufnummer oder E-Mail">
+        </div>
+      </div>
+      <div class="feld">
+        <label for="idx-msg">Kurze Beschreibung</label>
+        <textarea id="idx-msg" name="nachricht" placeholder="Ort, Gebäudetyp und gewünschter Zeitraum"></textarea>
+      </div>
+      <div>
+        <button class="btn-edge" type="submit">Anfrage prüfen <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+      <div class="form-status" data-form-status aria-live="polite"></div>
+    </form>
   </div>
 </section>
 
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="foot-logo" href="index.html"><img src="assets/img/logo.png" alt="Logo HAAS Zimmerei &amp; Bedachungen" width="352" height="176"></a>
-        <p>HAAS Zimmerei und Bedachungen GmbH<br>Schubertstraße 2<br>72116 Mössingen-Talheim</p>
-        <p class="demo-note">Unverbindliche Design-Vorschau von PROJEKT EX. Kein Angebot der Firma HAAS und nicht deren offizielle Website.</p>
-      </div>
-      <div>
-        <h3>Kontakt</h3>
-        <ul>
-          <li><a href="tel:+4974738559">+49 (0)7473-8559</a></li>
-          <li>Fax: +49 (0)7473-25259</li>
-          <li><a href="mailto:haas.zimmerei@t-online.de">haas.zimmerei@t-online.de</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Bürozeiten</h3>
-        <ul>
-          <li>Mo–Do 8.00 bis 16.30 Uhr</li>
-          <li>Fr 8.00 bis 15.00 Uhr</li>
-          <li>Feiertage können abweichen</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Seiten</h3>
-        <ul>
-          <li><a href="leistungen.html">Leistungen</a></li>
-          <li><a href="holzbau-3d.html">Dachstuhl 3D</a></li>
-          <li><a href="karriere.html">Karriere</a></li>
-          <li><a href="kontakt.html">Kontakt</a></li>
-          <li><a href="rechtliches.html">Impressum &amp; Rechtliches</a></li>
-        </ul>
-      </div>
+<footer class="fuss">
+  <div class="fuss-grid">
+    <div>
+      <strong>HAAS Zimmerei und Bedachungen GmbH</strong> · Schubertstraße 2 · 72116 Mössingen-Talheim
     </div>
-    <div class="foot-bottom"><span>© HAAS Zimmerei und Bedachungen GmbH, Mössingen-Talheim</span><span>Design-Vorschau PROJEKT EX</span></div>
+    <div class="fuss-links">
+      <a href="leistungen.html">Leistungen</a>
+      <a href="holzbau-3d.html">Dachstuhl 3D</a>
+      <a href="karriere.html">Karriere</a>
+      <a href="kontakt.html">Kontakt</a>
+      <a href="rechtliches.html">Impressum &amp; Datenschutz</a>
+    </div>
   </div>
 </footer>
-<script src="assets/js/site.js"></script>
 </body>
 </html>
