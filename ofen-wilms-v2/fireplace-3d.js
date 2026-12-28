@@ -1,510 +1,442 @@
-import * as THREE from "./assets/three.module.min.js";
-
+/* ==========================================================================
+   Ofen Wilms GmbH – Fotorealistische 3D-Material- & Wärmestudie
+   Blender 4.5 Cycles PBR 360°-Turntable (96 Frames) + Live-Volumenfeuer
+   ========================================================================== */
 (() => {
-  const container = document.getElementById("fireplace-3d-canvas");
+  const container = document.getElementById('fireplace-3d-canvas');
   if (!container) return;
 
-  // Procedural PBR Canvas Textures (zero external texture requests, crisp stone grain)
-  function createStoneTexture(type) {
-    const c = document.createElement("canvas");
-    c.width = 512;
-    c.height = 512;
-    const ctx = c.getContext("2d");
+  const META = {"angles": 24, "res": [800, 600], "frames": [{"idx": 0, "deg": 0.0, "fb": {"vis": 0.9181, "center": [0.50257, 0.63512], "corners": [[0.39717, 0.53296], [0.60167, 0.52473], [0.60098, 0.7305], [0.39791, 0.75171]]}}, {"idx": 1, "deg": 15.0, "fb": {"vis": 0.9857, "center": [0.47613, 0.63462], "corners": [[0.36549, 0.52978], [0.58441, 0.52712], [0.58382, 0.73666], [0.36644, 0.74353]]}}, {"idx": 2, "deg": 30.0, "fb": {"vis": 0.9758, "center": [0.45167, 0.63292], "corners": [[0.34509, 0.52601], [0.56037, 0.52901], [0.55995, 0.74153], [0.34615, 0.7338]]}}, {"idx": 3, "deg": 45.0, "fb": {"vis": 0.8912, "center": [0.43114, 0.6302], "corners": [[0.33666, 0.52199], [0.53129, 0.53022], [0.53106, 0.74465], [0.33775, 0.72343]]}}, {"idx": 4, "deg": 60.0, "fb": {"vis": 0.7413, "center": [0.41601, 0.62669], "corners": [[0.33977, 0.51803], [0.49952, 0.53063], [0.49952, 0.74571], [0.3408, 0.71322]]}}, {"idx": 5, "deg": 75.0, "fb": {"vis": 0.5402, "center": [0.40722, 0.6227], "corners": [[0.35318, 0.51439], [0.46779, 0.5302], [0.46802, 0.74459], [0.3541, 0.70382]]}}, {"idx": 6, "deg": 90.0, "fb": {"vis": 0.305, "center": [0.40506, 0.61854], "corners": [[0.37521, 0.51126], [0.43883, 0.52896], [0.43926, 0.74141], [0.37597, 0.69574]]}}, {"idx": 7, "deg": 105.0, "fb": {"vis": 0.0535, "center": [0.40935, 0.61451], "corners": [[0.40397, 0.50878], [0.41497, 0.52706], [0.41556, 0.73649], [0.40454, 0.68933]]}}, {"idx": 8, "deg": 120.0, "fb": {"vis": 0.0, "center": [0.41947, 0.61085], "corners": [[0.43758, 0.50704], [0.39793, 0.52466], [0.39863, 0.73031], [0.43795, 0.68482]]}}, {"idx": 9, "deg": 135.0, "fb": {"vis": 0.0, "center": [0.4345, 0.60778], "corners": [[0.47418, 0.50607], [0.38867, 0.52197], [0.38941, 0.72339], [0.47433, 0.68233]]}}, {"idx": 10, "deg": 150.0, "fb": {"vis": 0.0, "center": [0.45337, 0.60545], "corners": [[0.51198, 0.50592], [0.38737, 0.51922], [0.38811, 0.71628], [0.51191, 0.68195]]}}, {"idx": 11, "deg": 165.0, "fb": {"vis": 0.0, "center": [0.47488, 0.60398], "corners": [[0.54923, 0.50659], [0.39365, 0.51659], [0.39432, 0.70949], [0.54894, 0.68367]]}}, {"idx": 12, "deg": 180.0, "fb": {"vis": 0.0, "center": [0.49777, 0.60342], "corners": [[0.58415, 0.50805], [0.40662, 0.51424], [0.4072, 0.70341], [0.58365, 0.68744]]}}, {"idx": 13, "deg": 195.0, "fb": {"vis": 0.0, "center": [0.52079, 0.6038], "corners": [[0.61491, 0.51027], [0.42513, 0.51229], [0.42559, 0.69839], [0.61422, 0.69318]]}}, {"idx": 14, "deg": 210.0, "fb": {"vis": 0.0, "center": [0.54266, 0.6051], "corners": [[0.63963, 0.51318], [0.44787, 0.51084], [0.44818, 0.69465], [0.63877, 0.70068]]}}, {"idx": 15, "deg": 225.0, "fb": {"vis": 0.0, "center": [0.56213, 0.60727], "corners": [[0.65642, 0.51665], [0.47343, 0.50996], [0.47359, 0.69236], [0.65542, 0.70964]]}}, {"idx": 16, "deg": 240.0, "fb": {"vis": 0.0, "center": [0.57799, 0.61021], "corners": [[0.66348, 0.52052], [0.50041, 0.50966], [0.5004, 0.6916], [0.66241, 0.71962]]}}, {"idx": 17, "deg": 255.0, "fb": {"vis": 0.0, "center": [0.58913, 0.61377], "corners": [[0.6594, 0.52455], [0.52736, 0.50997], [0.52719, 0.69241], [0.65832, 0.73002]]}}, {"idx": 18, "deg": 270.0, "fb": {"vis": 0.0, "center": [0.5946, 0.61775], "corners": [[0.64338, 0.52845], [0.55286, 0.51088], [0.55254, 0.69474], [0.64237, 0.74009]]}}, {"idx": 19, "deg": 285.0, "fb": {"vis": 0.0, "center": [0.59372, 0.62191], "corners": [[0.61567, 0.53188], [0.57549, 0.51234], [0.57503, 0.69852], [0.61484, 0.74894]]}}, {"idx": 20, "deg": 300.0, "fb": {"vis": 0.074, "center": [0.58619, 0.62595], "corners": [[0.57785, 0.53451], [0.59386, 0.5143], [0.59327, 0.70358], [0.57728, 0.7557]]}}, {"idx": 21, "deg": 315.0, "fb": {"vis": 0.3371, "center": [0.57223, 0.62958], "corners": [[0.53284, 0.53603], [0.60664, 0.51666], [0.60597, 0.70968], [0.5326, 0.75963]]}}, {"idx": 22, "deg": 330.0, "fb": {"vis": 0.5788, "center": [0.55264, 0.63247], "corners": [[0.48471, 0.53628], [0.6127, 0.5193], [0.61197, 0.71649], [0.48483, 0.76025]]}}, {"idx": 23, "deg": 345.0, "fb": {"vis": 0.7783, "center": [0.5288, 0.63438], "corners": [[0.43804, 0.53521], [0.61117, 0.52206], [0.61043, 0.7236], [0.4385, 0.7575]]}}]};
+  const ANGLES = META.angles || 24;
+  const BASE = 'assets/studio3d';
 
-    if (type === "travertin") {
-      ctx.fillStyle = "#d9cbb6";
-      ctx.fillRect(0, 0, 512, 512);
-      for (let y = 0; y < 512; y += 2) {
-        const wave = Math.sin(y * 0.045) * 8 + Math.cos(y * 0.12) * 4;
-        const alpha = 0.03 + (Math.abs(Math.sin(y * 0.09)) * 0.07);
-        ctx.fillStyle = y % 6 === 0 ? `rgba(150, 130, 104, ${alpha})` : `rgba(248, 242, 232, ${alpha * 0.8})`;
-        ctx.fillRect(0, y, 512, 2 + (wave > 4 ? 1 : 0));
-      }
-      for (let i = 0; i < 600; i++) {
-        const x = (i * 97) % 512;
-        const y = (i * 53) % 512;
-        const w = 6 + (i % 24);
-        ctx.fillStyle = "rgba(116, 98, 76, 0.12)";
-        ctx.fillRect(x, y, w, 1.5);
-      }
-    } else if (type === "basalt") {
-      ctx.fillStyle = "#2b2927";
-      ctx.fillRect(0, 0, 512, 512);
-      for (let i = 0; i < 2400; i++) {
-        const x = (i * 131 + (i % 7) * 19) % 512;
-        const y = (i * 73 + (i % 11) * 13) % 512;
-        const v = 30 + (i % 32);
-        ctx.fillStyle = `rgba(${v}, ${v - 2}, ${v - 3}, 0.35)`;
-        ctx.fillRect(x, y, 3, 2);
-      }
-      for (let y = 0; y < 512; y += 64) {
-        ctx.fillStyle = "rgba(12, 11, 10, 0.36)";
-        ctx.fillRect(0, y, 512, 1.5);
-      }
-    } else {
-      // Kachel-Keramik (warm sand-terracotta glazed architectural tiles)
-      ctx.fillStyle = "#b98764";
-      ctx.fillRect(0, 0, 512, 512);
-      const tileW = 128;
-      const tileH = 64;
-      for (let row = 0; row < 8; row++) {
-        for (let col = 0; col < 4; col++) {
-          const x = col * tileW;
-          const y = row * tileH;
-          const grad = ctx.createLinearGradient(x, y, x + tileW, y + tileH);
-          const shade = ((row * 3 + col) % 3) * 6;
-          grad.addColorStop(0, `rgb(${196 - shade}, ${148 - shade}, ${112 - shade})`);
-          grad.addColorStop(1, `rgb(${172 - shade}, ${122 - shade}, ${88 - shade})`);
-          ctx.fillStyle = grad;
-          ctx.fillRect(x + 2, y + 2, tileW - 4, tileH - 4);
-        }
-      }
-      ctx.strokeStyle = "rgba(74, 52, 38, 0.45)";
-      ctx.lineWidth = 3;
-      for (let x = 0; x <= 512; x += tileW) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 512); ctx.stroke();
-      }
-      for (let y = 0; y <= 512; y += tileH) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
-      }
-    }
-
-    const tex = new THREE.CanvasTexture(c);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(1.5, 1.8);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
-  }
-
-  const materialSpecs = {
+  const MATERIALS = {
     travertin: {
-      name: "Natur-Travertin",
-      charakter: "Offenporig, warm & architektonisch ruhig",
-      waerme: "Gleichmäßige Oberflächenwärme · 55–70 °C",
-      roughness: 0.78,
-      metalness: 0.04,
-      color: 0xffffff,
-      tex: createStoneTexture("travertin")
+      name: 'Natur-Travertin',
+      char: 'Offenporig, warm & architektonisch ruhig',
+      heat: 'Gleichmäßige, milde Strahlungswärme',
     },
     basalt: {
-      name: "Basalt-Schiefer",
-      charakter: "Tiefmattes Anthrazit, starker Flammenkontrast",
-      waerme: "Hohe Wärmedichte · lange Nachwärme",
-      roughness: 0.68,
-      metalness: 0.12,
-      color: 0xffffff,
-      tex: createStoneTexture("basalt")
+      name: 'Basalt-Schiefer',
+      char: 'Tiefes Anthrazit mit markanter Spaltstruktur',
+      heat: 'Hoher Feuerkontrast & beständige Speicherwärme',
     },
     keramik: {
-      name: "Kachel-Keramik",
-      charakter: "Handwerklich glasierte Ofenkeramik in Sand-Terrakotta",
-      waerme: "Klassische Speicherkeramik · milde Strahlung",
-      roughness: 0.34,
-      metalness: 0.08,
-      color: 0xffffff,
-      tex: createStoneTexture("keramik")
-    }
+      name: 'Kachel-Keramik',
+      char: 'Handglasierte Ofenkacheln in warmem Sand-Terrakotta',
+      heat: 'Klassische Kachelofen-Strahlungswärme über Stunden',
+    },
   };
 
-  // Scene, Camera, Renderer
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
-  camera.position.set(4.1, 2.25, 4.55);
-  camera.lookAt(0, 1.35, 0);
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-  } catch (err) {
-    container.innerHTML = '<div style="padding:2rem;color:#D9C5A8;text-align:center;">3D-Ansicht benötigt WebGL.</div>';
-    return;
-  }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
-  container.appendChild(renderer.domElement);
-
-  // Lighting
-  const ambient = new THREE.AmbientLight(0xf6ede0, 0.62);
-  scene.add(ambient);
-
-  const keyLight = new THREE.DirectionalLight(0xfff4e4, 1.25);
-  keyLight.position.set(5, 7, 5);
-  scene.add(keyLight);
-
-  const rimLight = new THREE.DirectionalLight(0xb87d4b, 0.55);
-  rimLight.position.set(-5, 4, -4);
-  scene.add(rimLight);
-
-  const fireLight = new THREE.PointLight(0xff8c2b, 3.8, 7.5, 1.6);
-  fireLight.position.set(0.18, 0.92, 0.22);
-  scene.add(fireLight);
-
-  // Root rotatable group
-  const root = new THREE.Group();
-  root.position.set(0, -0.15, 0);
-  scene.add(root);
-
-  // Subtle architectural floor plinth
-  const floorGeo = new THREE.CylinderGeometry(2.75, 2.85, 0.06, 48);
-  const floorMat = new THREE.MeshStandardMaterial({ color: 0x1d1a17, roughness: 0.85, metalness: 0.1 });
-  const floor = new THREE.Mesh(floorGeo, floorMat);
-  floor.position.y = -0.03;
-  root.add(floor);
-
-  // Shared outer stone material (supports smooth X-ray opacity transition)
-  const stoneMat = new THREE.MeshStandardMaterial({
-    map: materialSpecs.travertin.tex,
-    color: 0xffffff,
-    roughness: materialSpecs.travertin.roughness,
-    metalness: materialSpecs.travertin.metalness,
-    transparent: true,
-    opacity: 1.0
-  });
-
-  // 1. Cantilevered Hearth Bench
-  const bench = new THREE.Mesh(new THREE.BoxGeometry(2.95, 0.34, 1.56), stoneMat);
-  bench.position.set(0.15, 0.17, 0);
-  root.add(bench);
-
-  // 2. Upper Monolith Chimney Body (above corner firebox)
-  const upperBody = new THREE.Mesh(new THREE.BoxGeometry(1.96, 1.98, 1.28), stoneMat);
-  upperBody.position.set(-0.08, 2.48, -0.04);
-  root.add(upperBody);
-
-  // 3. Left Structural Pillar (corner firebox opens to Front + Right)
-  const leftPillar = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.15, 1.28), stoneMat);
-  leftPillar.position.set(-0.83, 0.915, -0.04);
-  root.add(leftPillar);
-
-  // 4. Back Structural Wall
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.15, 0.34), stoneMat);
-  backWall.position.set(0.15, 0.915, -0.51);
-  root.add(backWall);
-
-  // 5. Matte Blackened-Steel Corner Lintel / Fascia
-  const steelMat = new THREE.MeshStandardMaterial({
-    color: 0x1a1816,
-    roughness: 0.42,
-    metalness: 0.58
-  });
-  const lintelFront = new THREE.Mesh(new THREE.BoxGeometry(2.02, 0.2, 0.08), steelMat);
-  lintelFront.position.set(-0.08, 1.44, 0.6);
-  root.add(lintelFront);
-
-  const lintelRight = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.2, 1.32), steelMat);
-  lintelRight.position.set(0.9, 1.44, -0.04);
-  root.add(lintelRight);
-
-  // Slim Firebox Base Frame
-  const frameBase = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.05, 0.96), steelMat);
-  frameBase.position.set(0.14, 0.365, 0.12);
-  root.add(frameBase);
-
-  // 6. Panoramic Corner Glass Panels
-  const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff,
-    roughness: 0.08,
-    metalness: 0.05,
-    transparent: true,
-    opacity: 0.14
-  });
-  const glassFront = new THREE.Mesh(new THREE.PlaneGeometry(1.44, 0.94), glassMat);
-  glassFront.position.set(0.14, 0.86, 0.58);
-  root.add(glassFront);
-
-  const glassRight = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 0.94), glassMat);
-  glassRight.rotation.y = Math.PI / 2;
-  glassRight.position.set(0.86, 0.86, 0.11);
-  root.add(glassRight);
-
-  // 7. Interior Chamotte Firebox Backing
-  const chamotteMat = new THREE.MeshStandardMaterial({
-    color: 0x5c3d28,
-    roughness: 0.9,
-    metalness: 0.02
-  });
-  const fireboxBack = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.92, 0.06), chamotteMat);
-  fireboxBack.position.set(0.14, 0.85, -0.32);
-  root.add(fireboxBack);
-
-  const fireboxLeft = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.92, 0.88), chamotteMat);
-  fireboxLeft.position.set(-0.56, 0.85, 0.1);
-  root.add(fireboxLeft);
-
-  // 8. Oak Logs & Ember Bed
-  const logMat = new THREE.MeshStandardMaterial({ color: 0x261a12, roughness: 0.92 });
-  const logConfigs = [
-    { pos: [0.05, 0.45, 0.12], rot: [0.08, 0.35, 1.48], len: 0.68 },
-    { pos: [0.22, 0.46, 0.06], rot: [-0.1, -0.45, 1.42], len: 0.62 },
-    { pos: [0.14, 0.55, 0.1], rot: [0.22, 0.12, 1.18], len: 0.56 },
-    { pos: [0.18, 0.53, 0.16], rot: [-0.25, 0.8, 1.25], len: 0.52 }
-  ];
-  logConfigs.forEach((cfg) => {
-    const log = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.068, cfg.len, 10), logMat);
-    log.position.set(...cfg.pos);
-    log.rotation.set(...cfg.rot);
-    root.add(log);
-  });
-
-  const emberBed = new THREE.Mesh(
-    new THREE.SphereGeometry(0.32, 18, 12),
-    new THREE.MeshBasicMaterial({ color: 0xff5a12, transparent: true, opacity: 0.85 })
-  );
-  emberBed.scale.set(1.3, 0.22, 0.95);
-  emberBed.position.set(0.14, 0.41, 0.11);
-  root.add(emberBed);
-
-  // 9. Multi-Layered Procedural Flames
-  const flames = [];
-  const flameSpecs = [
-    { x: 0.14, z: 0.11, r: 0.18, h: 0.56, color: 0xff7b1a, speed: 4.2, phase: 0 },
-    { x: 0.01, z: 0.14, r: 0.13, h: 0.44, color: 0xff9d2e, speed: 5.1, phase: 1.4 },
-    { x: 0.28, z: 0.08, r: 0.14, h: 0.48, color: 0xff6a14, speed: 4.7, phase: 2.6 },
-    { x: 0.15, z: 0.13, r: 0.10, h: 0.36, color: 0xffe07d, speed: 6.3, phase: 0.7 },
-    { x: 0.08, z: 0.07, r: 0.11, h: 0.40, color: 0xffb347, speed: 5.6, phase: 3.5 }
-  ];
-  flameSpecs.forEach((fs) => {
-    const mat = new THREE.MeshBasicMaterial({
-      color: fs.color,
-      transparent: true,
-      opacity: 0.86,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const mesh = new THREE.Mesh(new THREE.ConeGeometry(fs.r, fs.h, 12), mat);
-    mesh.position.set(fs.x, 0.44 + fs.h * 0.46, fs.z);
-    root.add(mesh);
-    flames.push({ mesh, baseY: mesh.position.y, ...fs });
-  });
-
-  // 10. Rising Ember Particles
-  const emberCount = 42;
-  const emberPositions = new Float32Array(emberCount * 3);
-  const emberSeeds = [];
-  for (let i = 0; i < emberCount; i++) {
-    emberSeeds.push({
-      x: (Math.random() - 0.5) * 0.65 + 0.14,
-      z: (Math.random() - 0.5) * 0.42 + 0.11,
-      speed: 0.22 + Math.random() * 0.35,
-      offset: Math.random()
-    });
-    emberPositions[i * 3] = emberSeeds[i].x;
-    emberPositions[i * 3 + 1] = 0.48 + emberSeeds[i].offset * 0.75;
-    emberPositions[i * 3 + 2] = emberSeeds[i].z;
-  }
-  const emberGeo = new THREE.BufferGeometry();
-  emberGeo.setAttribute("position", new THREE.BufferAttribute(emberPositions, 3));
-  const emberPts = new THREE.Points(
-    emberGeo,
-    new THREE.PointsMaterial({
-      color: 0xffb95a,
-      size: 0.036,
-      transparent: true,
-      opacity: 0.9,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    })
-  );
-  root.add(emberPts);
-
-  // 11. Internal Schamotte-Speicherkern & Radiant Heat Waves (X-Ray Heat Mode!)
-  const heatGroup = new THREE.Group();
-  root.add(heatGroup);
-
-  const coreMat = new THREE.MeshStandardMaterial({
-    color: 0xd9833e,
-    emissive: 0xc96322,
-    emissiveIntensity: 0.0,
-    roughness: 0.55,
-    transparent: true,
-    opacity: 0.0
-  });
-
-  // 4-tier ceramic heat-storage flue blocks inside the upper monolith
-  for (let t = 0; t < 4; t++) {
-    const tier = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.28, 0.78), coreMat);
-    tier.position.set(-0.08, 1.78 + t * 0.39, -0.04);
-    heatGroup.add(tier);
-  }
-  // Central flue riser
-  const flueMat = new THREE.MeshStandardMaterial({
-    color: 0xd9c5a8,
-    emissive: 0xb87d4b,
-    emissiveIntensity: 0.0,
-    metalness: 0.7,
-    roughness: 0.3,
-    transparent: true,
-    opacity: 0.0
-  });
-  const flue = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.95, 20), flueMat);
-  flue.position.set(-0.08, 2.55, -0.04);
-  heatGroup.add(flue);
-
-  // 5 Concentric Bronze/Gold Radiant Heat Wave Rings expanding outward
-  const heatRings = [];
-  for (let r = 0; r < 5; r++) {
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: r % 2 === 0 ? 0xd9a066 : 0xb87d4b,
-      transparent: true,
-      opacity: 0.0,
-      side: THREE.DoubleSide,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.018, 10, 48), ringMat);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.set(0.05, 1.15 + r * 0.32, 0.05);
-    heatGroup.add(ring);
-    heatRings.push({ mesh: ring, mat: ringMat, phase: r / 5 });
-  }
-
-  // State & Smooth Transitions
+  // State
+  let activeMaterial = 'travertin';
   let heatMode = false;
-  let heatProgress = 0;
+  let currentFrameFloat = 0; // 0 .. ANGLES
+  let velocity = 0;
   let isDragging = false;
-  let prevX = 0;
-  let targetRotY = -0.32;
-  let currentRotY = -0.32;
+  let dragStartX = 0;
+  let lastPointerX = 0;
+  let isVisible = false;
+  let hasStartedLoad = false;
+  let crossfade = { fromKey: null, fromIdx: 0, alpha: 1 };
 
-  function setMaterial(key) {
-    const spec = materialSpecs[key];
-    if (!spec) return;
-    stoneMat.map = spec.tex;
-    stoneMat.roughness = spec.roughness;
-    stoneMat.metalness = spec.metalness;
-    stoneMat.needsUpdate = true;
+  // Image cache per state ('travertin' | 'basalt' | 'keramik' | 'waerme')
+  const cache = {
+    travertin: new Array(ANGLES),
+    basalt: new Array(ANGLES),
+    keramik: new Array(ANGLES),
+    waerme: new Array(ANGLES),
+  };
+  const loadedSets = new Set();
 
-    document.querySelectorAll(".mat-btn").forEach((btn) => {
-      const active = btn.dataset.material === key;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", String(active));
-    });
-    const nameEl = document.getElementById("studio3d-mat-name");
-    const charEl = document.getElementById("studio3d-mat-char");
-    const heatEl = document.getElementById("studio3d-mat-heat");
-    if (nameEl) nameEl.textContent = spec.name;
-    if (charEl) charEl.textContent = spec.charakter;
-    if (heatEl) heatEl.textContent = spec.waerme;
-  }
+  // Create Canvas
+  const canvas = document.createElement('canvas');
+  canvas.className = 'studio3d-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  container.insertBefore(canvas, container.firstChild);
+  const ctx = canvas.getContext('2d', { alpha: false });
 
-  function setHeatMode(active) {
-    heatMode = Boolean(active);
-    const toggleBtn = document.getElementById("heat-mode-toggle");
-    const pill = document.getElementById("studio3d-heat-pill");
-    const statusText = document.getElementById("heat-toggle-status");
-    if (toggleBtn) toggleBtn.setAttribute("aria-pressed", String(heatMode));
-    if (pill) pill.classList.toggle("is-visible", heatMode);
-    if (statusText) {
-      statusText.textContent = heatMode
-        ? "Schamotte-Speicherkern & Strahlungswellen sichtbar"
-        : "Inneren Schamotte-Speicherkern & Wärmewellen anzeigen";
+  // Hidden looping volumetric fire video
+  const fireVideo = document.createElement('video');
+  fireVideo.src = BASE + '/fire-loop.mp4';
+  fireVideo.muted = true;
+  fireVideo.loop = true;
+  fireVideo.playsInline = true;
+  fireVideo.setAttribute('muted', '');
+  fireVideo.setAttribute('playsinline', '');
+  fireVideo.preload = 'none';
+  let fireReady = false;
+  fireVideo.addEventListener('canplay', () => {
+    fireReady = true;
+    if (!reducedMotion && isVisible) {
+      fireVideo.play().catch(() => {});
     }
+  });
+
+  // Subtle ember sparks state
+  const sparks = Array.from({ length: 14 }, (_, i) => ({
+    u: 0.18 + Math.random() * 0.64,
+    v: Math.random(),
+    speed: 0.18 + Math.random() * 0.28,
+    drift: (Math.random() - 0.5) * 0.18,
+    size: 1.0 + Math.random() * 1.6,
+    phase: i * 1.37,
+  }));
+
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
   }
 
-  // Wire UI buttons
-  document.querySelectorAll(".mat-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setMaterial(btn.dataset.material));
-  });
-  const toggleBtn = document.getElementById("heat-mode-toggle");
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", () => setHeatMode(!heatMode));
+  function loadFrame(key, idx) {
+    if (cache[key][idx]) return cache[key][idx];
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = BASE + '/' + key + '/f_' + pad2(idx) + '.webp';
+    cache[key][idx] = img;
+    return img;
   }
 
-  // Pointer Orbit Interaction
-  container.addEventListener("pointerdown", (e) => {
-    isDragging = true;
-    prevX = e.clientX;
-    container.setPointerCapture?.(e.pointerId);
-  });
-  window.addEventListener("pointermove", (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - prevX;
-    prevX = e.clientX;
-    targetRotY += dx * 0.0085;
-  });
-  window.addEventListener("pointerup", () => {
-    isDragging = false;
-  });
+  function preloadSet(key) {
+    if (loadedSets.has(key)) return;
+    loadedSets.add(key);
+    // Load hero angle first, then fan out for instant responsiveness
+    const order = [0, 1, 23, 2, 22, 3, 21];
+    for (let i = 0; i < ANGLES; i++) {
+      if (!order.includes(i)) order.push(i);
+    }
+    order.forEach((idx) => loadFrame(key, idx));
+  }
 
-  // Resize handling
+  function activeKey() {
+    return heatMode ? 'waerme' : activeMaterial;
+  }
+
+  function normIdx(f) {
+    const r = Math.round(f) % ANGLES;
+    return r < 0 ? r + ANGLES : r;
+  }
+
+  function getReadyImage(key, idx) {
+    const im = cache[key][idx];
+    if (im && im.complete && im.naturalWidth > 0) return im;
+    // Fallback to nearest loaded frame in same set, or hero frame
+    for (let d = 1; d < ANGLES; d++) {
+      const a = cache[key][(idx + d) % ANGLES];
+      if (a && a.complete && a.naturalWidth > 0) return a;
+      const b = cache[key][(idx - d + ANGLES) % ANGLES];
+      if (b && b.complete && b.naturalWidth > 0) return b;
+    }
+    return null;
+  }
+
+  // Sizing (crisp DPR up to 2x)
+  let cw = 800;
+  let ch = 600;
   function resize() {
-    const w = container.clientWidth || 640;
-    const h = container.clientHeight || 520;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
+    const rect = container.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.round(rect.width);
+    ch = Math.round(rect.height);
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  if (typeof ResizeObserver !== "undefined") {
-    new ResizeObserver(resize).observe(container);
-  } else {
-    window.addEventListener("resize", resize);
+  const ro = new ResizeObserver(resize);
+  ro.observe(container);
+
+  // Compute object-fit: contain rectangle for 800x600 Cycles render inside viewport
+  function getDrawRect() {
+    const srcRatio = META.res[0] / META.res[1]; // 4/3
+    const dstRatio = cw / ch;
+    let dw, dh, dx, dy;
+    if (dstRatio > srcRatio) {
+      dh = ch;
+      dw = dh * srcRatio;
+      dx = (cw - dw) * 0.5;
+      dy = 0;
+    } else {
+      dw = cw;
+      dh = dw / srcRatio;
+      dx = 0;
+      dy = (ch - dh) * 0.5;
+    }
+    return { dx, dy, dw, dh };
   }
 
-  // Expose API for QA
+  // Render loop
+  let lastTs = performance.now();
+  function render(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    if (isVisible) {
+      // Smooth turntable inertia
+      if (!isDragging && Math.abs(velocity) > 0.001) {
+        currentFrameFloat += velocity * dt;
+        velocity *= Math.pow(0.06, dt);
+        if (Math.abs(velocity) < 0.015) velocity = 0;
+      }
+
+      // Smooth state crossfade
+      if (crossfade.alpha < 1) {
+        crossfade.alpha = Math.min(1, crossfade.alpha + dt * 4.5);
+      }
+
+      const key = activeKey();
+      const idx = normIdx(currentFrameFloat);
+      const img = getReadyImage(key, idx);
+
+      // Seamless studio basalt backdrop (#0c0a09 matches Blender Cycles camera background)
+      ctx.fillStyle = '#0c0a09';
+      ctx.fillRect(0, 0, cw, ch);
+
+      const { dx, dy, dw, dh } = getDrawRect();
+
+      // Draw previous state underneath during crossfade
+      if (crossfade.alpha < 1 && crossfade.fromKey) {
+        const prevImg = getReadyImage(crossfade.fromKey, idx);
+        if (prevImg) {
+          ctx.globalAlpha = 1;
+          ctx.drawImage(prevImg, dx, dy, dw, dh);
+        }
+      }
+
+      if (img) {
+        ctx.globalAlpha = crossfade.alpha;
+        ctx.drawImage(img, dx, dy, dw, dh);
+        ctx.globalAlpha = 1;
+      }
+
+      // Live volumetric fire overlay & flickering firelight on stone/hearth!
+      const frameMeta = META.frames[idx];
+      if (frameMeta && frameMeta.fb && frameMeta.fb.vis > 0.16) {
+        const vis = Math.min(1, (frameMeta.fb.vis - 0.16) / 0.45);
+        const pts = frameMeta.fb.corners.map(([nx, ny]) => [dx + nx * dw, dy + ny * dh]);
+        const cx = dx + frameMeta.fb.center[0] * dw;
+        const cy = dy + frameMeta.fb.center[1] * dh;
+
+        // Bounding box of projected firebox quad
+        const minX = Math.min(pts[0][0], pts[1][0], pts[2][0], pts[3][0]);
+        const maxX = Math.max(pts[0][0], pts[1][0], pts[2][0], pts[3][0]);
+        const minY = Math.min(pts[0][1], pts[1][1], pts[2][1], pts[3][1]);
+        const maxY = Math.max(pts[0][1], pts[1][1], pts[2][1], pts[3][1]);
+        const bw = maxX - minX;
+        const bh = maxY - minY;
+
+        // Organic fire flicker factor
+        const t = ts * 0.001;
+        const flicker = reducedMotion
+          ? 0.0
+          : 0.5 + 0.25 * Math.sin(t * 7.3) + 0.15 * Math.sin(t * 13.1 + 1.4) + 0.10 * Math.cos(t * 19.7);
+
+        // 1. Perspective-clipped live volumetric fire video inside firebox
+        if (fireReady && bw > 10 && bh > 10) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          ctx.lineTo(pts[1][0], pts[1][1]);
+          ctx.lineTo(pts[2][0], pts[2][1]);
+          ctx.lineTo(pts[3][0], pts[3][1]);
+          ctx.closePath();
+          ctx.clip();
+
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = 0.78 * vis;
+          // Position fire slightly lower in firebox so flames rise naturally off the charred logs
+          ctx.drawImage(fireVideo, minX - bw * 0.12, minY + bh * 0.04, bw * 1.24, bh * 0.96);
+
+          // 2. Subtle rising ember sparks inside firebox
+          if (!reducedMotion) {
+            for (const s of sparks) {
+              s.v -= s.speed * dt;
+              if (s.v < 0.05) {
+                s.v = 0.92;
+                s.u = 0.20 + Math.random() * 0.60;
+              }
+              const sx = minX + (s.u + Math.sin(t * 3.0 + s.phase) * 0.04) * bw;
+              const sy = minY + s.v * bh;
+              const sa = Math.sin(s.v * Math.PI) * 0.65 * vis;
+              ctx.globalAlpha = sa;
+              ctx.fillStyle = '#ffae42';
+              ctx.beginPath();
+              ctx.arc(sx, sy, s.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+        }
+
+        // 3. Soft flickering warm firelight spill on stone, hearth bench & oak floor
+        if (!reducedMotion && bw > 10) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          const spillR = Math.max(bw, bh) * 2.15;
+          const grad = ctx.createRadialGradient(cx, cy + bh * 0.25, bw * 0.08, cx, cy + bh * 0.35, spillR);
+          const intensity = (0.045 + flicker * 0.055) * vis;
+          grad.addColorStop(0, 'rgba(255, 138, 42, ' + (intensity * 1.6).toFixed(4) + ')');
+          grad.addColorStop(0.45, 'rgba(232, 102, 24, ' + (intensity * 0.65).toFixed(4) + ')');
+          grad.addColorStop(1, 'rgba(232, 102, 24, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(dx, dy, dw, dh);
+          ctx.restore();
+        }
+      }
+
+      // 4. Soft breathing volumetric thermal radiance in Heat Mode (NO rings!)
+      if (heatMode && !reducedMotion) {
+        const t = ts * 0.001;
+        const pulse = 0.5 + 0.5 * Math.sin(t * 1.65);
+        const hcx = dx + dw * 0.48;
+        const hcy = dy + dh * 0.38;
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        const hgrad = ctx.createRadialGradient(hcx, hcy, dw * 0.06, hcx, hcy, dw * 0.36);
+        const ha = 0.06 + pulse * 0.065;
+        hgrad.addColorStop(0, 'rgba(255, 132, 40, ' + ha.toFixed(4) + ')');
+        hgrad.addColorStop(0.55, 'rgba(212, 122, 52, ' + (ha * 0.42).toFixed(4) + ')');
+        hgrad.addColorStop(1, 'rgba(212, 122, 52, 0)');
+        ctx.fillStyle = hgrad;
+        ctx.fillRect(dx, dy, dw, dh);
+        ctx.restore();
+      }
+    }
+
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+
+  // Lazy load when section approaches viewport
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      isVisible = e.isIntersecting;
+      if (isVisible) {
+        if (!hasStartedLoad) {
+          hasStartedLoad = true;
+          preloadSet('travertin');
+          fireVideo.preload = 'auto';
+          fireVideo.load();
+          // Preload other sets gently after hero is ready
+          setTimeout(() => {
+            preloadSet('basalt');
+            preloadSet('keramik');
+            preloadSet('waerme');
+          }, 900);
+        }
+        if (fireReady && !reducedMotion) {
+          fireVideo.play().catch(() => {});
+        }
+      } else if (!fireVideo.paused) {
+        fireVideo.pause();
+      }
+    }
+  }, { rootMargin: '260px 0px' });
+  io.observe(container);
+
+  // Load initial hero frame immediately for instant first paint
+  loadFrame('travertin', 0);
+
+  // Pointer drag for 360° Turntable
+  container.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    isDragging = true;
+    velocity = 0;
+    dragStartX = e.clientX;
+    lastPointerX = e.clientX;
+    container.setPointerCapture(e.pointerId);
+  });
+
+  container.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dxPx = e.clientX - lastPointerX;
+    lastPointerX = e.clientX;
+    const deltaFrames = -dxPx * (ANGLES / Math.max(280, cw * 0.72));
+    currentFrameFloat += deltaFrames;
+    velocity = deltaFrames * 14;
+  });
+
+  function endDrag(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    try { container.releasePointerCapture(e.pointerId); } catch (_) {}
+  }
+  container.addEventListener('pointerup', endDrag);
+  container.addEventListener('pointercancel', endDrag);
+
+  // UI Wiring: Material Switcher & Heat Mode Toggle
+  const matButtons = Array.from(document.querySelectorAll('.mat-btn[data-material]'));
+  const heatBtn = document.getElementById('heat-mode-toggle');
+  const heatPill = document.getElementById('studio3d-heat-pill');
+  const heatStatus = document.getElementById('heat-toggle-status');
+  const specName = document.getElementById('studio3d-mat-name');
+  const specChar = document.getElementById('studio3d-mat-char');
+  const specHeat = document.getElementById('studio3d-mat-heat');
+
+  function triggerCrossfade(prevKey) {
+    if (prevKey !== activeKey()) {
+      crossfade.fromKey = prevKey;
+      crossfade.alpha = 0;
+    }
+  }
+
+  function updateSpecs() {
+    const m = MATERIALS[activeMaterial];
+    if (!m) return;
+    if (specName) specName.textContent = heatMode ? 'Schamotte-Speicherkern (Schnitt)' : m.name;
+    if (specChar) specChar.textContent = heatMode ? '4-stufige gemauerte Heizgaszüge · Speichermasse' : m.char;
+    if (specHeat) specHeat.textContent = heatMode ? 'Langanhaltende, milde Strahlungswärme' : m.heat;
+  }
+
+  matButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mat = btn.getAttribute('data-material');
+      if (!MATERIALS[mat]) return;
+      const prev = activeKey();
+      activeMaterial = mat;
+      preloadSet(mat);
+      if (heatMode) {
+        heatMode = false;
+        if (heatBtn) {
+          heatBtn.classList.remove('is-active');
+          heatBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (heatPill) heatPill.classList.remove('is-visible');
+        if (heatStatus) heatStatus.textContent = 'Inneren Schamotte-Speicherkern & Strahlungswärme anzeigen';
+      }
+      matButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      triggerCrossfade(prev);
+      updateSpecs();
+    });
+  });
+
+  if (heatBtn) {
+    heatBtn.addEventListener('click', () => {
+      const prev = activeKey();
+      heatMode = !heatMode;
+      if (heatMode) preloadSet('waerme');
+      heatBtn.classList.toggle('is-active', heatMode);
+      heatBtn.setAttribute('aria-pressed', heatMode ? 'true' : 'false');
+      if (heatPill) heatPill.classList.toggle('is-visible', heatMode);
+      if (heatStatus) {
+        heatStatus.textContent = heatMode
+          ? 'Gemauerter Schamotte-Speicherkern aktiv'
+          : 'Inneren Schamotte-Speicherkern & Strahlungswärme anzeigen';
+      }
+      triggerCrossfade(prev);
+      updateSpecs();
+    });
+  }
+
+  // Expose tiny test hook for QA verification (rotate / state inspection)
   window.__ofenWilms3D = {
-    setMaterial,
-    setHeatMode,
-    getState: () => ({ heatMode, heatProgress, rotY: currentRotY })
+    setAngleIndex(i) { currentFrameFloat = i; },
+    getState() { return { activeMaterial, heatMode, frame: normIdx(currentFrameFloat), fireReady }; }
   };
-
-  // Animation loop
-  const clock = new THREE.Clock();
-  function animate() {
-    requestAnimationFrame(animate);
-    const t = clock.getElapsedTime();
-
-    if (!isDragging) {
-      targetRotY += 0.0018;
-    }
-    currentRotY += (targetRotY - currentRotY) * 0.08;
-    root.rotation.y = currentRotY;
-
-    // Flickering fire light
-    fireLight.intensity = 3.5 + Math.sin(t * 7.3) * 0.45 + Math.cos(t * 13.1) * 0.25;
-
-    // Animate flames
-    flames.forEach((f) => {
-      const sY = 0.86 + Math.sin(t * f.speed + f.phase) * 0.22;
-      const sX = 0.92 + Math.cos(t * (f.speed * 0.8) + f.phase) * 0.1;
-      f.mesh.scale.set(sX, sY, sX);
-      f.mesh.position.y = f.baseY + (sY - 1) * 0.12;
-    });
-
-    // Animate rising embers
-    const pos = emberGeo.attributes.position.array;
-    for (let i = 0; i < emberCount; i++) {
-      const seed = emberSeeds[i];
-      const prog = (t * seed.speed + seed.offset) % 1;
-      pos[i * 3] = seed.x + Math.sin(t * 2.4 + i) * 0.05;
-      pos[i * 3 + 1] = 0.46 + prog * 0.86;
-      pos[i * 3 + 2] = seed.z + Math.cos(t * 2.1 + i) * 0.04;
-    }
-    emberGeo.attributes.position.needsUpdate = true;
-
-    // Smooth Heat Radiation X-Ray Transition
-    const targetHeat = heatMode ? 1 : 0;
-    heatProgress += (targetHeat - heatProgress) * 0.08;
-
-    stoneMat.opacity = 1.0 - heatProgress * 0.72;
-    stoneMat.depthWrite = heatProgress < 0.35;
-
-    coreMat.opacity = heatProgress * 0.92;
-    coreMat.emissiveIntensity = heatProgress * (0.95 + Math.sin(t * 3.2) * 0.25);
-
-    flueMat.opacity = heatProgress * 0.82;
-    flueMat.emissiveIntensity = heatProgress * 0.35;
-
-    heatRings.forEach((hr) => {
-      const cycle = (t * 0.38 + hr.phase) % 1;
-      const scale = 0.72 + cycle * 1.45;
-      hr.mesh.scale.set(scale, scale, 1);
-      hr.mat.opacity = heatProgress * Math.sin(cycle * Math.PI) * 0.72;
-    });
-
-    renderer.render(scene, camera);
-  }
-  animate();
 })();
