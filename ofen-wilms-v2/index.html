@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Ofen Wilms GmbH | Individueller Kamin- & Kachelofenbau in Gangelt-Hastenrath</title>
-  <meta name="description" content="Individuelle Kamine, Speicher- & Kachelöfen, Gaskamine, Kaminöfen und komplette Abgastechnik seit 1991. Fast 100 Öfen in der Kreativausstellung in Gangelt-Hastenrath.">
+  <title>Ofen Wilms GmbH · Kamin- &amp; Kachelofenbau seit 1991 in Gangelt-Hastenrath</title>
+  <meta name="description" content="Individueller Kamin- und Kachelofenbau seit 1991 in Gangelt-Hastenrath. Kostenlose Entwurfszeichnung, Speicherwärme, komplette Abgastechnik und fast 100 Öfen live in der Kreativausstellung.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  
+
   <header class="site-header site-header--hero">
     <div class="container header-inner">
-      <a class="brand-link" href="index.html" aria-label="Ofen Wilms GmbH Startseite">
-        <img class="brand-logo brand-logo--light" src="assets/logo-light.svg" alt="Ofen Wilms GmbH Logo" width="150" height="44">
-        <img class="brand-logo brand-logo--dark" src="assets/logo-dark.svg" alt="Ofen Wilms GmbH Logo" width="150" height="44">
+      <a class="brand" href="index.html" aria-label="Ofen Wilms GmbH Startseite">
+        <img class="brand-logo brand-logo--light" src="assets/logo-light.svg" alt="Ofen Wilms GmbH Logo" width="142" height="42">
+        <img class="brand-logo brand-logo--dark" src="assets/logo-dark.svg" alt="Ofen Wilms GmbH Logo" width="142" height="42">
       </a>
-      <nav class="nav-links" aria-label="Hauptnavigation">
+      <nav class="site-nav" aria-label="Hauptnavigation">
         <a class="nav-link is-active" href="index.html">Start</a>
         <a class="nav-link" href="kollektion.html">Kollektion</a>
         <a class="nav-link" href="ausstellung.html">Ausstellung</a>
@@ -28,281 +28,408 @@
       </nav>
       <div class="header-actions">
         <a class="header-phone" href="tel:+4924541224">02454 1224</a>
-        <a class="header-cta" href="kontakt.html?typ=Ausstellungsbesuch">Termin vereinbaren</a>
+        <a class="header-cta" href="kontakt.html">Entwurf anfragen</a>
+        <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-      <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-drawer">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
 
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer" aria-hidden="true">
     <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
       <a class="is-active" href="index.html">Start</a>
-      <a class="" href="kollektion.html">Kollektion</a>
-      <a class="" href="ausstellung.html">Ausstellung</a>
-      <a class="" href="karriere.html">Karriere</a>
-      <a class="" href="kontakt.html">Kontakt</a>
-      <a class="" href="rechtliches.html">Impressum &amp; Rechtliches</a>
+      <a href="kollektion.html">Kollektion &amp; Ofenwelten</a>
+      <a href="ausstellung.html">Kreativausstellung</a>
+      <a href="karriere.html">Karriere im Handwerk</a>
+      <a href="kontakt.html">Beratung &amp; Entwurf</a>
+      <a href="rechtliches.html">Impressum &amp; Datenschutz</a>
     </nav>
     <div class="mobile-drawer-meta">
-      <div><strong>Ofen Wilms GmbH</strong> · Hofer Straße 30, 52538 Gangelt-Hastenrath</div>
-      <div>Telefon: <a href="tel:+4924541224">02454 1224</a> · E-Mail: <a href="mailto:info@ofen-wilms.de">info@ofen-wilms.de</a></div>
-      <div>Ausstellung: Mo.–Fr. 14:00–18:00 Uhr · Sa. 10:00–14:00 Uhr</div>
+      <div>Hofer Straße 30 · 52538 Gangelt-Hastenrath</div>
+      <div>Mo.–Fr. 14:00–18:00 · Sa. 10:00–14:00</div>
+      <a href="tel:+4924541224">Tel. 02454 1224</a>
     </div>
   </div>
 
   <main>
-    <!-- Full-Bleed Architectural Daylight Hero -->
+    <!-- 1. FULLSCREEN ARCHITECTURAL VIDEO HERO -->
     <section class="hero" aria-label="Einstieg">
       <div class="hero-media">
-        <img src="assets/hero-editorial.webp" alt="Lichtdurchfluteter Wohnraum mit dreiseitigem Panorama-Holzkamin aus Travertin und geschwärztem Stahl" width="1920" height="1080" fetchpriority="high">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-editorial.webp">
+          <source src="assets/hero-fire.mp4" type="video/mp4">
+        </video>
+        <div class="hero-scrim" aria-hidden="true"></div>
       </div>
-      <div class="hero-scrim" aria-hidden="true"></div>
+
       <div class="container hero-content">
+        <div class="hero-video-badge">
+          <span class="hero-video-dot" aria-hidden="true"></span>
+          <span>Kamin- &amp; Kachelofenbau · Seit 1991 in Gangelt-Hastenrath</span>
+        </div>
         <h1 class="hero-title">Feuer für besondere Räume.</h1>
-        <p class="hero-sub">Individueller Kamin- &amp; Kachelofenbau seit 1991 · Gangelt-Hastenrath.</p>
+        <p class="hero-subtitle">Maßgefertigte Architektur-Kamine, Speicheröfen und komplette Abgastechnik — geplant mit kostenloser Entwurfszeichnung und fast 100 Öfen live in unserer Kreativausstellung.</p>
         <div class="hero-actions">
-          <a class="btn-glass btn-glass--primary" href="ausstellung.html">
-            <span>Ausstellung besuchen</span>
-            <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0-4.583-4.583M15.833 10l-4.583 4.583" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a class="btn-glass btn-glass--primary" href="kontakt.html">
+            <span>Kostenlose Entwurfszeichnung</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn-glass" href="#stil-finder">
-            <span>Kamin-Stil finden</span>
-            <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0-4.583-4.583M15.833 10l-4.583 4.583" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a class="btn-glass" href="#studio-3d">
+            <span>3D-Materialstudie entdecken</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Kamin-Stil-Finder -->
+    <!-- 2. 4-CHAPTER SCROLLYTELLING: SO ENTSTEHT IHRE FEUERSTÄTTE -->
+    <section class="section scrolly-section" id="entstehung" aria-label="So entsteht Ihre Feuerstätte">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">So entsteht Ihre Feuerstätte</span>
+            <h2 class="section-title">Technik, die man spürt.</h2>
+          </div>
+          <p class="section-lead">Vier reale Schritte aus dem Meisterbetrieb Ofen Wilms — visuell erklärt, bevor der erste Stein in Ihrem Wohnraum gesetzt wird.</p>
+        </div>
+
+        <div class="scrolly-grid">
+          <div class="scrolly-chapters" role="list">
+            <div class="scrolly-progress-rail" aria-hidden="true">
+              <div class="scrolly-progress-fill" id="scrolly-progress-fill"></div>
+            </div>
+
+            <article class="scrolly-step is-active" data-chapter="0" role="listitem">
+              <div class="scrolly-step-num">01 · Kostenlose Entwurfszeichnung</div>
+              <h3>Vom Grundriss zur maßgeschneiderten Feuerstelle</h3>
+              <p>Wir planen nicht nach Katalog, sondern nach Ihrem Raumlicht, Ihren Sichtachsen und Ihrem Sitzbereich. Sie erhalten vorab eine kostenlose, unverbindliche Entwurfszeichnung — erst wenn Proportion und Material exakt sitzen, beginnt der Bau.</p>
+              <div class="scrolly-tags">
+                <span class="scrolly-tag">Maßstab &amp; Grundriss</span>
+                <span class="scrolly-tag">Kostenlos vorab</span>
+                <span class="scrolly-tag">Unverbindlich</span>
+              </div>
+            </article>
+
+            <article class="scrolly-step" data-chapter="1" role="listitem">
+              <div class="scrolly-step-num">02 · Speicherwärme statt trockener Heizluft</div>
+              <h3>Milde Strahlungswärme über viele Stunden</h3>
+              <p>Statt den Raum kurzzeitig zu überhitzen, nehmen unsere handwerklich gesetzten Schamotte-Speicherzüge die Energie des Feuers auf und geben sie ruhig, gleichmäßig und staubfrei wie Sonnenstrahlung ab.</p>
+              <div class="scrolly-tags">
+                <span class="scrolly-tag">Schamotte-Speicherkern</span>
+                <span class="scrolly-tag">Keine Überhitzung</span>
+                <span class="scrolly-tag">Ruhiges Raumklima</span>
+              </div>
+            </article>
+
+            <article class="scrolly-step" data-chapter="2" role="listitem">
+              <div class="scrolly-step-num">03 · Komplette Abgastechnik aus einer Hand</div>
+              <h3>Schornsteinbau, Außenluft &amp; Dachdurchführung</h3>
+              <p>Eine moderne Feuerstätte funktioniert nur so sauber wie ihr Abzug. Wir koordinieren Schornsteinanlage, externe Verbrennungsluft und fachgerechte Dachdurchführung komplett aus einer Hand — bis zur Abnahme durch den Schornsteinfeger.</p>
+              <div class="scrolly-tags">
+                <span class="scrolly-tag">Doppelwand-Edelstahl &amp; Leichtbau</span>
+                <span class="scrolly-tag">Externe Außenluft</span>
+                <span class="scrolly-tag">Ein Fachbetrieb</span>
+              </div>
+            </article>
+
+            <article class="scrolly-step" data-chapter="3" role="listitem">
+              <div class="scrolly-step-num">04 · Fast 100 Öfen live in Gangelt-Hastenrath</div>
+              <h3>Naturstein, Keramik &amp; Flammenbild im Original erleben</h3>
+              <p>In unserer Kreativausstellung an der Hofer Straße 30 vergleichen Sie Architektur-Kamine, Kachelöfen, Speckstein- und Gaskamine direkt in echter Raumgröße — mit persönlicher Beratung durch Harald Wilms und Team.</p>
+              <div class="scrolly-tags">
+                <span class="scrolly-tag">Hofer Straße 30</span>
+                <span class="scrolly-tag">Mo.–Fr. 14–18 · Sa. 10–14</span>
+                <span class="scrolly-tag">Fast 100 Exponate</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="scrolly-stage-wrap">
+            <div class="scrolly-stage" aria-live="polite">
+              <!-- Slide 01: Entwurfszeichnung -->
+              <div class="scrolly-slide is-active" data-slide="0">
+                <img src="assets/entwurf-planung.webp" alt="Architektonische Entwurfszeichnung mit Naturstein- und Materialmustern bei Ofen Wilms" width="1280" height="880">
+                <div class="scrolly-slide-scrim"></div>
+                <div class="scrolly-overlay">
+                  <div class="scrolly-overlay-top">
+                    <span class="scrolly-overlay-label">01 · Individuelle Planung</span>
+                    <span class="scrolly-overlay-metric">0 € Entwurfszeichnung</span>
+                  </div>
+                  <p class="scrolly-overlay-text">Exakte Abstimmung von Naturstein, Sichtscheiben-Format, Bankhöhe und Raumproportionen direkt nach Ihrem Grundriss.</p>
+                </div>
+              </div>
+
+              <!-- Slide 02: Speicherwärme + Live Animated SVG Curve -->
+              <div class="scrolly-slide" data-slide="1">
+                <img src="assets/speicherofen.webp" alt="Handwerklich gesetzter Speicherofen mit integrierter Wärmebank" width="1280" height="880">
+                <div class="scrolly-slide-scrim"></div>
+                <div class="scrolly-overlay">
+                  <div class="scrolly-overlay-top">
+                    <span class="scrolly-overlay-label">02 · Das Speicherprinzip im Vergleich</span>
+                    <span class="scrolly-overlay-metric">Milde Strahlung · Langzeitwärme</span>
+                  </div>
+                  <svg class="heat-curve-svg" viewBox="0 0 360 76" role="img" aria-label="Vergleich Speicherwärme und Konvektionsluft über die Zeit">
+                    <line x1="12" y1="64" x2="348" y2="64" stroke="rgba(217,197,168,0.28)" stroke-width="1"/>
+                    <!-- Konvektionsluft: steile Spitze, fällt schnell ab -->
+                    <path class="heat-curve-conv" d="M 14 62 Q 52 8, 92 48 T 200 62 L 344 63"/>
+                    <!-- Speicherwärme: sanfter Anstieg, langes gleichmäßiges Plateau -->
+                    <path class="heat-curve-path" d="M 14 62 C 56 58, 86 24, 146 22 C 218 20, 276 28, 344 42"/>
+                    <text x="16" y="74" fill="rgba(246,242,235,0.58)" font-size="8.5" font-family="Plus Jakarta Sans, sans-serif">Anheizen</text>
+                    <text x="150" y="74" fill="rgba(246,242,235,0.58)" font-size="8.5" font-family="Plus Jakarta Sans, sans-serif">4–6 Std.</text>
+                    <text x="296" y="74" fill="rgba(246,242,235,0.58)" font-size="8.5" font-family="Plus Jakarta Sans, sans-serif">8–12 Std.</text>
+                  </svg>
+                  <div class="heat-curve-legend">
+                    <span><i class="heat-legend-dot" style="background:#D49A64;"></i>Speicherwärme (Ofen Wilms)</span>
+                    <span><i class="heat-legend-dot" style="background:rgba(217,197,168,0.45);"></i>Schnelle Konvektionsluft</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 03: Abgastechnik -->
+              <div class="scrolly-slide" data-slide="2">
+                <img src="assets/abgastechnik.webp" alt="Präzise moderne Abgastechnik und Schornsteinintegration in Travertin-Kaminwand" width="1280" height="720" loading="lazy">
+                <div class="scrolly-slide-scrim"></div>
+                <div class="scrolly-overlay">
+                  <div class="scrolly-overlay-top">
+                    <span class="scrolly-overlay-label">03 · Abgas- &amp; Luftführung</span>
+                    <span class="scrolly-overlay-metric">Komplett aus einer Hand</span>
+                  </div>
+                  <p class="scrolly-overlay-text">Saubere Integration von Schornstein, Außenluftkanal und Brandschutz — perfekt abgestimmt auf Neubau und Bestandsgebäude.</p>
+                </div>
+              </div>
+
+              <!-- Slide 04: Kreativausstellung -->
+              <div class="scrolly-slide" data-slide="3">
+                <img src="assets/ausstellung-gallery.webp" alt="Kreativausstellung der Ofen Wilms GmbH mit fast 100 Öfen in Gangelt-Hastenrath" width="1280" height="880" loading="lazy">
+                <div class="scrolly-slide-scrim"></div>
+                <div class="scrolly-overlay">
+                  <div class="scrolly-overlay-top">
+                    <span class="scrolly-overlay-label">04 · Kreativausstellung Gangelt-Hastenrath</span>
+                    <span class="scrolly-overlay-metric">Fast 100 Öfen live</span>
+                  </div>
+                  <p class="scrolly-overlay-text">Hofer Straße 30 · Mo.–Fr. 14:00–18:00 Uhr · Sa. 10:00–14:00 Uhr. Oberfläche fühlen, Flammenbild prüfen, direkt planen.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="scrolly-stage-bar">
+              <span class="scrolly-stage-counter" id="scrolly-counter">01 / 04</span>
+              <div class="scrolly-stage-dots" aria-label="Kapitel wählen">
+                <button class="scrolly-dot-btn is-active" type="button" data-jump="0">01</button>
+                <button class="scrolly-dot-btn" type="button" data-jump="1">02</button>
+                <button class="scrolly-dot-btn" type="button" data-jump="2">03</button>
+                <button class="scrolly-dot-btn" type="button" data-jump="3">04</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERAKTIVE 3D-MATERIAL- & WÄRMESTUDIE (ECHTES THREE.JS WEBGL) -->
+    <section class="section section--dark studio3d-section" id="studio-3d" aria-label="Interaktive 3D-Material- und Wärmestudie">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow--light">Interaktive 3D-Material- &amp; Wärmestudie</span>
+            <h2 class="section-title">Oberfläche &amp; Strahlungswärme live testen.</h2>
+          </div>
+          <p class="section-lead">Drehen Sie den Architektur-Monolith frei im Raum, wechseln Sie zwischen Natur-Travertin, Basalt-Schiefer und Kachel-Keramik — und blenden Sie per Klick den inneren Schamotte-Speicherkern samt Wärmestrahlung ein.</p>
+        </div>
+
+        <div class="studio3d-layout">
+          <div class="studio3d-viewport" id="fireplace-3d-canvas" aria-label="Interaktives 3D-Kaminmodell">
+            <div class="studio3d-hud-top">
+              <span class="studio3d-badge">Echtzeit-3D · Ziehen zum Drehen</span>
+              <span class="studio3d-heat-pill" id="studio3d-heat-pill">Wärmestrahlung aktiv</span>
+            </div>
+            <div class="studio3d-hud-bottom">
+              <span>Monolith-Eckkamin · Maßanfertigung</span>
+              <span>360° Ansicht</span>
+            </div>
+          </div>
+
+          <aside class="studio3d-panel">
+            <div>
+              <div class="studio3d-group-label">01 · Verkleidung in Echtzeit wechseln</div>
+              <div class="material-switcher" role="group" aria-label="Kamin-Material wählen">
+                <button class="mat-btn is-active" type="button" data-material="travertin" aria-pressed="true">
+                  <span class="mat-swatch mat-swatch--travertin" aria-hidden="true"></span>
+                  <div>
+                    <strong>Natur-Travertin</strong>
+                    <span>Warmes Kalkstein-Beige · offenporige Maserung</span>
+                  </div>
+                </button>
+                <button class="mat-btn" type="button" data-material="basalt" aria-pressed="false">
+                  <span class="mat-swatch mat-swatch--basalt" aria-hidden="true"></span>
+                  <div>
+                    <strong>Basalt-Schiefer</strong>
+                    <span>Tiefes Architektur-Anthrazit · maximaler Feuerkontrast</span>
+                  </div>
+                </button>
+                <button class="mat-btn" type="button" data-material="keramik" aria-pressed="false">
+                  <span class="mat-swatch mat-swatch--keramik" aria-hidden="true"></span>
+                  <div>
+                    <strong>Kachel-Keramik</strong>
+                    <span>Warmes Sand-Terrakotta · klassische Ofenkeramik</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="studio3d-group-label">02 · Speicherprinzip sichtbar machen</div>
+              <button class="heat-toggle-btn" id="heat-mode-toggle" type="button" aria-pressed="false">
+                <span class="heat-toggle-text">
+                  <strong>Wärmestrahlung einblenden</strong>
+                  <span id="heat-toggle-status">Inneren Schamotte-Speicherkern &amp; Wärmewellen anzeigen</span>
+                </span>
+                <span class="heat-switch-track" aria-hidden="true">
+                  <span class="heat-switch-thumb"></span>
+                </span>
+              </button>
+            </div>
+
+            <div class="studio3d-specs">
+              <div class="studio3d-spec-line">
+                <span>Aktives Material</span>
+                <strong id="studio3d-mat-name">Natur-Travertin</strong>
+              </div>
+              <div class="studio3d-spec-line">
+                <span>Wirkung</span>
+                <strong id="studio3d-mat-char">Offenporig, warm &amp; architektonisch ruhig</strong>
+              </div>
+              <div class="studio3d-spec-line">
+                <span>Wärmeabgabe</span>
+                <strong id="studio3d-mat-heat">Gleichmäßige Oberflächenwärme · 55–70 °C</strong>
+              </div>
+            </div>
+
+            <a class="btn-swipe btn-swipe--light" href="kontakt.html?typ=Architektur-Holzkamin">
+              <span>Mit diesem Stil kostenlos planen</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERAKTIVER KAMIN-STIL-FINDER -->
     <section class="section" id="stil-finder">
       <div class="container">
         <div class="section-head">
-          <div class="section-head-main">
+          <div>
             <span class="eyebrow">Interaktiver Kamin-Stil-Finder</span>
             <h2 class="section-title">Welche Feuerstätte passt zu Ihrem Raum?</h2>
-            <p class="section-lead">Wählen Sie eine Stilwelt und vergleichen Sie Raumwirkung, Wärmetyp und Einsatzbereich — den passenden Entwurf erstellen wir für Sie kostenlos und unverbindlich.</p>
           </div>
-          <a class="btn-swipe btn-swipe--outline" href="kollektion.html">
-            <span>Alle Ofenwelten ansehen</span>
-            <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0-4.583-4.583M15.833 10l-4.583 4.583" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+          <p class="section-lead">Vergleichen Sie unsere vier wichtigsten Ofenwelten nach Raumwirkung, Wärmetyp und Bausituation — und starten Sie direkt mit Ihrer Vorauswahl in die kostenlose Entwurfszeichnung.</p>
         </div>
 
-        <div class="finder-tabs" role="tablist" aria-label="Kamin-Stilwelten">
-          <button class="finder-tab is-active" type="button" role="tab" aria-selected="true" data-style="holzkamin">
-            <span class="finder-tab-num">01</span>
-            <span class="finder-tab-label">Architektur-Holzkamin</span>
-          </button>
-          <button class="finder-tab" type="button" role="tab" aria-selected="false" data-style="speicherofen">
-            <span class="finder-tab-num">02</span>
-            <span class="finder-tab-label">Speicher- &amp; Kachelofen</span>
-          </button>
-          <button class="finder-tab" type="button" role="tab" aria-selected="false" data-style="gaskamin">
-            <span class="finder-tab-num">03</span>
-            <span class="finder-tab-label">Linearer Gaskamin</span>
-          </button>
-          <button class="finder-tab" type="button" role="tab" aria-selected="false" data-style="kaminofen">
-            <span class="finder-tab-num">04</span>
-            <span class="finder-tab-label">Freistehender Kaminofen</span>
-          </button>
-        </div>
-
-        <div class="finder-stage" role="tabpanel">
-          <div class="finder-visual">
-            <img id="finder-img" src="assets/hero-kamin.webp" alt="Moderner Architektur-Holzkamin mit Natursteinbank im hellen Wohnraum" width="1280" height="800">
-            <div class="finder-caption" id="finder-caption">Architektur-Holzkamin · Maßanfertigung in Kalkstein &amp; Travertin</div>
+        <div class="finder-shell">
+          <div class="finder-tabs" role="tablist" aria-label="Ofenwelten auswählen">
+            <button class="finder-tab is-active" type="button" role="tab" aria-selected="true" data-finder="holzkamin">
+              <span class="finder-tab-num">01</span>
+              <span class="finder-tab-name">Architektur-Holzkamin</span>
+            </button>
+            <button class="finder-tab" type="button" role="tab" aria-selected="false" data-finder="speicherofen">
+              <span class="finder-tab-num">02</span>
+              <span class="finder-tab-name">Speicher- &amp; Kachelofen</span>
+            </button>
+            <button class="finder-tab" type="button" role="tab" aria-selected="false" data-finder="gaskamin">
+              <span class="finder-tab-num">03</span>
+              <span class="finder-tab-name">Linearer Gaskamin</span>
+            </button>
+            <button class="finder-tab" type="button" role="tab" aria-selected="false" data-finder="kaminofen">
+              <span class="finder-tab-num">04</span>
+              <span class="finder-tab-name">Freistehender Kaminofen</span>
+            </button>
           </div>
 
-          <div class="finder-details">
-            <div>
-              <div class="finder-tag" id="finder-tag">01 · Architektur-Holzkamin</div>
+          <div class="finder-stage">
+            <div class="finder-media">
+              <img id="finder-img" src="assets/hero-kamin.webp" alt="Moderner Architektur-Holzkamin mit Natursteinbank im hellen Wohnraum" width="1280" height="853">
+              <div class="finder-caption" id="finder-caption">Architektur-Holzkamin · Maßanfertigung in Kalkstein &amp; Travertin</div>
+            </div>
+            <div class="finder-info">
+              <span class="finder-tag" id="finder-tag">01 · Architektur-Holzkamin</span>
               <h3 class="finder-title" id="finder-title">Großformatiges Feuer als Raumarchitektur</h3>
               <p class="finder-desc" id="finder-desc">Individuell gemauerte Kaminanlagen in Naturstein, Kalkputz oder geschwärztem Stahl — wahlweise als Eck-, Tunnel- oder Panorama-Feuerstätte nach Maß geplant.</p>
+              <dl class="finder-specs">
+                <div class="finder-spec-row">
+                  <dt>Raumwirkung</dt>
+                  <dd id="finder-raum">Offene Wohn- und Essbereiche, Neubau &amp; hochwertiger Umbau</dd>
+                </div>
+                <div class="finder-spec-row">
+                  <dt>Wärmetyp</dt>
+                  <dd id="finder-waerme">Kombinierte Konvektions- und Strahlungswärme</dd>
+                </div>
+                <div class="finder-spec-row">
+                  <dt>Einsatz</dt>
+                  <dd id="finder-situation">Als architektonischer Mittelpunkt oder Raumteiler</dd>
+                </div>
+                <div class="finder-spec-row">
+                  <dt>Besonderheit</dt>
+                  <dd id="finder-besonderheit">Kostenlose, unverbindliche Entwurfszeichnung vorab</dd>
+                </div>
+              </dl>
+              <div class="btn-group">
+                <a class="btn-swipe btn-swipe--dark" id="finder-cta" href="kontakt.html?typ=Architektur-Holzkamin">
+                  <span>Diesen Stil kostenlos planen</span>
+                  <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a class="btn-swipe btn-swipe--outline" href="kollektion.html">
+                  <span>Alle Ofenwelten ansehen</span>
+                </a>
+              </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="finder-specs">
-              <div class="finder-spec-row">
-                <span class="finder-spec-key">Raumcharakter</span>
-                <span class="finder-spec-val" id="finder-raum">Offene Wohn- und Essbereiche, Neubau &amp; hochwertiger Umbau</span>
-              </div>
-              <div class="finder-spec-row">
-                <span class="finder-spec-key">Wärmetyp</span>
-                <span class="finder-spec-val" id="finder-waerme">Kombinierte Konvektions- und Strahlungswärme</span>
-              </div>
-              <div class="finder-spec-row">
-                <span class="finder-spec-key">Wohnsituation</span>
-                <span class="finder-spec-val" id="finder-situation">Als architektonischer Mittelpunkt oder Raumteiler</span>
-              </div>
-              <div class="finder-spec-row">
-                <span class="finder-spec-key">Service</span>
-                <span class="finder-spec-val" id="finder-besonderheit">Kostenlose, unverbindliche Entwurfszeichnung vorab</span>
-              </div>
+    <!-- 5. KREATIVAUSSTELLUNG IN GANGELT-HASTENRATH -->
+    <section class="section section--dark">
+      <div class="container">
+        <div class="showroom-grid">
+          <div class="showroom-copy">
+            <span class="eyebrow eyebrow--light">Kreativausstellung Gangelt-Hastenrath</span>
+            <h2 class="section-title">Fast 100 Öfen live in Gangelt-Hastenrath erleben.</h2>
+            <p class="section-lead">Seit 1991 zeigen wir an der Hofer Straße 30, wie unterschiedlich Feuer im Raum wirkt — vom minimalistischen Architektur-Kamin über Speckstein- und Grundöfen bis zu modernen Kaminöfen.</p>
+            <div class="showroom-hours">
+              <div><strong>Montag bis Freitag</strong><span>14:00 – 18:00 Uhr</span></div>
+              <div><strong>Samstag</strong><span>10:00 – 14:00 Uhr</span></div>
+              <div><strong>Standort</strong><span>Hofer Straße 30 · 52538 Gangelt-Hastenrath</span></div>
             </div>
-
-            <div class="finder-cta-row">
-              <a class="btn-swipe btn-swipe--dark" id="finder-cta" href="kontakt.html?typ=Architektur-Holzkamin">
-                <span>Diesen Kamin-Stil anfragen</span>
-                <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0-4.583-4.583M15.833 10l-4.583 4.583" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="btn-group">
+              <a class="btn-swipe btn-swipe--light" href="ausstellung.html">
+                <span>Zur Kreativausstellung</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn-swipe btn-swipe--light-outline" href="tel:+4924541224">
+                <span>Anrufen: 02454 1224</span>
               </a>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Asymmetric Editorial Lookbook -->
-    <section class="section section--surface">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head-main">
-            <span class="eyebrow">Planung &amp; Meisterhandwerk</span>
-            <h2 class="section-title">Von der ersten Skizze bis zum sauberen Abzug.</h2>
-          </div>
-        </div>
-
-        <div class="lookbook-grid">
-          <article class="lookbook-card">
-            <div class="lookbook-media">
-              <img src="assets/entwurf-planung.webp" alt="Handgezeichnete Kamin-Entwurfszeichnung mit Naturstein- und Keramikmustern auf Eichentisch" width="1400" height="1050" loading="lazy">
-            </div>
-            <div class="lookbook-meta">
-              <span class="lookbook-kicker">Individuelle Vorplanung</span>
-              <h3 class="lookbook-title">Kostenlose Entwurfszeichnung nach Ihren Raummaßen</h3>
-              <p class="lookbook-text">Bringen Sie einfach Grundriss, Fotos oder Ideen mit. Wir skizzieren Proportionen, Materialien und Wärmeleistung unverbindlich und verständlich, bevor Sie eine Entscheidung treffen.</p>
-            </div>
-          </article>
-
-          <article class="lookbook-card lookbook-card--tall">
-            <div class="lookbook-media">
-              <img src="assets/handwerk.webp" alt="Ofenbaumeister prüft präzise gesetzte Schamotte-Steine mit der Wasserwaage" width="1280" height="720" loading="lazy">
-            </div>
-            <div class="lookbook-meta">
-              <span class="lookbook-kicker">Aus einer Hand</span>
-              <h3 class="lookbook-title">Eigener Kaminbau &amp; komplette Abgastechnik</h3>
-              <p class="lookbook-text">Kein Stückwerk zwischen Gewerken: Von der Abstimmung mit dem Schornsteinfeger über den kompletten Schornsteinbau bis zur fertigen Feuerstätte übernimmt unser Team jeden Schritt.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="facts-strip" aria-label="Unternehmensfakten">
-          <div class="fact-item">
-            <span class="fact-val">Seit 1991</span>
-            <span class="fact-label">Inhabergeführter Fachbetrieb unter Leitung von Harald Wilms</span>
-          </div>
-          <div class="fact-item">
-            <span class="fact-val">Fast 100 Öfen</span>
-            <span class="fact-label">Live zum Ansehen und Vergleichen in Gangelt-Hastenrath</span>
-          </div>
-          <div class="fact-item">
-            <span class="fact-val">0 € Entwurf</span>
-            <span class="fact-label">Kostenlose und unverbindliche Entwurfszeichnung vorab</span>
-          </div>
-          <div class="fact-item">
-            <span class="fact-val">Alles aus einer Hand</span>
-            <span class="fact-label">Kaminbau, Kachelofen, Gaskamin &amp; komplette Abgastechnik</span>
+          <div class="showroom-media">
+            <img src="assets/ausstellung-gallery.webp" alt="Kreativausstellung der Ofen Wilms GmbH mit fast 100 Öfen in Gangelt-Hastenrath" width="1280" height="853" loading="lazy">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Dark Contrast Showcase: Die Kreativausstellung -->
-    <section class="section section--dark">
-      <div class="container showroom-grid">
-        <div class="showroom-media">
-          <img src="assets/ausstellung-gallery.webp" alt="Kreativausstellung mit modernen Kaminöfen, Kachelöfen und brennenden Panoramakaminen" width="1600" height="900" loading="lazy">
-        </div>
-        <div class="showroom-content">
-          <span class="eyebrow eyebrow--light">Die Kreativausstellung</span>
-          <h2 class="section-title">Fast 100 Öfen live in Gangelt-Hastenrath erleben.</h2>
-          <p class="section-lead">Feuer, Naturstein, Keramik und Proportionen lassen sich am besten vor Ort beurteilen. Besuchen Sie unsere Ausstellung an der Hofer Straße 30 im Kreis Heinsberg.</p>
-
-          <div class="showroom-hours">
-            <div class="hours-row">
-              <span>Montag bis Freitag</span>
-              <span>14:00 – 18:00 Uhr</span>
-            </div>
-            <div class="hours-row">
-              <span>Samstag</span>
-              <span>10:00 – 14:00 Uhr</span>
-            </div>
-            <div class="hours-row">
-              <span>Adresse</span>
-              <span>Hofer Straße 30, 52538 Gangelt-Hastenrath</span>
-            </div>
-          </div>
-
-          <p class="showroom-note">Für eine ausführliche Planung inklusive Entwurfszeichnung empfehlen wir vorab eine kurze Terminvereinbarung.</p>
-
-          <div class="btn-group">
-            <a class="btn-swipe btn-swipe--light" href="ausstellung.html">
-              <span>Ausstellung entdecken</span>
-              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0-4.583-4.583M15.833 10l-4.583 4.583" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="btn-swipe btn-swipe--light-outline" href="kontakt.html?typ=Ausstellungsbesuch">
-              <span>Beratungstermin buchen</span>
-              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0-4.583-4.583M15.833 10l-4.583 4.583" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4-Step Horizontal Editorial Process -->
+    <!-- 6. KARRIERE-BANNER (AKTIVE BA-STELLE) -->
     <section class="section">
       <div class="container">
-        <div class="section-head">
-          <div class="section-head-main">
-            <span class="eyebrow">Ihr Weg zum eigenen Kamin</span>
-            <h2 class="section-title">Vier klare Schritte ohne Umwege.</h2>
-          </div>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card">
-            <span class="step-num">01</span>
-            <h3 class="step-title">Erstgespräch in der Ausstellung</h3>
-            <p class="step-text">Wir lernen Ihren Raum, Ihren Heizwunsch und Ihren Geschmack kennen — direkt an fast 100 ausgestellten Öfen und Kaminen.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">02</span>
-            <h3 class="step-title">Kostenlose Entwurfszeichnung</h3>
-            <p class="step-text">Sie erhalten eine individuelle, unverbindliche Entwurfszeichnung inklusive transparenter Beratung zu Materialien und Technik.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">03</span>
-            <h3 class="step-title">Maßfertigung &amp; Abgastechnik</h3>
-            <p class="step-text">Ob vorhandener Zug oder kompletter Schornsteinbau: Wir planen und liefern die komplette Abgastechnik exakt passend zur Anlage.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">04</span>
-            <h3 class="step-title">Saubere Montage &amp; erstes Anfeuern</h3>
-            <p class="step-text">Unser erfahrenes Handwerksteam baut Ihre Anlage termingerecht und sauber auf — inklusive persönlicher Einweisung beim ersten Feuer.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Career Teaser -->
-    <section class="section" style="padding-top: 0;">
-      <div class="container">
         <div class="career-banner">
-          <div class="career-banner-body">
-            <span class="eyebrow">Karriere bei Ofen Wilms</span>
-            <h2 class="section-title">Mitarbeiter/in (m/w/d) im Kamin- &amp; Kachelofenbau gesucht.</h2>
-            <p class="section-lead">Echtes Handwerk statt Fließbandarbeit: Verstärken Sie unser Team in Gangelt-Hastenrath mit festen Arbeitszeiten und unbefristeter Perspektive.</p>
-            <div class="career-pills">
-              <span class="spec-tag">Vollzeit oder Teilzeit</span>
-              <span class="spec-tag">Unbefristeter Vertrag</span>
-              <span class="spec-tag">30 Tage Urlaub</span>
-              <span class="spec-tag">Urlaubs- &amp; Weihnachtsgeld</span>
-            </div>
-          </div>
           <div>
+            <span class="eyebrow">Karriere im Meisterbetrieb · Kreis Heinsberg</span>
+            <h2 class="section-title">Mitarbeiter/in (m/w/d) im Kamin- &amp; Kachelofenbau gesucht.</h2>
+            <p class="section-lead">Unbefristet in Vollzeit oder Teilzeit, 30 Tage Urlaub inklusive Urlaubs- und Weihnachtsgeld — echtes Handwerk an hochwertigen Einzelanfertigungen statt Massenware.</p>
+          </div>
+          <div class="career-banner-actions">
             <a class="btn-swipe btn-swipe--dark" href="karriere.html">
-              <span>Stelle ansehen &amp; bewerben</span>
-              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0-4.583-4.583M15.833 10l-4.583 4.583" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Stelle ansehen &amp; kurz bewerben</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
         </div>
@@ -310,7 +437,6 @@
     </section>
   </main>
 
-  
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -353,6 +479,8 @@
       </div>
     </div>
   </footer>
+
   <script src="app.js" defer></script>
+  <script type="module" src="fireplace-3d.js"></script>
 </body>
 </html>

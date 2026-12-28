@@ -191,4 +191,70 @@
       }
     });
   });
+
+  // 7. 4-Chapter Scrollytelling Controller (Startseite)
+  const scrollySteps = Array.from(document.querySelectorAll(".scrolly-step"));
+  const scrollySlides = Array.from(document.querySelectorAll(".scrolly-slide"));
+  const scrollyDots = Array.from(document.querySelectorAll(".scrolly-dot-btn"));
+  const scrollyFill = document.getElementById("scrolly-progress-fill");
+  const scrollyCounter = document.getElementById("scrolly-counter");
+
+  if (scrollySteps.length && scrollySlides.length) {
+    let activeChapter = 0;
+
+    const setChapter = (idx) => {
+      const clamped = Math.max(0, Math.min(scrollySteps.length - 1, idx));
+      activeChapter = clamped;
+      scrollySteps.forEach((el, i) => {
+        el.classList.toggle("is-active", i === clamped);
+        el.setAttribute("aria-current", i === clamped ? "step" : "false");
+      });
+      scrollySlides.forEach((el, i) => {
+        el.classList.toggle("is-active", i === clamped);
+      });
+      scrollyDots.forEach((el, i) => {
+        el.classList.toggle("is-active", i === clamped);
+      });
+      if (scrollyFill) {
+        scrollyFill.style.height = `${((clamped + 1) / scrollySteps.length) * 100}%`;
+      }
+      if (scrollyCounter) {
+        scrollyCounter.textContent = `0${clamped + 1} / 0${scrollySteps.length}`;
+      }
+    };
+
+    scrollySteps.forEach((step, idx) => {
+      step.addEventListener("click", () => setChapter(idx));
+    });
+    scrollyDots.forEach((dot, idx) => {
+      dot.addEventListener("click", () => {
+        setChapter(idx);
+        scrollySteps[idx]?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    const syncScrollyOnScroll = () => {
+      const vh = window.innerHeight || 900;
+      const targetY = vh * 0.44;
+      let bestIdx = activeChapter;
+      let bestDist = Infinity;
+      scrollySteps.forEach((step, idx) => {
+        const rect = step.getBoundingClientRect();
+        const mid = rect.top + rect.height * 0.5;
+        const dist = Math.abs(mid - targetY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      if (bestIdx !== activeChapter) {
+        setChapter(bestIdx);
+      }
+    };
+
+    window.addEventListener("scroll", syncScrollyOnScroll, { passive: true });
+    setChapter(0);
+    window.__ofenWilmsScrolly = { setChapter, getActive: () => activeChapter };
+  }
+
 })();
