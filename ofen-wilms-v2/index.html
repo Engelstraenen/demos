@@ -226,33 +226,39 @@
       </div>
     </section>
 
-    <!-- 3. INTERAKTIVE 3D-MATERIAL- & WÄRMESTUDIE (BLENDER CYCLES PBR 360° + VOLUMENFEUER) -->
-    <section class="section section--dark studio3d-section" id="studio-3d" aria-label="Interaktive 3D-Material- und Wärmestudie">
+    <!-- 3. INTERAKTIVE MATERIAL- & WÄRMESTUDIE (FOTOREALISTISCHE ARCHITEKTURVISUALISIERUNG) -->
+    <section class="section section--dark studio3d-section" id="studio-3d" aria-label="Interaktive Material- und Wärmestudie">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow eyebrow--light">Interaktive 3D-Material- &amp; Wärmestudie</span>
+            <span class="eyebrow eyebrow--light">Interaktive Material- &amp; Wärmestudie</span>
             <h2 class="section-title">Oberfläche &amp; Strahlungswärme live testen.</h2>
           </div>
-          <p class="section-lead">Drehen Sie den Architektur-Monolith frei im Raum, wechseln Sie zwischen Natur-Travertin, Basalt-Schiefer und Kachel-Keramik — und blenden Sie per Klick den inneren Schamotte-Speicherkern samt Wärmestrahlung ein.</p>
+          <p class="section-lead">Schwenken Sie die Kamera direkt vor dem Architektur-Kamin, vergleichen Sie Natur-Travertin, Basalt-Schiefer und handglasierte Kachel-Keramik — und öffnen Sie per Klick den Schnitt in den gemauerten Schamotte-Speicherkern.</p>
         </div>
 
         <div class="studio3d-layout">
-          <div class="studio3d-viewport" id="fireplace-3d-canvas" aria-label="Interaktives 3D-Kaminmodell">
+          <div class="studio3d-viewport" id="fireplace-3d-canvas" tabindex="0" role="region" aria-label="Interaktive Material- und Wärmestudie — Ziehen zum Schwenken">
+            <img class="studio3d-poster" id="studio3d-poster" src="assets/studio3d/travertin/frame_01.webp" alt="Architektur-Monolithkamin in Natur-Travertin mit lebendigem Holzfeuer im abendlichen Wohnraum" width="960" height="720" loading="lazy" decoding="async">
+            <video class="studio3d-video" id="studio3d-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <canvas class="studio3d-canvas" id="studio3d-pan-canvas" aria-hidden="true"></canvas>
             <div class="studio3d-hud-top">
-              <span class="studio3d-badge">Echtzeit-3D · Ziehen zum Drehen</span>
-              <span class="studio3d-heat-pill" id="studio3d-heat-pill">Wärmestrahlung aktiv</span>
+              <span class="studio3d-badge" id="studio3d-badge">Materialstudie · Ziehen zum Schwenken</span>
+              <span class="studio3d-heat-pill" id="studio3d-heat-pill">Speicherkern-Schnitt · Travertin</span>
             </div>
             <div class="studio3d-hud-bottom">
-              <span>Monolith-Eckkamin · Maßanfertigung</span>
-              <span>360° Ansicht</span>
+              <span id="studio3d-caption">Monolith-Kamin · Natur-Travertin</span>
+              <div class="studio3d-pan-meter" aria-hidden="true">
+                <span class="studio3d-pan-label" id="studio3d-pan-label">Schwenk · 65°</span>
+                <span class="studio3d-pan-track"><span class="studio3d-pan-fill" id="studio3d-pan-fill"></span></span>
+              </div>
             </div>
           </div>
 
           <aside class="studio3d-panel">
             <div>
-              <div class="studio3d-group-label">01 · Verkleidung in Echtzeit wechseln</div>
-              <div class="material-switcher" role="group" aria-label="Kamin-Material wählen">
+              <div class="studio3d-group-label">01 · Verkleidung wechseln</div>
+              <div class="material-switcher" id="studio3d-mat-switcher" role="group" aria-label="Kamin-Material wählen">
                 <button class="mat-btn is-active" type="button" data-material="travertin" aria-pressed="true">
                   <span class="mat-swatch mat-swatch--travertin" aria-hidden="true"></span>
                   <div>
@@ -271,18 +277,18 @@
                   <span class="mat-swatch mat-swatch--keramik" aria-hidden="true"></span>
                   <div>
                     <strong>Kachel-Keramik</strong>
-                    <span>Warmes Sand-Terrakotta · klassische Ofenkeramik</span>
+                    <span>Warmes Sand-Terrakotta · handglasierte Ofenkacheln</span>
                   </div>
                 </button>
               </div>
             </div>
 
             <div>
-              <div class="studio3d-group-label">02 · Speicherprinzip sichtbar machen</div>
+              <div class="studio3d-group-label">02 · Speicherprinzip im Schnitt</div>
               <button class="heat-toggle-btn" id="heat-mode-toggle" type="button" aria-pressed="false">
                 <span class="heat-toggle-text">
-                  <strong>Wärmestrahlung einblenden</strong>
-                  <span id="heat-toggle-status">Inneren Schamotte-Speicherkern &amp; Wärmewellen anzeigen</span>
+                  <strong>Schamotte-Speicherkern öffnen</strong>
+                  <span id="heat-toggle-status">Schnittansicht am Natur-Travertin mit Wärmeaura</span>
                 </span>
                 <span class="heat-switch-track" aria-hidden="true">
                   <span class="heat-switch-thumb"></span>
@@ -292,7 +298,7 @@
 
             <div class="studio3d-specs">
               <div class="studio3d-spec-line">
-                <span>Aktives Material</span>
+                <span>Aktive Ansicht</span>
                 <strong id="studio3d-mat-name">Natur-Travertin</strong>
               </div>
               <div class="studio3d-spec-line">
@@ -305,7 +311,7 @@
               </div>
             </div>
 
-            <a class="btn-swipe btn-swipe--light" href="kontakt.html?typ=Architektur-Holzkamin">
+            <a class="btn-swipe btn-swipe--light" id="studio3d-cta" href="kontakt.html?typ=Architektur-Holzkamin">
               <span>Mit diesem Stil kostenlos planen</span>
               <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>

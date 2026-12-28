@@ -1902,7 +1902,7 @@ p {
   color: var(--sand);
 }
 
-/* ---------- Interactive 3D Material & Heat Studio ---------- */
+/* ---------- Interactive Material & Heat Studio ---------- */
 .studio3d-section {
   background-color: var(--ink);
   background-image: radial-gradient(circle at 26% 24%, rgba(184, 125, 75, 0.14) 0%, rgba(21, 19, 17, 0) 58%);
@@ -1912,43 +1912,92 @@ p {
 
 .studio3d-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
-  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.84fr);
+  gap: clamp(1.5rem, 3.2vw, 2.5rem);
   align-items: stretch;
   margin-top: clamp(2rem, 4vw, 3rem);
 }
 
 .studio3d-viewport {
   position: relative;
-  min-height: 520px;
+  aspect-ratio: 4 / 3;
+  width: 100%;
   border-radius: 10px;
   overflow: hidden;
-  background: #0c0a09;
-  border: 1px solid rgba(217, 197, 168, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 26px 60px rgba(0, 0, 0, 0.45);
+  background: #14110f;
+  border: 1px solid rgba(217, 197, 168, 0.2);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.48);
   cursor: grab;
   touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
 }
 
+.studio3d-viewport:focus-visible {
+  box-shadow: 0 0 0 2px var(--bronze), 0 26px 60px rgba(0, 0, 0, 0.48);
+}
+
+.studio3d-viewport.is-dragging,
 .studio3d-viewport:active {
   cursor: grabbing;
 }
 
-.studio3d-viewport canvas {
+.studio3d-poster,
+.studio3d-video,
+.studio3d-canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center center;
   display: block;
+}
+
+.studio3d-poster {
+  z-index: 1;
+}
+
+.studio3d-video {
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+
+.studio3d-video.is-ready {
+  opacity: 1;
+}
+
+.studio3d-viewport.is-panning .studio3d-video {
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.studio3d-canvas {
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.studio3d-viewport.is-panning .studio3d-canvas {
+  opacity: 1;
+  transition: opacity 0.1s ease;
 }
 
 .studio3d-hud-top {
   position: absolute;
-  top: 1rem;
-  left: 1rem;
-  right: 1rem;
+  top: 0.9rem;
+  left: 0.9rem;
+  right: 0.9rem;
+  z-index: 5;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   pointer-events: none;
 }
 
@@ -1956,30 +2005,33 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.42rem 0.78rem;
+  padding: 0.38rem 0.72rem;
   border-radius: 4px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sand);
-  background: rgba(21, 19, 17, 0.68);
-  border: 1px solid rgba(217, 197, 168, 0.24);
-  backdrop-filter: blur(10px);
+  background: rgba(17, 14, 12, 0.58);
+  border: 1px solid rgba(217, 197, 168, 0.26);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
 }
 
 .studio3d-heat-pill {
-  padding: 0.42rem 0.78rem;
+  padding: 0.38rem 0.72rem;
   border-radius: 4px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: #151311;
-  background: linear-gradient(135deg, #D9C5A8 0%, #B87D4B 100%);
+  background: linear-gradient(135deg, #E2CFAF 0%, #B87D4B 100%);
   opacity: 0;
   transform: translateY(-4px);
-  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  white-space: nowrap;
 }
 
 .studio3d-heat-pill.is-visible {
@@ -1989,24 +2041,62 @@ p {
 
 .studio3d-hud-bottom {
   position: absolute;
-  left: 1rem;
-  right: 1rem;
-  bottom: 1rem;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding: 1.8rem 1rem 0.85rem;
+  background: linear-gradient(to top, rgba(14, 11, 9, 0.76) 0%, rgba(14, 11, 9, 0.28) 60%, rgba(14, 11, 9, 0) 100%);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem;
   pointer-events: none;
   font-size: 0.78rem;
-  color: rgba(246, 242, 235, 0.72);
+  color: rgba(246, 242, 235, 0.88);
+}
+
+.studio3d-pan-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.studio3d-pan-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(217, 197, 168, 0.86);
+}
+
+.studio3d-pan-track {
+  width: 58px;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(246, 242, 235, 0.22);
+  overflow: hidden;
+  position: relative;
+}
+
+.studio3d-pan-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 24%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #D9C5A8 0%, #B87D4B 100%);
+  transform: translateX(0%);
+  transition: transform 0.06s linear;
 }
 
 .studio3d-panel {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: clamp(1.5rem, 2.8vw, 2.2rem);
+  gap: 1.35rem;
+  padding: clamp(1.35rem, 2.5vw, 2rem);
   border-radius: 10px;
   background: var(--graphite);
   border: 1px solid rgba(217, 197, 168, 0.18);
@@ -2019,12 +2109,20 @@ p {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--sand);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.7rem;
 }
 
 .material-switcher {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.6rem;
+}
+
+.material-switcher.is-heat-cutaway .mat-btn:not([data-material="travertin"]) {
+  opacity: 0.62;
+}
+
+.material-switcher.is-heat-cutaway .mat-btn:not([data-material="travertin"]):hover {
+  opacity: 1;
 }
 
 .mat-btn {
@@ -2032,14 +2130,14 @@ p {
   align-items: center;
   gap: 0.9rem;
   width: 100%;
-  padding: 0.85rem 1rem;
+  padding: 0.82rem 0.95rem;
   border-radius: 6px;
   background: rgba(21, 19, 17, 0.56);
   border: 1px solid rgba(217, 197, 168, 0.16);
   color: var(--bg);
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.28s var(--ease-out), background 0.28s var(--ease-out), transform 0.22s var(--ease-out);
+  transition: border-color 0.28s var(--ease-out), background 0.28s var(--ease-out), opacity 0.25s ease;
 }
 
 .mat-btn:hover {
@@ -2070,20 +2168,20 @@ p {
 }
 
 .mat-swatch--keramik {
-  background: linear-gradient(145deg, #C89977 0%, #966647 100%);
+  background: linear-gradient(145deg, #C88B63 0%, #9E623F 100%);
 }
 
 .mat-btn strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 500;
   color: var(--white);
 }
 
 .mat-btn span {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   color: rgba(246, 242, 235, 0.68);
 }
 
@@ -2093,7 +2191,7 @@ p {
   justify-content: space-between;
   gap: 1rem;
   width: 100%;
-  padding: 1rem 1.15rem;
+  padding: 0.95rem 1.1rem;
   border-radius: 6px;
   background: rgba(21, 19, 17, 0.65);
   border: 1px solid rgba(217, 197, 168, 0.26);
@@ -2115,7 +2213,7 @@ p {
 .heat-toggle-text strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 500;
   color: var(--white);
   text-align: left;
@@ -2123,8 +2221,8 @@ p {
 
 .heat-toggle-text span {
   display: block;
-  font-size: 0.78rem;
-  color: rgba(246, 242, 235, 0.7);
+  font-size: 0.77rem;
+  color: rgba(246, 242, 235, 0.72);
   text-align: left;
 }
 
@@ -2161,11 +2259,11 @@ p {
 }
 
 .studio3d-specs {
-  padding-top: 1rem;
+  padding-top: 0.9rem;
   border-top: 1px solid rgba(217, 197, 168, 0.14);
   display: grid;
-  gap: 0.55rem;
-  font-size: 0.85rem;
+  gap: 0.5rem;
+  font-size: 0.84rem;
 }
 
 .studio3d-spec-line {
@@ -2197,7 +2295,26 @@ p {
     grid-template-columns: 1fr;
   }
   .studio3d-viewport {
-    min-height: 390px;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+  .studio3d-hud-top {
+    top: 0.65rem;
+    left: 0.65rem;
+    right: 0.65rem;
+  }
+  .studio3d-badge,
+  .studio3d-heat-pill {
+    font-size: 0.62rem;
+    padding: 0.3rem 0.55rem;
+    letter-spacing: 0.08em;
+  }
+  .studio3d-hud-bottom {
+    padding: 1.4rem 0.7rem 0.6rem;
+    font-size: 0.7rem;
+  }
+  .studio3d-pan-track {
+    width: 40px;
   }
 }
 
