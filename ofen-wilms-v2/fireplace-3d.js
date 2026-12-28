@@ -1,8 +1,10 @@
 /* ==========================================================================
-   OFEN WILMS GMBH — Fotorealistische Material- & Wärmestudie (v5)
+   OFEN WILMS GMBH — Fotorealistische Material- & Wärmestudie (v5.1)
    - Nahtlose 720p-Feuer-Loops im Ruhezustand (feste Kamera, echtes Feuer)
    - 32 hochauflösende WebP-Schwenkframes (960×720) pro Variante für Ziehen/Schwenken
-   - Sanftes Zurückgleiten zur Ruheposition nach dem Loslassen → Feuer läuft weiter
+   - Dezente Echtzeit-Effekte (Glut-Funken, feiner Rauch/Hitzeflimmern, flackernder
+     Feuerschein & Wärmeaura im Schamotte-Schnitt) — auch während des Schwenkens
+   - Sanftes Zurückgleiten zur Ruheposition nach dem Loslassen
    - Lazy Loading über IntersectionObserver
    ========================================================================== */
 
@@ -11,9 +13,11 @@
   const posterEl = document.getElementById('studio3d-poster');
   const videoEl = document.getElementById('studio3d-video');
   const canvas = document.getElementById('studio3d-pan-canvas');
+  const fxCanvas = document.getElementById('studio3d-fx-canvas');
   if (!viewport || !posterEl || !videoEl || !canvas) return;
 
   const ctx = canvas.getContext('2d', { alpha: false });
+  const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
   if (!ctx) return;
 
   const FRAME_COUNT = 32;
@@ -23,32 +27,28 @@
     travertin: {
       name: 'Natur-Travertin',
       caption: 'Monolith-Kamin · Natur-Travertin',
-      char: 'Offenporig, warm & architektonisch ruhig',
-      heat: 'Gleichmäßige, milde Strahlungswärme',
+      heat: 'Milde Strahlungswärme',
       alt: 'Architektur-Monolithkamin in Natur-Travertin mit lebendigem Holzfeuer im abendlichen Wohnraum',
       cta: 'kontakt.html?typ=Architektur-Holzkamin&material=Natur-Travertin',
     },
     basalt: {
       name: 'Basalt-Schiefer',
       caption: 'Monolith-Kamin · Basalt-Schiefer',
-      char: 'Tiefes Anthrazit mit feiner Spaltstruktur',
-      heat: 'Maximaler Feuerkontrast & hohe Speicherwärme',
+      heat: 'Hoher Feuerkontrast · Speicherwärme',
       alt: 'Architektur-Monolithkamin in dunklem Basalt-Schiefer mit lebendigem Holzfeuer im abendlichen Wohnraum',
       cta: 'kontakt.html?typ=Architektur-Holzkamin&material=Basalt-Schiefer',
     },
     keramik: {
       name: 'Kachel-Keramik',
       caption: 'Monolith-Kamin · Kachel-Keramik',
-      char: 'Handglasierte Ofenkacheln in Sand-Terrakotta',
-      heat: 'Klassische Kachelofen-Strahlungswärme über Stunden',
+      heat: 'Kachelofen-Strahlungswärme',
       alt: 'Architektur-Monolithkamin mit handglasierten Kachel-Keramik-Ofenkacheln in Sand-Terrakotta',
       cta: 'kontakt.html?typ=Speicher-%20%26%20Kachelofen&material=Kachel-Keramik',
     },
     waerme: {
-      name: 'Schamotte-Speicherkern (Schnitt · Travertin)',
+      name: 'Schamotte-Speicherkern (Travertin)',
       caption: 'Schamotte-Speicherkern · Schnittmodell (Natur-Travertin)',
-      char: 'Gemauerte Schamotte-Heizgaszüge im Schnitt',
-      heat: 'Langanhaltende, milde Strahlungswärme über Stunden',
+      heat: 'Langanhaltende Speicherwärme',
       alt: 'Schnittmodell am Natur-Travertin-Kamin mit gemauertem Schamotte-Speicherkern und warmer Wärmeaura',
       cta: 'kontakt.html?typ=Speicher-%20%26%20Kachelofen&material=Schamotte-Speicherkern',
     },
@@ -57,15 +57,14 @@
   let activeMaterial = 'travertin';
   let heatMode = false;
   let hasActivatedMedia = false;
+  let isInViewport = false;
 
-  // Pan state: 0 = resting hero angle (exact frame 01 / fire-loop angle), 1 = far right of 65° pan
   let panProgress = 0;
   let isDragging = false;
   let lastPointerX = 0;
   let returnTimer = null;
   let returnAnimId = null;
 
-  // Frame caches per key
   const frameSets = {
     travertin: new Array(FRAME_COUNT),
     basalt: new Array(FRAME_COUNT),
@@ -84,8 +83,7 @@
   }
 
   function frameUrl(key, idx) {
-    const num = String(idx + 1).padStart(2, '0');
-    return BASE + '/' + key + '/frame_' + num + '.webp';
+    return BASE + '/' + key + '/frame_' + String(idx + 1).padStart(2, '0') + '.webp';
   }
 
   function videoUrl(key) {
@@ -109,6 +107,18 @@
     }
   }
 
+  // Cover-projection helper so both canvas & FX map identically onto 960x720 source space
+  function getCoverMetrics(cw, ch) {
+    const iw = 960;
+    const ih = 720;
+    const scale = Math.max(cw / iw, ch / ih);
+    const dw = iw * scale;
+    const dh = ih * scale;
+    const dx = (cw - dw) * 0.5;
+    const dy = (ch - dh) * 0.5;
+    return { dx, dy, dw, dh, scale };
+  }
+
   function resizeCanvas() {
     const rect = viewport.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -118,28 +128,23 @@
       canvas.width = w;
       canvas.height = h;
     }
+    if (fxCanvas && (fxCanvas.width !== w || fxCanvas.height !== h)) {
+      fxCanvas.width = w;
+      fxCanvas.height = h;
+    }
     if (viewport.classList.contains('is-panning')) {
       renderPanFrame();
     }
   }
 
   function drawCover(img) {
-    const cw = canvas.width;
-    const ch = canvas.height;
-    const iw = img.naturalWidth || 960;
-    const ih = img.naturalHeight || 720;
-    const scale = Math.max(cw / iw, ch / ih);
-    const dw = iw * scale;
-    const dh = ih * scale;
-    const dx = (cw - dw) * 0.5;
-    const dy = (ch - dh) * 0.5;
-    ctx.drawImage(img, dx, dy, dw, dh);
+    const m = getCoverMetrics(canvas.width, canvas.height);
+    ctx.drawImage(img, m.dx, m.dy, m.dw, m.dh);
   }
 
   const panFill = document.getElementById('studio3d-pan-fill');
   function updatePanMeter() {
     if (!panFill) return;
-    // Track is 100%, thumb is 24% -> translateX 0% .. 316% (i.e. 76 / 24 * 100)
     const pct = Math.max(0, Math.min(1, panProgress)) * 316;
     panFill.style.transform = 'translateX(' + pct.toFixed(1) + '%)';
   }
@@ -150,7 +155,6 @@
     const idx = Math.max(0, Math.min(FRAME_COUNT - 1, Math.round(panProgress * (FRAME_COUNT - 1))));
     let img = set[idx];
     if (!img || !img.complete || img.naturalWidth === 0) {
-      // Fallback to nearest loaded frame or poster
       for (let d = 1; d < FRAME_COUNT; d++) {
         if (idx - d >= 0 && set[idx - d] && set[idx - d].complete && set[idx - d].naturalWidth > 0) {
           img = set[idx - d];
@@ -170,6 +174,139 @@
     updatePanMeter();
   }
 
+  // ---- Subtle Atmospheric FX Engine (embers, smoke wisps, flickering glow, thermal aura) ----
+  const sparks = Array.from({ length: 22 }, () => ({
+    rx: (Math.random() - 0.5) * 0.19,
+    ry: Math.random() * 0.18,
+    vy: 0.022 + Math.random() * 0.042,
+    vx: (Math.random() - 0.5) * 0.014,
+    phase: Math.random() * Math.PI * 2,
+    size: 0.9 + Math.random() * 1.5,
+    life: Math.random(),
+  }));
+
+  const wisps = Array.from({ length: 7 }, (_, i) => ({
+    rx: (Math.random() - 0.5) * 0.15,
+    life: i / 7,
+    speed: 0.075 + Math.random() * 0.045,
+    radius: 0.032 + Math.random() * 0.028,
+    drift: (Math.random() - 0.5) * 0.02,
+  }));
+
+  let fxRafId = null;
+  let lastFxTime = 0;
+
+  function renderFx(now) {
+    if (!fxCtx || !fxCanvas || !isInViewport) {
+      fxRafId = null;
+      return;
+    }
+    const dt = lastFxTime ? Math.min(0.05, (now - lastFxTime) / 1000) : 0.016;
+    lastFxTime = now;
+
+    const cw = fxCanvas.width;
+    const ch = fxCanvas.height;
+    fxCtx.clearRect(0, 0, cw, ch);
+
+    const m = getCoverMetrics(cw, ch);
+    const isPanning = viewport.classList.contains('is-panning');
+    const t = now * 0.001;
+
+    // Firebox center shifts subtly with 65° pan arc
+    const fxNormX = 0.482 + panProgress * 0.018;
+    const fxNormY = 0.625;
+    const cx = m.dx + fxNormX * m.dw;
+    const cy = m.dy + fxNormY * m.dh;
+
+    // Multi-frequency organic firelight flicker
+    const flicker =
+      0.5 +
+      0.24 * Math.sin(t * 7.3) +
+      0.16 * Math.sin(t * 13.7 + 1.2) +
+      0.10 * Math.cos(t * 21.1 + 0.4);
+    const boost = isPanning ? 1.45 : 0.85;
+
+    // 1. Soft flickering firelight reflection bloom over firebox & hearth
+    const glowR = m.dw * (0.21 + 0.02 * flicker);
+    const glowGrad = fxCtx.createRadialGradient(cx, cy + m.dh * 0.02, glowR * 0.06, cx, cy + m.dh * 0.04, glowR);
+    glowGrad.addColorStop(0, 'rgba(255, 178, 76, ' + (0.14 * flicker * boost).toFixed(3) + ')');
+    glowGrad.addColorStop(0.45, 'rgba(235, 118, 34, ' + (0.075 * flicker * boost).toFixed(3) + ')');
+    glowGrad.addColorStop(1, 'rgba(200, 80, 15, 0)');
+    fxCtx.fillStyle = glowGrad;
+    fxCtx.fillRect(cx - glowR, cy - glowR, glowR * 2, glowR * 2);
+
+    // 2. Delicate warm smoke / heat-shimmer wisps rising inside upper firebox
+    for (let i = 0; i < wisps.length; i++) {
+      const w = wisps[i];
+      w.life += dt * w.speed;
+      if (w.life >= 1) {
+        w.life = 0;
+        w.rx = (Math.random() - 0.5) * 0.15;
+      }
+      const alpha = Math.sin(w.life * Math.PI) * (isPanning ? 0.075 : 0.042);
+      const wx = cx + (w.rx + Math.sin(t * 1.8 + i) * w.drift) * m.dw;
+      const wy = cy + (0.03 - w.life * 0.15) * m.dh;
+      const wr = w.radius * m.dw * (0.8 + w.life * 0.65);
+      const wg = fxCtx.createRadialGradient(wx, wy, 0, wx, wy, wr);
+      wg.addColorStop(0, 'rgba(255, 204, 148, ' + alpha.toFixed(3) + ')');
+      wg.addColorStop(1, 'rgba(255, 160, 90, 0)');
+      fxCtx.fillStyle = wg;
+      fxCtx.beginPath();
+      fxCtx.arc(wx, wy, wr, 0, Math.PI * 2);
+      fxCtx.fill();
+    }
+
+    // 3. Glowing ember sparks (Glut-Funken) rising gently inside the glass firebox
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (let i = 0; i < sparks.length; i++) {
+      const s = sparks[i];
+      s.life += dt * (0.45 + s.vy * 4.5);
+      if (s.life >= 1) {
+        s.life = 0;
+        s.rx = (Math.random() - 0.5) * 0.18;
+        s.ry = 0;
+      }
+      const sx = cx + (s.rx + Math.sin(t * 3.4 + s.phase) * 0.012 + s.vx * s.life) * m.dw;
+      const sy = cy + (0.065 - s.life * 0.175) * m.dh;
+      const a = Math.sin(s.life * Math.PI) * (isPanning ? 0.82 : 0.56);
+      const rad = s.size * dpr * (0.7 + 0.3 * (1 - s.life));
+      fxCtx.fillStyle = 'rgba(255, 205, 110, ' + a.toFixed(3) + ')';
+      fxCtx.beginPath();
+      fxCtx.arc(sx, sy, rad, 0, Math.PI * 2);
+      fxCtx.fill();
+    }
+
+    // 4. Subtle warm thermal radiance aura over the Schamotte cutaway in Heat Mode
+    if (heatMode) {
+      const hCx = m.dx + (0.485 + panProgress * 0.018) * m.dw;
+      const hCy = m.dy + 0.31 * m.dh;
+      const hPulse = 0.65 + 0.35 * Math.sin(t * 2.1);
+      const hR = m.dw * 0.22;
+      const hGrad = fxCtx.createRadialGradient(hCx, hCy, hR * 0.08, hCx, hCy, hR);
+      hGrad.addColorStop(0, 'rgba(255, 166, 72, ' + (0.13 * hPulse).toFixed(3) + ')');
+      hGrad.addColorStop(0.55, 'rgba(220, 116, 40, ' + (0.055 * hPulse).toFixed(3) + ')');
+      hGrad.addColorStop(1, 'rgba(200, 90, 20, 0)');
+      fxCtx.fillStyle = hGrad;
+      fxCtx.fillRect(hCx - hR, hCy - hR, hR * 2, hR * 2);
+    }
+
+    fxRafId = requestAnimationFrame(renderFx);
+  }
+
+  function startFxLoop() {
+    if (!fxCtx || fxRafId) return;
+    lastFxTime = 0;
+    fxRafId = requestAnimationFrame(renderFx);
+  }
+
+  function stopFxLoop() {
+    if (fxRafId) {
+      cancelAnimationFrame(fxRafId);
+      fxRafId = null;
+    }
+  }
+
+  // ---- Pan & Return Transitions ----
   function cancelReturn() {
     if (returnTimer) {
       clearTimeout(returnTimer);
@@ -210,7 +347,6 @@
       const t0 = performance.now();
       function step(now) {
         const t = Math.min(1, (now - t0) / duration);
-        // Smooth cubic ease-in-out
         const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         panProgress = startVal * (1 - eased);
         renderPanFrame();
@@ -266,7 +402,6 @@
     const dx = e.clientX - lastPointerX;
     lastPointerX = e.clientX;
     const width = Math.max(260, viewport.clientWidth * 0.72);
-    // Dragging left moves camera right across the 65° arc (0 -> 1); dragging right moves back (1 -> 0)
     panProgress = Math.max(0, Math.min(1, panProgress - dx / width));
     renderPanFrame();
   });
@@ -282,7 +417,6 @@
   viewport.addEventListener('pointerup', endDrag);
   viewport.addEventListener('pointercancel', endDrag);
 
-  // Keyboard pan support
   viewport.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
@@ -302,7 +436,6 @@
   const heatStatus = document.getElementById('heat-toggle-status');
   const captionEl = document.getElementById('studio3d-caption');
   const specName = document.getElementById('studio3d-mat-name');
-  const specChar = document.getElementById('studio3d-mat-char');
   const specHeat = document.getElementById('studio3d-mat-heat');
   const ctaEl = document.getElementById('studio3d-cta');
 
@@ -311,13 +444,10 @@
     const meta = MATERIALS[key];
     if (captionEl) captionEl.textContent = meta.caption;
     if (specName) specName.textContent = meta.name;
-    if (specChar) specChar.textContent = meta.char;
     if (specHeat) specHeat.textContent = meta.heat;
     if (ctaEl) ctaEl.setAttribute('href', meta.cta);
 
-    if (matSwitcher) {
-      matSwitcher.classList.toggle('is-heat-cutaway', heatMode);
-    }
+    if (matSwitcher) matSwitcher.classList.toggle('is-heat-cutaway', heatMode);
     matButtons.forEach((b) => {
       const mat = b.getAttribute('data-material');
       const isAct = heatMode ? mat === 'travertin' : mat === activeMaterial;
@@ -328,17 +458,13 @@
     if (heatBtn) heatBtn.setAttribute('aria-pressed', String(heatMode));
     if (heatPill) heatPill.classList.toggle('is-visible', heatMode);
     if (heatStatus) {
-      heatStatus.textContent = heatMode
-        ? 'Aktiv · Schnittmodell am Natur-Travertin'
-        : 'Schnittansicht am Natur-Travertin mit Wärmeaura';
+      heatStatus.textContent = heatMode ? 'Aktiv · Schnitt (Travertin)' : 'Schnitt · Natur-Travertin';
     }
 
     cancelReturn();
     exitPanMode();
     loadVideoForKey(key);
-    if (hasActivatedMedia) {
-      preloadFrames(key);
-    }
+    if (hasActivatedMedia) preloadFrames(key);
   }
 
   matButtons.forEach((btn) => {
@@ -358,7 +484,6 @@
     });
   }
 
-  // Lazy activation via IntersectionObserver
   function activateStudio() {
     if (hasActivatedMedia) return;
     hasActivatedMedia = true;
@@ -371,13 +496,18 @@
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
+          isInViewport = entry.isIntersecting;
           if (entry.isIntersecting) {
             activateStudio();
+            startFxLoop();
             if (!viewport.classList.contains('is-panning') && videoEl.paused) {
               videoEl.play().catch(() => {});
             }
-          } else if (hasActivatedMedia && !videoEl.paused) {
-            videoEl.pause();
+          } else {
+            stopFxLoop();
+            if (hasActivatedMedia && !videoEl.paused) {
+              videoEl.pause();
+            }
           }
         }
       },
@@ -385,12 +515,13 @@
     );
     io.observe(viewport);
   } else {
+    isInViewport = true;
     activateStudio();
+    startFxLoop();
   }
 
   window.addEventListener('resize', resizeCanvas);
 
-  // Expose lightweight state hook for automated QA
   window.__studio3d = {
     getState: () => ({
       activeKey: activeKey(),

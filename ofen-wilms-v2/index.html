@@ -68,14 +68,14 @@
           <span>Kamin- &amp; Kachelofenbau · Seit 1991 in Gangelt-Hastenrath</span>
         </div>
         <h1 class="hero-title">Feuer für besondere Räume.</h1>
-        <p class="hero-subtitle">Maßgefertigte Architektur-Kamine, Speicheröfen und komplette Abgastechnik — geplant mit kostenloser Entwurfszeichnung und fast 100 Öfen live in unserer Kreativausstellung.</p>
+        <p class="hero-subtitle">Maßgefertigte Kamine &amp; Speicheröfen — mit kostenloser Entwurfszeichnung.</p>
         <div class="hero-actions">
           <a class="btn-glass btn-glass--primary" href="kontakt.html">
             <span>Kostenlose Entwurfszeichnung</span>
             <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn-glass" href="#studio-3d">
-            <span>3D-Materialstudie entdecken</span>
+            <span>Materialstudie entdecken</span>
             <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -231,10 +231,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow eyebrow--light">Interaktive Material- &amp; Wärmestudie</span>
-            <h2 class="section-title">Oberfläche &amp; Strahlungswärme live testen.</h2>
+            <span class="eyebrow eyebrow--light">Material- &amp; Wärmestudie</span>
+            <h2 class="section-title">Oberfläche &amp; Wärme live testen.</h2>
           </div>
-          <p class="section-lead">Schwenken Sie die Kamera direkt vor dem Architektur-Kamin, vergleichen Sie Natur-Travertin, Basalt-Schiefer und handglasierte Kachel-Keramik — und öffnen Sie per Klick den Schnitt in den gemauerten Schamotte-Speicherkern.</p>
+          <p class="section-lead">Ziehen zum Schwenken · Material wechseln · Speicherkern öffnen.</p>
         </div>
 
         <div class="studio3d-layout">
@@ -242,6 +242,7 @@
             <img class="studio3d-poster" id="studio3d-poster" src="assets/studio3d/travertin/frame_01.webp" alt="Architektur-Monolithkamin in Natur-Travertin mit lebendigem Holzfeuer im abendlichen Wohnraum" width="960" height="720" loading="lazy" decoding="async">
             <video class="studio3d-video" id="studio3d-video" muted loop playsinline preload="none" aria-hidden="true"></video>
             <canvas class="studio3d-canvas" id="studio3d-pan-canvas" aria-hidden="true"></canvas>
+            <canvas class="studio3d-fx-canvas" id="studio3d-fx-canvas" aria-hidden="true"></canvas>
             <div class="studio3d-hud-top">
               <span class="studio3d-badge" id="studio3d-badge">Materialstudie · Ziehen zum Schwenken</span>
               <span class="studio3d-heat-pill" id="studio3d-heat-pill">Speicherkern-Schnitt · Travertin</span>
@@ -257,38 +258,38 @@
 
           <aside class="studio3d-panel">
             <div>
-              <div class="studio3d-group-label">01 · Verkleidung wechseln</div>
+              <div class="studio3d-group-label">01 · Verkleidung</div>
               <div class="material-switcher" id="studio3d-mat-switcher" role="group" aria-label="Kamin-Material wählen">
                 <button class="mat-btn is-active" type="button" data-material="travertin" aria-pressed="true">
                   <span class="mat-swatch mat-swatch--travertin" aria-hidden="true"></span>
                   <div>
                     <strong>Natur-Travertin</strong>
-                    <span>Warmes Kalkstein-Beige · offenporige Maserung</span>
+                    <span>Warmes Kalkstein-Beige</span>
                   </div>
                 </button>
                 <button class="mat-btn" type="button" data-material="basalt" aria-pressed="false">
                   <span class="mat-swatch mat-swatch--basalt" aria-hidden="true"></span>
                   <div>
                     <strong>Basalt-Schiefer</strong>
-                    <span>Tiefes Architektur-Anthrazit · maximaler Feuerkontrast</span>
+                    <span>Tiefes Anthrazit</span>
                   </div>
                 </button>
                 <button class="mat-btn" type="button" data-material="keramik" aria-pressed="false">
                   <span class="mat-swatch mat-swatch--keramik" aria-hidden="true"></span>
                   <div>
                     <strong>Kachel-Keramik</strong>
-                    <span>Warmes Sand-Terrakotta · handglasierte Ofenkacheln</span>
+                    <span>Sand-Terrakotta · Glasiert</span>
                   </div>
                 </button>
               </div>
             </div>
 
             <div>
-              <div class="studio3d-group-label">02 · Speicherprinzip im Schnitt</div>
+              <div class="studio3d-group-label">02 · Speicherkern</div>
               <button class="heat-toggle-btn" id="heat-mode-toggle" type="button" aria-pressed="false">
                 <span class="heat-toggle-text">
-                  <strong>Schamotte-Speicherkern öffnen</strong>
-                  <span id="heat-toggle-status">Schnittansicht am Natur-Travertin mit Wärmeaura</span>
+                  <strong>Schamotte-Schnitt öffnen</strong>
+                  <span id="heat-toggle-status">Schnitt · Natur-Travertin</span>
                 </span>
                 <span class="heat-switch-track" aria-hidden="true">
                   <span class="heat-switch-thumb"></span>
@@ -298,21 +299,17 @@
 
             <div class="studio3d-specs">
               <div class="studio3d-spec-line">
-                <span>Aktive Ansicht</span>
+                <span>Ansicht</span>
                 <strong id="studio3d-mat-name">Natur-Travertin</strong>
               </div>
               <div class="studio3d-spec-line">
-                <span>Wirkung</span>
-                <strong id="studio3d-mat-char">Offenporig, warm &amp; architektonisch ruhig</strong>
-              </div>
-              <div class="studio3d-spec-line">
-                <span>Wärmeabgabe</span>
-                <strong id="studio3d-mat-heat">Gleichmäßige, milde Strahlungswärme</strong>
+                <span>Wärme</span>
+                <strong id="studio3d-mat-heat">Milde Strahlungswärme</strong>
               </div>
             </div>
 
             <a class="btn-swipe btn-swipe--light" id="studio3d-cta" href="kontakt.html?typ=Architektur-Holzkamin">
-              <span>Mit diesem Stil kostenlos planen</span>
+              <span>Kostenlos planen</span>
               <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </aside>
