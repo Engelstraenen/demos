@@ -369,3 +369,8 @@ form.form{background:#fff;border:1px solid var(--line);padding:clamp(22px,3vw,38
 @media (max-width:560px){
   .hero-actions .btn{flex:none;width:100%;min-height:56px}
 }
+@media (max-width:900px){
+  .d3,.svc-detail,.contact-grid,.hero-grid,.section-head,.reel-head,.page-head-grid,.bento{grid-template-columns:minmax(0,1fr);gap:22px}
+  .d3-view,.d3-copy,.svc-detail .sd-img,.svc-detail .sd-copy,.contact-info,.contact-form,.hero-kicker,.hero-title,.hero-side,.page-head-grid>div:first-child,.page-head-grid>p{grid-column:1;min-width:0;max-width:100%}
+  .turn,.turn img{max-width:100%}
+}
