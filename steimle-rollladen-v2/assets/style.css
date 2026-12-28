@@ -421,3 +421,13 @@ h1, h2, h3, h4 {
   .fact { padding: 18px 0; border-right: none; }
   .section { padding: 56px 0; }
 }
+
+/* Mobile overflow hardening for long German compound words and form controls */
+h1, h2, h3, h4, p, li, a { overflow-wrap: break-word; hyphens: auto; }
+.card-grid-2 > *, .card-grid-3 > *, .form-grid > *, .steps-grid > * { min-width: 0; }
+.field input, .field select, .field textarea { width: 100%; max-width: 100%; min-width: 0; }
+@media (max-width: 760px) {
+  .job-card, .step-box { padding: 22px 18px; }
+  .job-card h2 { font-size: 22px !important; }
+  .page-hero h1 { font-size: 30px; }
+}
